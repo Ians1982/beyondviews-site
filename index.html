@@ -785,8 +785,10 @@
     { b: totalPhotos ? fmt(totalPhotos) + " photos" : fmt(totalViews), s: totalPhotos ? "in R2 galleries" : "channel views (export)" }
   ].map(function(x){ return '<div class="stat"><b>'+x.b+'</b><span>'+x.s+'</span></div>'; }).join('');
 
-  function photoUrl(folder, file){
-    return MEDIA_BASE + '/' + folder + '/' + file;
+  function photoUrl(folder, file, v){
+    if(v==='thumb') return MEDIA_BASE+'/'+folder+'/thumb/'+file;
+    if(v==='full') return MEDIA_BASE+'/'+folder+'/full/'+file;
+    return MEDIA_BASE+'/'+folder+'/'+file;
   }
 
   function renderVideoCard(v, compact){
@@ -1241,11 +1243,14 @@
     var item = lbGallery.photos[lbIndex];
     var fname = typeof item === 'string' ? item : item.file;
     var cap = typeof item === 'string' ? lbGallery.title : (item.caption || lbGallery.title);
-    var url = photoUrl(lbGallery.folder, fname);
+    var url = photoUrl(lbGallery.folder, fname, 'full');
+    var rawUrl = (typeof item==='object' && item.driveUrl) ? item.driveUrl : (lbGallery.fullAlbumUrl || url);
+    var reEl = document.getElementById('lbRawLink');
     document.getElementById('lbTitle').textContent = lbGallery.title;
     document.getElementById('lbImg').src = url;
     document.getElementById('lbImg').alt = cap;
-    document.getElementById('lbRawLink').href = url;
+    reEl.href = rawUrl;
+    reEl.textContent = (typeof item==='object' && item.driveUrl) ? 'Open Google Drive Album ↗' : 'Full size ↗';
     document.getElementById('lbCapText').textContent = cap;
     document.getElementById('lbCounter').textContent = (lbIndex + 1) + ' / ' + lbGallery.photos.length;
   }

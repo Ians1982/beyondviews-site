@@ -25,7 +25,32 @@ var GALLERIES = [
     folder: "mauritius-2026",
     coverYtId: "3XPHjM-iFZM",
     fullAlbumUrl: "https://drive.google.com/drive/folders/1ZixfpHLkTBvLOxR4MZOkTh3bgI12aUh-",
-    photos: []
+    photos: [
+      {"file": "001_GOPR4067.jpg", "driveUrl": "https://drive.google.com/drive/folders/1ZixfpHLkTBvLOxR4MZOkTh3bgI12aUh-"},
+      {"file": "002_IMG_20261119_190827.jpg", "driveUrl": "https://drive.google.com/drive/folders/1ZixfpHLkTBvLOxR4MZOkTh3bgI12aUh-"},
+      {"file": "003_IMG_20261120_173008.jpg", "driveUrl": "https://drive.google.com/drive/folders/1ZixfpHLkTBvLOxR4MZOkTh3bgI12aUh-"},
+      {"file": "004_IMG_20261121_113114.jpg", "driveUrl": "https://drive.google.com/drive/folders/1ZixfpHLkTBvLOxR4MZOkTh3bgI12aUh-"},
+      {"file": "005_IMG_20261123_191012.jpg", "driveUrl": "https://drive.google.com/drive/folders/1ZixfpHLkTBvLOxR4MZOkTh3bgI12aUh-"},
+      {"file": "006_IMG_20261126_101240.jpg", "driveUrl": "https://drive.google.com/drive/folders/1ZixfpHLkTBvLOxR4MZOkTh3bgI12aUh-"},
+      {"file": "007_IMG_20261126_104214.jpg", "driveUrl": "https://drive.google.com/drive/folders/1ZixfpHLkTBvLOxR4MZOkTh3bgI12aUh-"},
+      {"file": "008_IMG_20261126_110723.jpg", "driveUrl": "https://drive.google.com/drive/folders/1ZixfpHLkTBvLOxR4MZOkTh3bgI12aUh-"},
+      {"file": "009_IMG_20261126_112218.jpg", "driveUrl": "https://drive.google.com/drive/folders/1ZixfpHLkTBvLOxR4MZOkTh3bgI12aUh-"},
+      {"file": "010_IMG_20261126_112700.jpg", "driveUrl": "https://drive.google.com/drive/folders/1ZixfpHLkTBvLOxR4MZOkTh3bgI12aUh-"},
+      {"file": "011_IMG_20261126_114542.jpg", "driveUrl": "https://drive.google.com/drive/folders/1ZixfpHLkTBvLOxR4MZOkTh3bgI12aUh-"},
+      {"file": "012_IMG_20261126_114958.jpg", "driveUrl": "https://drive.google.com/drive/folders/1ZixfpHLkTBvLOxR4MZOkTh3bgI12aUh-"},
+      {"file": "013_IMG_20261126_121409.jpg", "driveUrl": "https://drive.google.com/drive/folders/1ZixfpHLkTBvLOxR4MZOkTh3bgI12aUh-"},
+      {"file": "014_IMG_20261126_122410.jpg", "driveUrl": "https://drive.google.com/drive/folders/1ZixfpHLkTBvLOxR4MZOkTh3bgI12aUh-"},
+      {"file": "015_IMG_20261126_123523.jpg", "driveUrl": "https://drive.google.com/drive/folders/1ZixfpHLkTBvLOxR4MZOkTh3bgI12aUh-"},
+      {"file": "016_IMG_20261126_124910.jpg", "driveUrl": "https://drive.google.com/drive/folders/1ZixfpHLkTBvLOxR4MZOkTh3bgI12aUh-"},
+      {"file": "017_IMG_20261126_125902.jpg", "driveUrl": "https://drive.google.com/drive/folders/1ZixfpHLkTBvLOxR4MZOkTh3bgI12aUh-"},
+      {"file": "018_IMG_20261126_130954.jpg", "driveUrl": "https://drive.google.com/drive/folders/1ZixfpHLkTBvLOxR4MZOkTh3bgI12aUh-"},
+      {"file": "019_IMG_20261126_131914.jpg", "driveUrl": "https://drive.google.com/drive/folders/1ZixfpHLkTBvLOxR4MZOkTh3bgI12aUh-"},
+      {"file": "020_IMG_20261126_132453.jpg", "driveUrl": "https://drive.google.com/drive/folders/1ZixfpHLkTBvLOxR4MZOkTh3bgI12aUh-"},
+      {"file": "021_IMG_20261127_183936.jpg", "driveUrl": "https://drive.google.com/drive/folders/1ZixfpHLkTBvLOxR4MZOkTh3bgI12aUh-"},
+      {"file": "022_IMG_20261127_200609.jpg", "driveUrl": "https://drive.google.com/drive/folders/1ZixfpHLkTBvLOxR4MZOkTh3bgI12aUh-"},
+      {"file": "023_IMG_20261128_133926.jpg", "driveUrl": "https://drive.google.com/drive/folders/1ZixfpHLkTBvLOxR4MZOkTh3bgI12aUh-"},
+      {"file": "024_IMG_20261128_143808.jpg", "driveUrl": "https://drive.google.com/drive/folders/1ZixfpHLkTBvLOxR4MZOkTh3bgI12aUh-"}
+    ]
   },
   {
     id: "poland-2026",
