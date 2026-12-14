@@ -850,7 +850,7 @@
     var count = VIDEOS.filter(function(v){ return v.hubs.indexOf(h.slug) !== -1; }).length;
     var gal = GALLERIES.find(function(g){ return g.hub === h.slug; });
     var cover = (gal && gal.photos && gal.photos.length)
-      ? photoUrl(gal.folder, typeof gal.photos[0] === 'string' ? gal.photos[0] : gal.photos[0].file)
+      ? photoUrl(gal.folder, typeof gal.photos[0] === 'string' ? gal.photos[0] : gal.photos[0].file, 'thumb')
       : ytThumb(h.coverYtId, false);
     return '<button type="button" class="hub-card" data-hub-slug="'+esc(h.slug)+'">'
       + '<div class="hub-media"><img src="'+esc(cover)+'" alt="'+esc(h.title)+'" loading="lazy">'
@@ -893,7 +893,7 @@
         + '<div class="gal-thumbs" style="grid-template-columns:repeat(auto-fill,minmax(140px,1fr))">'
         + gal.photos.map(function(item, idx){
             var fname = typeof item === 'string' ? item : item.file;
-            return '<button type="button" class="gal-mini" data-open-gal="'+esc(gal.id)+'" data-photo-idx="'+idx+'"><img src="'+esc(photoUrl(gal.folder, fname))+'" alt="" loading="lazy"></button>';
+            return '<button type="button" class="gal-mini" data-open-gal="'+esc(gal.id)+'" data-photo-idx="'+idx+'"><img src="'+esc(photoUrl(gal.folder, fname, 'thumb'))+'" alt="" loading="lazy"></button>';
           }).join('')
         + '</div>';
     } else {
@@ -965,7 +965,7 @@
   galleriesGrid.innerHTML = GALLERIES.map(function(g){
     var hasPhotos = g.photos && g.photos.length > 0;
     var coverSrc = hasPhotos
-      ? photoUrl(g.folder, typeof g.photos[0] === 'string' ? g.photos[0] : g.photos[0].file)
+      ? photoUrl(g.folder, typeof g.photos[0] === 'string' ? g.photos[0] : g.photos[0].file, 'thumb')
       : ytThumb(g.coverYtId, false);
 
     var driveLink = g.fullAlbumUrl
@@ -976,7 +976,7 @@
     if(hasPhotos){
       footerHtml = '<div class="gal-thumbs">' + g.photos.slice(0, 4).map(function(item, idx){
         var fname = typeof item === 'string' ? item : item.file;
-        return '<button type="button" class="gal-mini" data-open-gal="'+esc(g.id)+'" data-photo-idx="'+idx+'" title="Open gallery"><img src="'+esc(photoUrl(g.folder, fname))+'" alt="" loading="lazy"></button>';
+        return '<button type="button" class="gal-mini" data-open-gal="'+esc(g.id)+'" data-photo-idx="'+idx+'" title="Open gallery"><img src="'+esc(photoUrl(g.folder, fname, 'thumb'))+'" alt="" loading="lazy"></button>';
       }).join('') + '</div>';
     } else {
       footerHtml = '<div class="gal-placeholder">Upload photos to <code>'+esc(g.folder)+'/</code> in R2 &amp; add filenames in <code>galleries.js</code>.</div>';
