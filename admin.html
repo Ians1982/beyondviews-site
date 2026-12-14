@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Beyond Views — Private Admin</title>
+  <style>
+    body{margin:0;background:#0b1120;color:#e2e8f0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5}
+    .wrap{max-width:960px;margin:0 auto;padding:24px 16px 60px}
+    .card{background:#111827;border:1px solid #1f2937;border-radius:12px;padding:16px;margin-bottom:18px}
+    input{padding:9px 12px;border-radius:8px;border:1px solid #334155;background:#0f172a;color:#f8fafc;font-size:14px}
+    button{padding:8px 14px;border-radius:8px;border:none;background:#2563eb;color:#fff;font-weight:600;cursor:pointer}
+    button.ok{background:#16a34a} button.del{background:#dc2626}
+    table{width:100%;border-collapse:collapse;font-size:13px}
+    th,td{padding:8px 10px;border-bottom:1px solid #1f2937;text-align:left}
+    .badge{padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600}
+    .pending{background:#78350f;color:#fde68a} .approved{background:#14532d;color:#bbf7d0}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Beyond Views — Private Ratings &amp; Comments</h1>
+  <div id="loginBox" class="card">
+    <p style="margin-top:0">Enter your admin password to view rating averages and moderate messages.</p>
+    <input id="pwInput" type="password" placeholder="Admin password">
+    <button id="loginBtn" type="button">Unlock</button>
+    <span id="loginMsg" style="margin-left:10px;color:#f87171;font-size:13px"></span>
+  </div>
+
+  <div id="dash" style="display:none">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h2 style="margin:0">Average Ratings (Private)</h2>
+        <button id="refreshBtn" type="button">Refresh</button>
+      </div>
+      <div style="overflow-x:auto;margin-top:12px">
+        <table>
+          <thead><tr><th>Item</th><th>Type</th><th>Votes</th><th>Average</th><th>4–5 ★</th><th>1–2 ★</th></tr></thead>
+          <tbody id="statsBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">Viewer Comments &amp; Messages</h2>
+      <div id="commentsBox"></div>
+    </div>
+  </div>
+</div>
+<script src="data.js"></script>
+<script>
+(function(){
+  var API = "https://beyondviews-api.ian-steel-jw.workers.dev";
+  var titleMap = {};
+  if(typeof VIDEOS !== "undefined" && Array.isArray(VIDEOS)){
+    VIDEOS.forEach(function(v){ if(v && v.id) titleMap[v.id] = v.t; });
+  }
+  function esc(s){
+    return String(s || "").replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  var pass = sessionStorage.getItem("bv_admin_pw") || "";
+  var loginBox = document.getElementById("loginBox");
+  var dash = document.getElementById("dash");
+
+  function loadDash(pw){
+    fetch(API + "/api/admin/overview", { headers: { "X-Admin-Password": pw } })
+      .then(function(r){
+        if(!r.ok) throw new Error("Unauthorized");
+        return r.json();
+      })
+      .then(function(data){
+        sessionStorage.setItem("bv_admin_pw", pw);
+        pass = pw;
+        loginBox.style.display = "none";
+        dash.style.display = "block";
+        renderStats(data.stats || []);
+        renderComments(data.comments || []);
+      })
+      .catch(function(){
+        document.getElementById("loginMsg").textContent = "Invalid password or API error.";
+      });
+  }
+
+  function renderStats(rows){
+    var tb = document.getElementById("statsBody");
+    if(!rows.length){
+      tb.innerHTML = '<tr><td colspan="6">No votes recorded yet.</td></tr>';
+      return;
+    }
+    tb.innerHTML = rows.map(function(r){
+      var label = titleMap[r.item_id] ? (esc(titleMap[r.item_id]) + ' <small style="opacity:.6">(' + esc(r.item_id) + ')</small>') : esc(r.item_id);
+      return '<tr><td>'+label+'</td><td>'+esc(r.item_type)+'</td><td>'+r.votes+'</td><td><strong>'+r.avg_rating+' / 5</strong></td><td>'+r.liked+'</td><td>'+r.disliked+'</td></tr>';
+    }).join("");
+  }
+
+  function renderComments(rows){
+    var box = document.getElementById("commentsBox");
+    if(!rows.length){
+      box.innerHTML = "<p>No comments yet.</p>";
+      return;
+    }
+    box.innerHTML = rows.map(function(c){
+      var itemLabel = titleMap[c.item_id] || c.item_id;
+      return '<div style="padding:10px 0;border-bottom:1px solid #1f2937">' +
+        '<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">' +
+          '<div><strong>'+esc(c.author_name)+'</strong> on <em>'+esc(itemLabel)+'</em> <span class="badge '+esc(c.status)+'">'+esc(c.status)+'</span></div>' +
+          '<div>' +
+            (c.status !== "approved" ? '<button class="ok" data-act="approve" data-id="'+c.id+'" style="margin-right:6px">Approve</button>' : '') +
+            '<button class="del" data-act="delete" data-id="'+c.id+'">Delete</button>' +
+          '</div>' +
+        '</div>' +
+        '<div style="margin-top:6px;white-space:pre-wrap">'+esc(c.message)+'</div>' +
+        '<div style="font-size:11px;opacity:.6;margin-top:4px">'+esc(c.created_at)+'</div>' +
+      '</div>';
+    }).join("");
+
+    box.querySelectorAll("button[data-act]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        fetch(API + "/api/admin/comment-action", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-Admin-Password": pass },
+          body: JSON.stringify({ id: Number(btn.getAttribute("data-id")), action: btn.getAttribute("data-act") })
+        }).then(function(){ loadDash(pass); });
+      });
+    });
+  }
+
+  document.getElementById("loginBtn").addEventListener("click", function(){
+    loadDash(document.getElementById("pwInput").value);
+  });
+  document.getElementById("refreshBtn").addEventListener("click", function(){ loadDash(pass); });
+  if(pass) loadDash(pass);
+})();
+</script>
+</body>
+</html>

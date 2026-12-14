@@ -499,6 +499,7 @@
 </div>
 
 <script src="data.js"></script>
+<script src="feedback.js"></script>
 <script src="galleries.js"></script>
 <script>
 (function(){
@@ -613,7 +614,8 @@
     saveWatchProg();
     setNavOpen(false);
     renderPlaylists();
-    render();
+    if(window.BVFeedback) window.BVFeedback.init(function(){ render(); });
+  render();
   });
 
   function fmt(n){ return Number(n||0).toLocaleString('en-GB'); }
@@ -1071,6 +1073,7 @@
 
   function openVideoModal(id, title){
     activePlayId = id;
+    if(window.BVFeedback) window.BVFeedback.renderWidget(document.getElementById('bvFeedbackBox'), { itemId: id, itemType: 'video' });
     var rec = getVideoRecord(id);
     var startParam = (rec && rec.sec > 5 && !rec.done) ? '&start=' + encodeURIComponent(rec.sec) : '';
     document.getElementById('vmTitle').textContent = title || 'Watch Video';
