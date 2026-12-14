@@ -5,7 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="Beyond Views — 4K travel films, driving timelapses, wildlife encounters, night-sky photography, and trip galleries by Adventures of Ian.">
+<link rel="canonical" href="https://beyondviews.co.uk/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Beyond Views">
+<meta property="og:title" content="Beyond Views — Travel Films, Timelapses &amp; Photo Galleries">
+<meta property="og:description" content="4K travel films, driving timelapses, wildlife encounters, night-sky photography, and trip galleries by Adventures of Ian.">
+<meta property="og:url" content="https://beyondviews.co.uk/">
+<meta property="og:image" content="https://i.ytimg.com/vi/OyPZyYy5a1c/maxresdefault.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="Mauritius Grand Tour driving timelapse — Beyond Views">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Beyond Views — Travel Films, Timelapses &amp; Photo Galleries">
+<meta name="twitter:description" content="4K travel films, driving timelapses, wildlife encounters, night-sky photography, and trip galleries by Adventures of Ian.">
+<meta name="twitter:image" content="https://i.ytimg.com/vi/OyPZyYy5a1c/maxresdefault.jpg">
+
 <title>Beyond Views — Travel Films, Timelapses &amp; Photo Galleries</title>
 <style>
   :root{
@@ -25,7 +44,7 @@
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--text);font-family:ui-sans-system,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.5}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.5}
   a{color:inherit}
   button,select,input{font-family:inherit}
 
@@ -36,23 +55,24 @@
   .brand-dot{width:10px;height:10px;border-radius:50%;background:var(--accent);display:inline-block}
   .brand small{font-weight:600;color:var(--muted);font-size:.82rem}
   .nav-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-  .nav-links a{text-decoration:none;font-size:.88rem;font-weight:700;padding:7px 12px;border-radius:999px;color:var(--muted)}
-  .nav-links a:hover{color:var(--text);background:var(--surface2)}
+  .nav-links a,.nav-links button{text-decoration:none;font-size:.86rem;font-weight:700;padding:7px 12px;border-radius:999px;color:var(--muted);background:none;border:0;cursor:pointer}
+  .nav-links a:hover,.nav-links button:hover{color:var(--text);background:var(--surface2)}
+  .nav-sub{background:var(--surface2) !important;color:var(--text) !important;border:1px solid var(--line) !important}
   .nav-yt{background:var(--accent) !important;color:var(--accent-text) !important}
   .nav-yt:hover{background:var(--accent-hover) !important}
 
   .wrap{max-width:1180px;margin:0 auto;padding:20px 16px 64px}
 
   /* Hero Banner */
-  .hero{position:relative;border-radius:20px;overflow:hidden;background:var(--hero-bg);color:var(--hero-text);min-height:360px;display:flex;align-items:flex-end;box-shadow:var(--shadow);margin-bottom:28px}
+  .hero{position:relative;border-radius:20px;overflow:hidden;background:var(--hero-bg);color:var(--hero-text);min-height:370px;display:flex;align-items:flex-end;box-shadow:var(--shadow);margin-bottom:24px}
   .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.52;transform:scale(1.01)}
-  .hero-grad{position:absolute;inset:0;background:linear-gradient(180deg, rgba(15,18,22,.28) 0%, rgba(15,18,22,.72) 52%, rgba(15,18,22,.95) 100%)}
-  .hero-content{position:relative;z-index:2;padding:32px 24px 28px;max-width:780px}
+  .hero-grad{position:absolute;inset:0;background:linear-gradient(180deg, rgba(15,18,22,.28) 0%, rgba(15,18,22,.72) 52%, rgba(15,18,22,.96) 100%)}
+  .hero-content{position:relative;z-index:2;padding:32px 24px 28px;max-width:820px}
   @media(min-width:760px){.hero-content{padding:48px 40px 38px}}
   .hero-eyebrow{display:inline-block;font-size:.76rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#fca5a5;margin-bottom:8px}
   .hero h1{font-size:2.1rem;line-height:1.08;margin:0 0 12px;letter-spacing:-.025em}
   @media(min-width:760px){.hero h1{font-size:2.85rem}}
-  .hero p{margin:0 0 20px;color:var(--hero-muted);font-size:1.02rem;max-width:60ch}
+  .hero p{margin:0 0 20px;color:var(--hero-muted);font-size:1.02rem;max-width:62ch}
   .hero-btns{display:flex;flex-wrap:wrap;gap:10px}
   .btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;border:0;padding:12px 18px;border-radius:999px;font-weight:700;font-size:.94rem;cursor:pointer;text-decoration:none;min-height:44px}
   .btn-primary:hover{background:var(--accent-hover)}
@@ -60,7 +80,7 @@
   .btn-ghost:hover{background:rgba(255,255,255,.2)}
 
   /* Stats Ribbon */
-  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:34px}
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:32px}
   @media(min-width:680px){.stats{grid-template-columns:repeat(5,1fr)}}
   .stat{background:var(--surface);border:1px solid var(--line);padding:12px 14px;border-radius:14px}
   .stat b{display:block;font-size:1.3rem;line-height:1.1;letter-spacing:-.02em}
@@ -113,10 +133,13 @@
   .gal-body{padding:14px 15px;display:flex;flex-direction:column;gap:6px;flex:1}
   .gal-title{font-weight:800;font-size:1.02rem}
   .gal-meta{font-size:.82rem;color:var(--muted);font-weight:600}
-  .gal-desc{font-size:.87rem;color:var(--muted);margin:2px 0 8px}
+  .gal-desc{font-size:.87rem;color:var(--muted);margin:2px 0 6px}
   .gal-thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:auto}
   .gal-mini{aspect-ratio:1/1;border-radius:8px;overflow:hidden;border:0;padding:0;cursor:pointer;background:var(--surface2)}
   .gal-mini img{width:100%;height:100%;object-fit:cover;display:block}
+  .gal-footer-row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:.82rem}
+  .gal-ext{color:var(--accent);font-weight:700;text-decoration:none}
+  .gal-ext:hover{text-decoration:underline}
   .gal-placeholder{font-size:.81rem;color:var(--muted);background:var(--surface2);padding:9px 11px;border-radius:10px;margin-top:auto}
   .gal-placeholder code{font-size:.78rem;color:var(--text)}
 
@@ -135,7 +158,8 @@
 
   /* Controls & Video Archive */
   .controls{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:10px}
-  @media(min-width:820px){.controls{grid-template-columns:1.3fr 1fr 1fr .8fr .85fr}}
+  @media(min-width:640px){.controls{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:980px){.controls{grid-template-columns:1.5fr 1fr 1fr .85fr .85fr .9fr}}
   label{font-size:.79rem;font-weight:700;color:var(--muted);display:grid;gap:5px}
   input,select{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font-size:.95rem;min-height:40px}
   .quickrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
@@ -143,7 +167,7 @@
   .qbtn{border:1px solid var(--line);background:var(--surface);color:var(--text);padding:7px 13px;border-radius:999px;font-weight:700;font-size:.85rem;cursor:pointer;min-height:36px}
   .qbtn:hover{border-color:var(--accent)}
   .qbtn.active{background:var(--text);color:var(--bg);border-color:var(--text)}
-  .countline{margin:14px 2px 12px;color:var(--muted);font-size:.92rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  .countline{margin:14px 2px 12px;color:var(--muted);font-size:.92rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center}
   .countline strong{color:var(--text)}
 
   /* Video Cards */
@@ -161,8 +185,11 @@
   .thumb:hover .play-overlay,.thumb:focus .play-overlay{opacity:1}
   .thumb .play-circle{width:52px;height:52px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:1.15rem;box-shadow:0 4px 18px rgba(0,0,0,.4)}
   .vid-body{padding:12px 13px 13px;display:flex;flex-direction:column;gap:7px;flex:1}
-  .vid-title{font-weight:700;line-height:1.32;text-decoration:none;font-size:.96rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer;background:none;border:0;padding:0;text-align:left;color:inherit}
+  .vid-top-row{display:flex;gap:8px;align-items:flex-start}
+  .vid-title{flex:1;font-weight:700;line-height:1.32;text-decoration:none;font-size:.96rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer;background:none;border:0;padding:0;text-align:left;color:inherit}
   .vid-title:hover{color:var(--accent);text-decoration:underline}
+  .save-btn{flex:0 0 auto;background:var(--surface2);border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:4px 8px;font-size:.78rem;font-weight:700;cursor:pointer}
+  .save-btn.saved{background:var(--accent);color:#fff;border-color:var(--accent)}
   .meta{display:flex;flex-wrap:wrap;gap:4px 10px;color:var(--muted);font-size:.84rem;align-items:center}
   .yt-direct{margin-left:auto;font-size:.8rem;font-weight:700;color:var(--accent);text-decoration:none}
   .yt-direct:hover{text-decoration:underline}
@@ -205,10 +232,12 @@
     <div class="nav-links">
       <a href="#destinations">Destinations</a>
       <a href="#featured">Best Of</a>
-      <a href="#galleries">Photo Galleries</a>
+      <a href="#galleries">Galleries</a>
       <a href="#playlists-sec">Playlists</a>
-      <a href="#archive">All Videos (308)</a>
-      <a class="nav-yt" href="https://www.youtube.com/@Adventures_of_Ian" target="_blank" rel="noopener">▶ YouTube</a>
+      <a href="#archive" id="navArchiveCount">All Videos</a>
+      <button type="button" id="randomFilmBtn">🎲 Surprise Me</button>
+      <a class="nav-sub" href="https://www.youtube.com/@Adventures_of_Ian?sub_confirmation=1" target="_blank" rel="noopener noreferrer">+ Subscribe</a>
+      <a class="nav-yt" href="https://www.youtube.com/@Adventures_of_Ian" target="_blank" rel="noopener noreferrer">▶ YouTube</a>
     </div>
   </div>
 </nav>
@@ -224,6 +253,7 @@
       <p id="heroSub"></p>
       <div class="hero-btns">
         <button type="button" class="btn-primary" id="heroPlayBtn">▶ Watch Featured Film</button>
+        <button type="button" class="btn-ghost" id="heroRandomBtn">🎲 Random Film</button>
         <a class="btn-ghost" href="#destinations">Explore Destinations</a>
         <a class="btn-ghost" href="#galleries">Photo Galleries</a>
       </div>
@@ -278,7 +308,7 @@
     <div class="sec-head">
       <div>
         <h2 id="gal-h">Photo Galleries</h2>
-        <p>High-resolution trip photography served directly from <code>media.beyondviews.co.uk</code> (Cloudflare R2).</p>
+        <p>Trip photography served from <code>media.beyondviews.co.uk</code> (Cloudflare R2), with links to full albums.</p>
       </div>
       <span class="sec-badge">R2 Edge Storage</span>
     </div>
@@ -292,7 +322,7 @@
         <h2 id="pl-h">YouTube Playlists</h2>
         <p>Open any complete series directly on YouTube.</p>
       </div>
-      <span class="sec-badge" id="plCountBadge">33 Playlists</span>
+      <span class="sec-badge" id="plCountBadge">Playlists</span>
     </div>
     <div class="playlists" id="playlists"></div>
   </section>
@@ -319,6 +349,14 @@
       <label>Type
         <select id="typeFilter"><option value="">All types</option><option value="video">Videos only</option><option value="short">Shorts only</option></select>
       </label>
+      <label>Length
+        <select id="lenFilter">
+          <option value="">Any length</option>
+          <option value="under2">Under 2 min</option>
+          <option value="2to15">2 – 15 min</option>
+          <option value="over15">15+ min</option>
+        </select>
+      </label>
       <label>Sort by
         <select id="sortBy"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="views">Most viewed</option><option value="long">Longest first</option><option value="shortdur">Shortest first</option></select>
       </label>
@@ -330,7 +368,8 @@
       <button type="button" class="qbtn" data-quick="video">Long-form videos</button>
       <button type="button" class="qbtn" data-quick="short">Shorts only</button>
       <button type="button" class="qbtn" data-quick="__any__">In a playlist</button>
-      <button type="button" class="qbtn" data-quick="__none__">Unlisted / standalone</button>
+      <button type="button" class="qbtn" data-quick="__none__">Standalone</button>
+      <button type="button" class="qbtn" data-quick="__saved__" id="savedQuickBtn">★ Saved (0)</button>
     </div>
 
     <div class="countline">
@@ -343,8 +382,8 @@
   </section>
 
   <footer>
-    <span><strong>Beyond Views</strong> (beyondviews.co.uk) · Hosted on Cloudflare Edge &amp; R2</span>
-    <span>Videos from <a href="https://www.youtube.com/@Adventures_of_Ian" target="_blank" rel="noopener">@Adventures_of_Ian</a> · Archive snapshot 3 Dec 2026</span>
+    <span><strong>Beyond Views</strong> (beyondviews.co.uk) · Hosted on Cloudflare Workers &amp; R2</span>
+    <span><a href="https://www.youtube.com/@Adventures_of_Ian?sub_confirmation=1" target="_blank" rel="noopener noreferrer">Subscribe to @Adventures_of_Ian</a> · <a href="/sitemap.xml">Sitemap</a></span>
   </footer>
 </div>
 
@@ -354,7 +393,7 @@
     <div class="modal-head">
       <h4 id="vmTitle">Watching Video</h4>
       <div class="modal-actions">
-        <a id="vmYtLink" class="btn-primary" href="#" target="_blank" rel="noopener" style="padding:6px 13px;min-height:34px;font-size:.84rem">Open on YouTube ↗</a>
+        <a id="vmYtLink" class="btn-primary" href="#" target="_blank" rel="noopener noreferrer" style="padding:6px 13px;min-height:34px;font-size:.84rem">Open on YouTube ↗</a>
         <button type="button" class="modal-close" id="vmClose">✕ Close</button>
       </div>
     </div>
@@ -368,7 +407,7 @@
     <div class="modal-head">
       <h4 id="lbTitle">Photo Gallery</h4>
       <div class="modal-actions">
-        <a id="lbRawLink" href="#" target="_blank" rel="noopener" style="font-size:.84rem;font-weight:700;color:var(--accent);text-decoration:none">Full size ↗</a>
+        <a id="lbRawLink" href="#" target="_blank" rel="noopener noreferrer" style="font-size:.84rem;font-weight:700;color:var(--accent);text-decoration:none">Full size ↗</a>
         <button type="button" class="modal-close" id="lbClose">✕ Close</button>
       </div>
     </div>
@@ -388,6 +427,29 @@
 <script src="galleries.js"></script>
 <script>
 (function(){
+  var SAVED_KEY = 'bv_saved_videos_v1';
+  var savedIds = [];
+  try {
+    savedIds = JSON.parse(localStorage.getItem(SAVED_KEY) || '[]');
+    if(!Array.isArray(savedIds)) savedIds = [];
+  } catch(e){ savedIds = []; }
+
+  function persistSaved(){
+    try { localStorage.setItem(SAVED_KEY, JSON.stringify(savedIds)); } catch(e){}
+    updateSavedCounter();
+  }
+  function isSaved(id){ return savedIds.indexOf(id) !== -1; }
+  function toggleSaved(id){
+    var idx = savedIds.indexOf(id);
+    if(idx === -1) savedIds.push(id);
+    else savedIds.splice(idx, 1);
+    persistSaved();
+  }
+  function updateSavedCounter(){
+    var el = document.getElementById('savedQuickBtn');
+    if(el) el.textContent = '★ Saved (' + savedIds.length + ')';
+  }
+
   function fmt(n){ return Number(n||0).toLocaleString('en-GB'); }
   function fmtDate(iso){
     var p = (iso||'').split('-'); if(p.length!==3) return iso;
@@ -397,7 +459,6 @@
   function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
   function ytThumb(id, hi){ return 'https://i.ytimg.com/vi/'+id+'/'+(hi?'maxresdefault':'hqdefault')+'.jpg'; }
 
-  // Curated Destination / Theme Hubs
   var HUBS = [
     {
       slug: "mauritius",
@@ -464,36 +525,33 @@
     }
   ];
 
-  // Signature standout video IDs for "Start Here"
   var FEATURED_IDS = [
-    "OyPZyYy5a1c", // Mauritius 127km 5.3K
-    "3XPHjM-iFZM", // Green Sea Turtle Mauritius
-    "LUJ-C8uyMBg", // Zakopane Snowy Sleigh Ride
-    "oOTYrJKLAHk", // Koscieliska Valley 4K Hike
-    "2IGE8ttM3ZQ", // La Santa Waves Lanzarote
-    "ZTws_YlVYE8", // Aurora Borealis Lanzarote
-    "pwjrrV4_ZFo", // Jacobite Steam Train Glenfinnan
-    "kiiV_P4uNvI"  // Schauinsland Cable Car 4K
+    "OyPZyYy5a1c",
+    "3XPHjM-iFZM",
+    "LUJ-C8uyMBg",
+    "oOTYrJKLAHk",
+    "2IGE8ttM3ZQ",
+    "ZTws_YlVYE8",
+    "pwjrrV4_ZFo",
+    "kiiV_P4uNvI"
   ];
 
-  // Tag each video with matching hub slugs
   VIDEOS.forEach(function(v){
-    var tLow = v.t.toLowerCase();
+    var tLow = (v.t || '').toLowerCase();
     v.hubs = [];
     HUBS.forEach(function(h){
-      var inPl = v.pl.some(function(p){ return h.playlists.indexOf(p) !== -1; });
+      var inPl = (v.pl || []).some(function(p){ return h.playlists.indexOf(p) !== -1; });
       var inKw = h.keywords.some(function(k){ return tLow.indexOf(k) !== -1; });
       if(inPl || inKw) v.hubs.push(h.slug);
     });
   });
 
-  // Lookup maps
   var VIDEO_BY_ID = {};
   VIDEOS.forEach(function(v){ VIDEO_BY_ID[v.id] = v; });
   var PL_BY_NAME = {};
   PLAYLISTS.forEach(function(p){ PL_BY_NAME[p.t] = p; });
   var PL_THUMB = {};
-  VIDEOS.forEach(function(v){ v.pl.forEach(function(n){ if(!PL_THUMB[n]) PL_THUMB[n] = v.id; }); });
+  VIDEOS.forEach(function(v){ (v.pl || []).forEach(function(n){ if(!PL_THUMB[n]) PL_THUMB[n] = v.id; }); });
 
   // Hero setup
   var heroImg = document.getElementById('heroImg');
@@ -513,7 +571,16 @@
     openVideoModal(HERO_CONFIG.featuredVideoId, v ? v.t : HERO_CONFIG.featuredVideoLabel);
   });
 
-  // Stats Ribbon
+  function playRandomVideo(){
+    if(!VIDEOS.length) return;
+    var pick = VIDEOS[Math.floor(Math.random() * VIDEOS.length)];
+    openVideoModal(pick.id, pick.t);
+  }
+  document.getElementById('randomFilmBtn').addEventListener('click', playRandomVideo);
+  document.getElementById('heroRandomBtn').addEventListener('click', playRandomVideo);
+
+  // Stats Ribbon & Nav Count
+  document.getElementById('navArchiveCount').textContent = 'All Videos (' + VIDEOS.length + ')';
   var longCount = VIDEOS.filter(function(v){ return !v.short; }).length;
   var shortCount = VIDEOS.filter(function(v){ return v.short; }).length;
   var totalViews = VIDEOS.reduce(function(acc, v){ return acc + (v.views||0); }, 0);
@@ -526,20 +593,26 @@
     { b: totalPhotos ? fmt(totalPhotos) + " photos" : fmt(totalViews), s: totalPhotos ? "in R2 galleries" : "channel views (export)" }
   ].map(function(x){ return '<div class="stat"><b>'+x.b+'</b><span>'+x.s+'</span></div>'; }).join('');
 
-  // Render Video Card helper
+  function photoUrl(folder, file){
+    return MEDIA_BASE + '/' + folder + '/' + file;
+  }
+
   function renderVideoCard(v, compact){
+    var saved = isSaved(v.id);
     var thumb = '<button type="button" class="thumb" data-play-id="'+esc(v.id)+'" data-play-title="'+esc(v.t)+'" aria-label="Play '+esc(v.t)+'">'
       + '<img src="'+ytThumb(v.id, false)+'" alt="'+esc(v.t)+'" loading="lazy" decoding="async">'
       + '<span class="play-overlay"><span class="play-circle">▶</span></span>'
       + (v.short ? '<span class="short-badge">Short</span>' : '')
       + '<span class="dur">'+esc(v.len)+'</span></button>';
 
+    var saveBtn = '<button type="button" class="save-btn '+(saved?'saved':'')+'" data-save-id="'+esc(v.id)+'" title="'+(saved?'Remove from saved':'Save for later')+'" aria-pressed="'+(saved?'true':'false')+'">'+(saved?'★ Saved':'☆ Save')+'</button>';
+
     var plBlock = '';
     if(!compact){
-      if(v.pl.length){
+      if(v.pl && v.pl.length){
         var chips = v.pl.map(function(n){
           var rec = PL_BY_NAME[n];
-          var ext = rec ? '<a class="pl-ext" href="'+esc(rec.url)+'" target="_blank" rel="noopener" title="Open playlist on YouTube">↗</a>' : '';
+          var ext = rec ? '<a class="pl-ext" href="'+esc(rec.url)+'" target="_blank" rel="noopener noreferrer" title="Open playlist on YouTube">↗</a>' : '';
           return '<span class="pl-chip"><button type="button" class="pl-filter" data-pl="'+esc(n)+'">'+esc(n)+'</button>'+ext+'</span>';
         }).join('');
         plBlock = '<div class="pl-links"><div class="tags">'+chips+'</div></div>';
@@ -550,15 +623,14 @@
 
     return '<article class="vid">' + thumb
       + '<div class="vid-body">'
-      + '<button type="button" class="vid-title" data-play-id="'+esc(v.id)+'" data-play-title="'+esc(v.t)+'">'+esc(v.t)+'</button>'
+      + '<div class="vid-top-row"><button type="button" class="vid-title" data-play-id="'+esc(v.id)+'" data-play-title="'+esc(v.t)+'">'+esc(v.t)+'</button>'+saveBtn+'</div>'
       + '<div class="meta"><span>'+fmtDate(v.d)+'</span><span>'+fmt(v.views)+' views</span>'
-      + '<a class="yt-direct" href="'+esc(v.url)+'" target="_blank" rel="noopener">YouTube ↗</a></div>'
+      + '<a class="yt-direct" href="'+esc(v.url)+'" target="_blank" rel="noopener noreferrer">YouTube ↗</a></div>'
       + plBlock + '</div></article>';
   }
 
   // Destination Hubs
   var hubsGrid = document.getElementById('hubsGrid');
-  var hubFilter = document.getElementById('plFilter'); // wait, keep separate hubFilter!
   var hubSelect = document.getElementById('hubFilter');
 
   HUBS.forEach(function(h){
@@ -572,7 +644,7 @@
     var count = VIDEOS.filter(function(v){ return v.hubs.indexOf(h.slug) !== -1; }).length;
     var gal = GALLERIES.find(function(g){ return g.hub === h.slug; });
     var cover = (gal && gal.photos && gal.photos.length)
-      ? MEDIA_BASE + '/' + gal.folder + '/' + (typeof gal.photos[0] === 'string' ? gal.photos[0] : gal.photos[0].file)
+      ? photoUrl(gal.folder, typeof gal.photos[0] === 'string' ? gal.photos[0] : gal.photos[0].file)
       : ytThumb(h.coverYtId, false);
     return '<button type="button" class="hub-card" data-hub-slug="'+esc(h.slug)+'">'
       + '<div class="hub-media"><img src="'+esc(cover)+'" alt="'+esc(h.title)+'" loading="lazy">'
@@ -583,7 +655,6 @@
       + '<div class="hub-cta">Open collection →</div></div></button>';
   }).join('');
 
-  // Hub Drawer Logic
   var hubDrawer = document.getElementById('hubDrawer');
   var activeHubSlug = null;
 
@@ -597,7 +668,6 @@
     document.getElementById('drawerTitle').textContent = h.title;
     document.getElementById('drawerDesc').textContent = h.subtitle;
 
-    // Matching R2 Gallery photos if available
     var gal = GALLERIES.find(function(g){ return g.hub === slug; });
     var pBlock = document.getElementById('drawerPhotosBlock');
     if(gal && gal.photos && gal.photos.length){
@@ -605,8 +675,7 @@
         + '<div class="gal-thumbs" style="grid-template-columns:repeat(auto-fill,minmax(120px,1fr))">'
         + gal.photos.slice(0, 8).map(function(item, idx){
             var fname = typeof item === 'string' ? item : item.file;
-            var src = MEDIA_BASE + '/' + gal.folder + '/' + fname;
-            return '<button type="button" class="gal-mini" data-open-gal="'+esc(gal.id)+'" data-photo-idx="'+idx+'"><img src="'+esc(src)+'" alt="" loading="lazy"></button>';
+            return '<button type="button" class="gal-mini" data-open-gal="'+esc(gal.id)+'" data-photo-idx="'+idx+'"><img src="'+esc(photoUrl(gal.folder, fname))+'" alt="" loading="lazy"></button>';
           }).join('')
         + '</div>';
     } else {
@@ -648,7 +717,7 @@
     document.getElementById('archive').scrollIntoView({ behavior: 'smooth' });
   });
 
-  // Featured / Start Here Shelf
+  // Featured Shelf
   var featVideos = FEATURED_IDS.map(function(id){ return VIDEO_BY_ID[id]; }).filter(Boolean);
   document.getElementById('featuredGrid').innerHTML = featVideos.map(function(v){
     return renderVideoCard(v, true);
@@ -659,18 +728,21 @@
   galleriesGrid.innerHTML = GALLERIES.map(function(g){
     var hasPhotos = g.photos && g.photos.length > 0;
     var coverSrc = hasPhotos
-      ? MEDIA_BASE + '/' + g.folder + '/' + (typeof g.photos[0] === 'string' ? g.photos[0] : g.photos[0].file)
+      ? photoUrl(g.folder, typeof g.photos[0] === 'string' ? g.photos[0] : g.photos[0].file)
       : ytThumb(g.coverYtId, false);
+
+    var driveLink = g.fullAlbumUrl
+      ? '<a class="gal-ext" href="'+esc(g.fullAlbumUrl)+'" target="_blank" rel="noopener noreferrer">Full album ↗</a>'
+      : '';
 
     var footerHtml;
     if(hasPhotos){
       footerHtml = '<div class="gal-thumbs">' + g.photos.slice(0, 4).map(function(item, idx){
         var fname = typeof item === 'string' ? item : item.file;
-        var src = MEDIA_BASE + '/' + g.folder + '/' + fname;
-        return '<button type="button" class="gal-mini" data-open-gal="'+esc(g.id)+'" data-photo-idx="'+idx+'" title="Open gallery"><img src="'+esc(src)+'" alt="" loading="lazy"></button>';
+        return '<button type="button" class="gal-mini" data-open-gal="'+esc(g.id)+'" data-photo-idx="'+idx+'" title="Open gallery"><img src="'+esc(photoUrl(g.folder, fname))+'" alt="" loading="lazy"></button>';
       }).join('') + '</div>';
     } else {
-      footerHtml = '<div class="gal-placeholder">R2 ready: upload photos to <code>'+esc(g.folder)+'/</code> in your bucket &amp; list filenames in <code>galleries.js</code>.</div>';
+      footerHtml = '<div class="gal-placeholder">Upload photos to <code>'+esc(g.folder)+'/</code> in R2 &amp; add filenames in <code>galleries.js</code>.</div>';
     }
 
     return '<article class="gal-card">'
@@ -679,7 +751,9 @@
       + '<div class="gal-body"><div class="gal-meta">'+esc(g.location)+' · '+esc(g.date)+'</div>'
       + '<div class="gal-title">'+esc(g.title)+'</div>'
       + '<div class="gal-desc">'+esc(g.description)+'</div>'
-      + footerHtml + '</div></article>';
+      + footerHtml
+      + (driveLink ? '<div class="gal-footer-row"><span></span>'+driveLink+'</div>' : '')
+      + '</div></article>';
   }).join('');
 
   // Playlists
@@ -687,7 +761,7 @@
   document.getElementById('playlists').innerHTML = PLAYLISTS.map(function(p){
     var tid = PL_THUMB[p.t];
     var thumb = tid ? '<img class="pl-thumb" src="'+ytThumb(tid, false)+'" alt="" loading="lazy" decoding="async">' : '<span class="pl-thumb-empty">▶</span>';
-    return '<a class="pl" href="'+esc(p.url)+'" target="_blank" rel="noopener">'+thumb
+    return '<a class="pl" href="'+esc(p.url)+'" target="_blank" rel="noopener noreferrer">'+thumb
       + '<span class="pl-body"><span class="pl-title">'+esc(p.t)+'</span>'
       + '<span class="pl-meta" style="display:block">'+p.n+' videos'+(p.views?' · '+fmt(p.views)+' views':'')+'</span></span>'
       + '<span class="pl-arrow">›</span></a>';
@@ -695,7 +769,7 @@
 
   // Archive Filters
   var plNames = {};
-  VIDEOS.forEach(function(v){ v.pl.forEach(function(n){ plNames[n]=true; }); });
+  VIDEOS.forEach(function(v){ (v.pl || []).forEach(function(n){ plNames[n]=true; }); });
   PLAYLISTS.forEach(function(p){ plNames[p.t]=true; });
   var plFilter = document.getElementById('plFilter');
   var sep = document.createElement('option'); sep.disabled = true; sep.textContent = '── Individual playlists ──';
@@ -704,18 +778,20 @@
     var o = document.createElement('option'); o.value = n; o.textContent = n; plFilter.appendChild(o);
   });
 
-  var qEl = document.getElementById('q'), typeEl = document.getElementById('typeFilter'), sortEl = document.getElementById('sortBy');
+  var qEl = document.getElementById('q'), typeEl = document.getElementById('typeFilter'), lenEl = document.getElementById('lenFilter'), sortEl = document.getElementById('sortBy');
   var videosEl = document.getElementById('videos'), countEl = document.getElementById('countLine'), emptyEl = document.getElementById('emptyBox');
   var qBtns = document.querySelectorAll('[data-quick]');
+  var savedOnly = false;
 
   function syncQuick(){
-    var pl = plFilter.value, type = typeEl.value, hub = hubSelect.value;
+    var pl = plFilter.value, type = typeEl.value, hub = hubSelect.value, len = lenEl.value;
     var active = 'all';
-    if(pl === '__none__') active = '__none__';
+    if(savedOnly) active = '__saved__';
+    else if(pl === '__none__') active = '__none__';
     else if(pl === '__any__') active = '__any__';
-    else if(!pl && !hub && type === 'short') active = 'short';
-    else if(!pl && !hub && type === 'video') active = 'video';
-    else if(!pl && !hub && !type) active = 'all';
+    else if(!pl && !hub && !len && type === 'short') active = 'short';
+    else if(!pl && !hub && !len && type === 'video') active = 'video';
+    else if(!pl && !hub && !len && !type) active = 'all';
     else active = '';
     qBtns.forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-quick') === active); });
   }
@@ -725,25 +801,30 @@
     var hub = hubSelect.value;
     var pl = plFilter.value;
     var type = typeEl.value;
+    var len = lenEl.value;
 
     var list = VIDEOS.filter(function(v){
-      if(q && v.t.toLowerCase().indexOf(q) === -1) return false;
-      if(hub && v.hubs.indexOf(hub) === -1) return false;
-      if(pl === '__none__' && v.pl.length !== 0) return false;
-      if(pl === '__any__' && v.pl.length === 0) return false;
-      if(pl && pl !== '__none__' && pl !== '__any__' && v.pl.indexOf(pl) === -1) return false;
+      if(savedOnly && !isSaved(v.id)) return false;
+      if(q && (v.t || '').toLowerCase().indexOf(q) === -1) return false;
+      if(hub && (!v.hubs || v.hubs.indexOf(hub) === -1)) return false;
+      if(pl === '__none__' && (v.pl || []).length !== 0) return false;
+      if(pl === '__any__' && (v.pl || []).length === 0) return false;
+      if(pl && pl !== '__none__' && pl !== '__any__' && (!v.pl || v.pl.indexOf(pl) === -1)) return false;
       if(type === 'short' && !v.short) return false;
       if(type === 'video' && v.short) return false;
+      if(len === 'under2' && !(v.sec < 120)) return false;
+      if(len === '2to15' && !(v.sec >= 120 && v.sec <= 900)) return false;
+      if(len === 'over15' && !(v.sec > 900)) return false;
       return true;
     });
 
     var sort = sortEl.value;
     list = list.slice();
-    if(sort === 'new') list.sort(function(a,b){ return b.d.localeCompare(a.d); });
-    if(sort === 'old') list.sort(function(a,b){ return a.d.localeCompare(b.d); });
-    if(sort === 'views') list.sort(function(a,b){ return b.views - a.views; });
-    if(sort === 'long') list.sort(function(a,b){ return b.sec - a.sec; });
-    if(sort === 'shortdur') list.sort(function(a,b){ return a.sec - b.sec; });
+    if(sort === 'new') list.sort(function(a,b){ return (b.d||'').localeCompare(a.d||''); });
+    if(sort === 'old') list.sort(function(a,b){ return (a.d||'').localeCompare(b.d||''); });
+    if(sort === 'views') list.sort(function(a,b){ return (b.views||0) - (a.views||0); });
+    if(sort === 'long') list.sort(function(a,b){ return (b.sec||0) - (a.sec||0); });
+    if(sort === 'shortdur') list.sort(function(a,b){ return (a.sec||0) - (b.sec||0); });
 
     countEl.innerHTML = 'Showing <strong>'+list.length+'</strong> of '+VIDEOS.length+' videos';
     syncQuick();
@@ -757,15 +838,17 @@
     videosEl.innerHTML = list.map(function(v){ return renderVideoCard(v, false); }).join('');
   }
 
-  [qEl, hubSelect, plFilter, typeEl, sortEl].forEach(function(el){
-    el.addEventListener('input', render);
-    el.addEventListener('change', render);
+  [qEl, hubSelect, plFilter, typeEl, lenEl, sortEl].forEach(function(el){
+    el.addEventListener('input', function(){ savedOnly = false; render(); });
+    el.addEventListener('change', function(){ savedOnly = false; render(); });
   });
 
   qBtns.forEach(function(btn){
     btn.addEventListener('click', function(){
       var k = this.getAttribute('data-quick');
-      if(k === 'all'){ hubSelect.value = ''; plFilter.value = ''; typeEl.value = ''; }
+      savedOnly = false;
+      if(k === 'all'){ hubSelect.value = ''; plFilter.value = ''; typeEl.value = ''; lenEl.value = ''; }
+      else if(k === '__saved__'){ savedOnly = true; }
       else if(k === '__any__' || k === '__none__'){ plFilter.value = k; typeEl.value = ''; }
       else if(k === 'video' || k === 'short'){ plFilter.value = ''; typeEl.value = k; }
       render();
@@ -773,11 +856,11 @@
   });
 
   document.getElementById('clearBtn').addEventListener('click', function(){
-    qEl.value = ''; hubSelect.value = ''; plFilter.value = ''; typeEl.value = ''; sortEl.value = 'new';
+    savedOnly = false;
+    qEl.value = ''; hubSelect.value = ''; plFilter.value = ''; typeEl.value = ''; lenEl.value = ''; sortEl.value = 'new';
     render();
   });
 
-  // Delegated clicks: Play Video Modal, Playlist Filter Chips, R2 Photo Lightbox
   var videoModal = document.getElementById('videoModal');
   var vmFrameWrap = document.getElementById('vmFrameWrap');
 
@@ -794,7 +877,6 @@
   document.getElementById('vmClose').addEventListener('click', closeVideoModal);
   videoModal.addEventListener('click', function(e){ if(e.target === videoModal) closeVideoModal(); });
 
-  // Lightbox state
   var lbModal = document.getElementById('lbModal');
   var lbGallery = null, lbIndex = 0;
 
@@ -803,7 +885,7 @@
     var item = lbGallery.photos[lbIndex];
     var fname = typeof item === 'string' ? item : item.file;
     var cap = typeof item === 'string' ? lbGallery.title : (item.caption || lbGallery.title);
-    var url = MEDIA_BASE + '/' + lbGallery.folder + '/' + fname;
+    var url = photoUrl(lbGallery.folder, fname);
     document.getElementById('lbTitle').textContent = lbGallery.title;
     document.getElementById('lbImg').src = url;
     document.getElementById('lbImg').alt = cap;
@@ -843,6 +925,13 @@
   });
 
   document.body.addEventListener('click', function(e){
+    var saveEl = e.target.closest('[data-save-id]');
+    if(saveEl){
+      e.preventDefault();
+      toggleSaved(saveEl.getAttribute('data-save-id'));
+      render();
+      return;
+    }
     var playEl = e.target.closest('[data-play-id]');
     if(playEl){
       e.preventDefault();
@@ -862,6 +951,7 @@
     }
   });
 
+  updateSavedCounter();
   render();
 })();
 </script>
