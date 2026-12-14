@@ -274,6 +274,18 @@
   .lb-caption{padding:11px 16px;font-size:.9rem;color:var(--muted);display:flex;justify-content:space-between;gap:12px}
 
   footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+  body.collection-mode .hero,
+  body.collection-mode #statsBar,
+  body.collection-mode #destinations .sec-head,
+  body.collection-mode #hubsGrid,
+  body.collection-mode #featured,
+  body.collection-mode #galleries,
+  body.collection-mode #playlists-sec,
+  body.collection-mode #archive { display: none !important; }
+  body.collection-mode #destinations { padding-top: 22px; min-height: 75vh; }
+  body.collection-mode #hubDrawer { display: block !important; margin-top: 0; animation: bvFadeIn .22s ease; }
+  @keyframes bvFadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 </style>
 </head>
 <body>
@@ -355,7 +367,7 @@
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button type="button" class="btn-primary" id="drawerFilterAllBtn" style="padding:8px 14px;min-height:36px;font-size:.86rem">Filter Full Archive to This Trip</button>
-          <button type="button" class="close-drawer" id="closeDrawerBtn">✕ Close</button>
+          <button type="button" class="close-drawer" id="closeDrawerBtn">← Back to all collections</button>
         </div>
       </div>
       <div id="drawerPhotosBlock" style="margin-bottom:18px"></div>
@@ -841,7 +853,16 @@
   var hubDrawer = document.getElementById('hubDrawer');
   var activeHubSlug = null;
 
-  function openHubDrawer(slug){
+  function closeHubDrawer(fromPop){
+    document.body.classList.remove('collection-mode');
+    closeHubDrawer(false);
+    if(!fromPop && location.hash.indexOf('#collection/') === 0){
+      history.pushState(null, '', location.pathname + location.search);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function openHubDrawer(slug, skipPush){
     var h = HUBS.find(function(x){ return x.slug === slug; });
     if(!h) return;
     activeHubSlug = slug;
@@ -854,9 +875,12 @@
     var gal = GALLERIES.find(function(g){ return g.hub === slug; });
     var pBlock = document.getElementById('drawerPhotosBlock');
     if(gal && gal.photos && gal.photos.length){
-      pBlock.innerHTML = '<div style="font-weight:800;font-size:.9rem;margin-bottom:8px">Photo Highlights ('+gal.photos.length+' in R2)</div>'
-        + '<div class="gal-thumbs" style="grid-template-columns:repeat(auto-fill,minmax(120px,1fr))">'
-        + gal.photos.slice(0, 8).map(function(item, idx){
+      var fullLink = gal.fullAlbumUrl
+        ? ' <a class="gal-ext" href="'+esc(gal.fullAlbumUrl)+'" target="_blank" rel="noopener noreferrer" style="margin-left:10px">Open full album ↗</a>'
+        : '';
+      pBlock.innerHTML = '<div style="font-weight:800;font-size:.95rem;margin-bottom:10px">Photo Gallery ('+gal.photos.length+' photos)'+fullLink+'</div>'
+        + '<div class="gal-thumbs" style="grid-template-columns:repeat(auto-fill,minmax(140px,1fr))">'
+        + gal.photos.map(function(item, idx){
             var fname = typeof item === 'string' ? item : item.file;
             return '<button type="button" class="gal-mini" data-open-gal="'+esc(gal.id)+'" data-photo-idx="'+idx+'"><img src="'+esc(photoUrl(gal.folder, fname))+'" alt="" loading="lazy"></button>';
           }).join('')
@@ -866,32 +890,40 @@
     }
 
     var matched = VIDEOS.filter(function(v){ return v.hubs.indexOf(slug) !== -1; });
-    document.getElementById('drawerVideosGrid').innerHTML = matched.slice(0, 8).map(function(v){
-      return renderVideoCard(v, true);
+    document.getElementById('drawerVideosGrid').innerHTML = matched.map(function(v){
+      return renderVideoCard(v, false);
     }).join('');
 
+    document.body.classList.add('collection-mode');
     hubDrawer.classList.add('open');
-    hubDrawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    if(!skipPush){
+      history.pushState({ hub: slug }, '', '#collection/' + encodeURIComponent(slug));
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   hubsGrid.addEventListener('click', function(e){
     var card = e.target.closest('[data-hub-slug]');
     if(!card) return;
-    var slug = card.getAttribute('data-hub-slug');
-    if(activeHubSlug === slug && hubDrawer.classList.contains('open')){
-      hubDrawer.classList.remove('open');
-      card.classList.remove('active-hub');
-      activeHubSlug = null;
-    } else {
-      openHubDrawer(slug);
-    }
+    openHubDrawer(card.getAttribute('data-hub-slug'));
   });
 
   document.getElementById('closeDrawerBtn').addEventListener('click', function(){
-    hubDrawer.classList.remove('open');
-    document.querySelectorAll('.hub-card').forEach(function(c){ c.classList.remove('active-hub'); });
-    activeHubSlug = null;
+    closeHubDrawer(false);
   });
+
+  window.addEventListener('popstate', function(){
+    if(location.hash.indexOf('#collection/') === 0){
+      var slug = decodeURIComponent(location.hash.slice('#collection/'.length));
+      openHubDrawer(slug, true);
+    } else if(document.body.classList.contains('collection-mode')){
+      closeHubDrawer(true);
+    }
+  });
+
+  if(location.hash.indexOf('#collection/') === 0){
+    openHubDrawer(decodeURIComponent(location.hash.slice('#collection/'.length)), true);
+  }
 
   document.getElementById('drawerFilterAllBtn').addEventListener('click', function(){
     if(!activeHubSlug) return;
