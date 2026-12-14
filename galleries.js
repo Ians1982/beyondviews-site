@@ -1,12 +1,6 @@
 // ============================================================================
 // BEYOND VIEWS — R2 PHOTO GALLERIES & HERO CONFIGURATION
 // Bucket custom domain: https://media.beyondviews.co.uk
-//
-// HOW TO ADD YOUR R2 PHOTOS:
-// 1. Upload web-sized photos (e.g. 2048px wide JPG/WebP) into a folder in your
-//    Cloudflare R2 bucket `beyondviews`, such as `mauritius-2026/01.jpg`.
-// 2. Add or edit an entry in GALLERIES below with the folder path and filenames.
-// 3. Optionally set HERO_CONFIG.imageUrl to any R2 photo URL for a custom hero!
 // ============================================================================
 
 var MEDIA_BASE = "https://media.beyondviews.co.uk";
@@ -17,7 +11,6 @@ var HERO_CONFIG = {
   subtitle: "From 5.3K coastal road trips across Mauritius and snowy sleigh rides in the Tatra Mountains to volcanic Lanzarote waves, steam trains, and Norfolk night skies.",
   featuredVideoId: "OyPZyYy5a1c",
   featuredVideoLabel: "Watch Featured Film: Mauritius 127 km Grand Tour (5.3K)",
-  // Optional: replace "" with "https://media.beyondviews.co.uk/mauritius-2026/hero.jpg" once uploaded
   heroImageUrl: ""
 };
 
@@ -31,8 +24,7 @@ var GALLERIES = [
     description: "Turquoise lagoons at Pereybere and Mont Choisy, coastal roads after tropical rainstorms, and the abandoned lighthouse island.",
     folder: "mauritius-2026",
     coverYtId: "3XPHjM-iFZM",
-    // Add your uploaded R2 filenames here, e.g. ["01.jpg", "02.jpg", "03.jpg"]
-    // Or objects with captions: [{ file: "01.jpg", caption: "Pereybere Beach at golden hour" }]
+    fullAlbumUrl: "", // Optional: paste Google Drive or Google Photos shared link
     photos: []
   },
   {
@@ -44,6 +36,7 @@ var GALLERIES = [
     description: "Snow-covered pine forests, horse-drawn sleigh trails, and hiking Kościeliska Valley in the High Tatras.",
     folder: "poland-2026",
     coverYtId: "LUJ-C8uyMBg",
+    fullAlbumUrl: "",
     photos: []
   },
   {
@@ -55,6 +48,7 @@ var GALLERIES = [
     description: "Driving the Timanfaya LZ-67 lava fields, giant Atlantic rollers at Tenesar and La Santa, and underwater GoPro rockpools.",
     folder: "lanzarote",
     coverYtId: "2IGE8ttM3ZQ",
+    fullAlbumUrl: "",
     photos: []
   },
   {
@@ -66,6 +60,7 @@ var GALLERIES = [
     description: "Mountain drives from Selçuk to the Turquoise Coast, thermal river mud baths in Dalaman, and Mediterranean starry skies.",
     folder: "turkey-2025",
     coverYtId: "a252D54bFkw",
+    fullAlbumUrl: "",
     photos: []
   },
   {
@@ -77,6 +72,7 @@ var GALLERIES = [
     description: "1,500+ miles across Europe: Weilburg river valleys, Titisee, Menzenschwander waterfalls, and Germany's longest single-loop cable car.",
     folder: "black-forest-2024",
     coverYtId: "kiiV_P4uNvI",
+    fullAlbumUrl: "",
     photos: []
   },
   {
@@ -88,6 +84,7 @@ var GALLERIES = [
     description: "Aurora Borealis displays over Grimston, Perseid meteor star trails, garden hedgehogs, nesting blue tits, and Smartie & Mittens.",
     folder: "wildlife-nightsky",
     coverYtId: "ZTws_YlVYE8",
+    fullAlbumUrl: "",
     photos: []
   }
 ];
