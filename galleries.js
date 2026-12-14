@@ -24,7 +24,7 @@ var GALLERIES = [
     description: "Turquoise lagoons at Pereybere and Mont Choisy, coastal roads after tropical rainstorms, and the abandoned lighthouse island.",
     folder: "mauritius-2026",
     coverYtId: "3XPHjM-iFZM",
-    fullAlbumUrl: "", // Optional: paste Google Drive or Google Photos shared link
+    fullAlbumUrl: "https://drive.google.com/drive/folders/1ZixfpHLkTBvLOxR4MZOkTh3bgI12aUh-",
     photos: []
   },
   {
