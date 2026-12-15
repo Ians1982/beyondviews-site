@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Beyond Views — Photo Galleries &amp; Trips</title>
+  <style>
+    :root{--bg:#0d0f12;--panel:#161920;--panel-2:#1d222c;--text:#eef1f6;--muted:#9aa3b2;--accent:#38bdf8;--ok:#34d399;--border:#272d3a}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;padding:20px}
+    .wrap{max-width:1280px;margin:0 auto}
+    header.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+    header.top h1{font-size:1.5rem}
+    header.top p{color:var(--muted);font-size:0.9rem}
+    nav{display:flex;gap:10px;flex-wrap:wrap}
+    nav a{color:var(--text);text-decoration:none;background:var(--panel);border:1px solid var(--border);padding:7px 13px;border-radius:9px;font-size:0.88rem;font-weight:600}
+    nav a:hover,nav a.active{border-color:var(--accent);color:var(--accent)}
+    .collections{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px;margin-bottom:28px}
+    .col-card{background:var(--panel);border:1px solid var(--border);border-radius:14px;overflow:hidden;cursor:pointer;transition:border-color .15s,transform .15s;display:flex;flex-direction:column}
+    .col-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+    .col-card.active{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+    .col-cover{position:relative;aspect-ratio:16/9;background:#07080a}
+    .col-cover img{width:100%;height:100%;object-fit:cover;display:block}
+    .col-pill{position:absolute;top:10px;left:10px;background:rgba(13,15,18,.88);border:1px solid var(--border);padding:3px 9px;border-radius:999px;font-size:0.74rem;font-weight:700;color:var(--ok)}
+    .col-pill.empty{color:var(--muted)}
+    .col-body{padding:14px;flex:1;display:flex;flex-direction:column;gap:6px}
+    .col-meta{font-size:0.76rem;color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+    .col-title{font-size:1.05rem;font-weight:700}
+    .col-desc{font-size:0.85rem;color:var(--muted)}
+    .viewer{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:18px}
+    .viewer-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--border);margin-bottom:16px}
+    .viewer-head h2{font-size:1.35rem}
+    .viewer-head p{color:var(--muted);font-size:0.9rem;max-width:72ch;margin-top:4px}
+    .btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:9px;font-size:0.86rem;font-weight:600;text-decoration:none;cursor:pointer;border:1px solid var(--border);background:var(--panel-2);color:var(--text)}
+    .btn:hover{border-color:var(--accent)}
+    .btn.primary{background:var(--accent);color:#0b1120;border-color:var(--accent)}
+    .photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+    .photo-card{position:relative;aspect-ratio:4/3;border-radius:11px;overflow:hidden;border:1px solid var(--border);background:#07080a;cursor:pointer}
+    .photo-card:hover{border-color:var(--accent)}
+    .photo-card img{width:100%;height:100%;object-fit:cover;display:block}
+    .photo-num{position:absolute;bottom:6px;right:8px;background:rgba(13,15,18,.82);padding:2px 7px;border-radius:6px;font-size:0.72rem;color:var(--muted)}
+    .empty-state{padding:32px;text-align:center;color:var(--muted);background:var(--panel-2);border-radius:12px}
+    .lightbox{position:fixed;inset:0;background:rgba(5,8,14,.96);display:none;flex-direction:column;justify-content:space-between;z-index:9999;padding:16px}
+    .lightbox.open{display:flex}
+    .lb-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+    .lb-stage{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;margin:12px 0}
+    .lb-stage img{max-width:100%;max-height:80vh;border-radius:10px;object-fit:contain}
+    .lb-nav{display:flex;justify-content:center;align-items:center;gap:14px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div>
+        <h1>Beyond Views — Photo Galleries</h1>
+        <p>Click any collection card to open its R2 photo grid and full-screen Lightbox</p>
+      </div>
+      <nav>
+        <a href="../index.html">Home</a>
+        <a href="../videos/index.html">All Videos &amp; Search</a>
+        <a href="../shorts/index.html">Last 10 Drops</a>
+        <a href="./index.html" class="active">Photo Galleries</a>
+      </nav>
+    </header>
+
+    <section class="collections" id="colGrid"></section>
+
+    <section class="viewer" id="viewer"></section>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <div class="lb-bar">
+      <div id="lbTitle" style="font-weight:700"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a id="lbDrive" class="btn" href="#" target="_blank" rel="noopener noreferrer">Open Original (Drive) ↗</a>
+        <button type="button" class="btn" id="lbClose">Close (Esc) ×</button>
+      </div>
+    </div>
+    <div class="lb-stage" id="lbStage"></div>
+    <div class="lb-nav">
+      <button type="button" class="btn" id="lbPrev">← Prev</button>
+      <span id="lbCount" style="color:var(--muted);font-size:0.86rem"></span>
+      <button type="button" class="btn" id="lbNext">Next →</button>
+    </div>
+  </div>
+
+  <script src="../galleries.js"></script>
+  <script>
+  (function(){
+    const base = (window.MEDIA_BASE || "https://media.beyondviews.co.uk").replace(/\/$/, "");
+    const list = Array.isArray(window.GALLERIES) ? window.GALLERIES : [];
+    let activeIdx = Math.max(0, list.findIndex(g => (g.photos || []).length > 0));
+    let lbIdx = 0;
+
+    function decodeHtml(str){
+      const el = document.createElement("textarea");
+      el.innerHTML = String(str || "");
+      return el.value;
+    }
+    function esc(s){
+      return String(s || "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+    }
+    function coverUrl(g){
+      if (g.photos && g.photos.length){
+        return `${base}/${encodeURIComponent(g.folder)}/${encodeURIComponent(g.photos[0].file)}`;
+      }
+      if (g.coverYtId){
+        return `https://i.ytimg.com/vi/${encodeURIComponent(g.coverYtId)}/hqdefault.jpg`;
+      }
+      return "";
+    }
+    function photoUrl(g, p){
+      return `${base}/${encodeURIComponent(g.folder)}/${encodeURIComponent(p.file)}`;
+    }
+
+    function renderCollections(){
+      const grid = document.getElementById("colGrid");
+      grid.innerHTML = list.map((g, i) => {
+        const count = (g.photos || []).length;
+        const img = coverUrl(g);
+        return `
+          <article class="col-card ${i === activeIdx ? "active" : ""}" data-idx="${i}">
+            <div class="col-cover">
+              ${img ? `<img src="${img}" alt="${esc(decodeHtml(g.title))}" loading="lazy" />` : ""}
+              <span class="col-pill ${count ? "" : "empty"}">${count ? count + " R2 Photos" : "Coming Soon"}</span>
+            </div>
+            <div class="col-body">
+              <div class="col-meta">${esc(decodeHtml(g.location))} • ${esc(decodeHtml(g.date))}</div>
+              <div class="col-title">${esc(decodeHtml(g.title))}</div>
+              <div class="col-desc">${esc(decodeHtml(g.description))}</div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".col-card").forEach(card => {
+        card.addEventListener("click", () => {
+          activeIdx = Number(card.dataset.idx);
+          if (list[activeIdx]?.id) history.replaceState(null, "", "#" + list[activeIdx].id);
+          renderAll();
+          document.getElementById("viewer").scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+    }
+
+    function renderViewer(){
+      const viewer = document.getElementById("viewer");
+      const g = list[activeIdx];
+      if (!g){ viewer.innerHTML = ""; return; }
+      const photos = g.photos || [];
+      const driveBtn = g.fullAlbumUrl
+        ? `<a class="btn primary" href="${esc(g.fullAlbumUrl)}" target="_blank" rel="noopener noreferrer">Open Full Google Drive Album ↗</a>`
+        : "";
+
+      const body = photos.length
+        ? `<div class="photo-grid">${photos.map((p, idx) => `
+            <div class="photo-card" data-pidx="${idx}">
+              <img src="${photoUrl(g, p)}" alt="${esc(decodeHtml(g.title))} #${idx + 1}" loading="lazy" />
+              <span class="photo-num">#${idx + 1}</span>
+            </div>
+          `).join("")}</div>`
+        : `<div class="empty-state">No R2 thumbnails synced for <strong>${esc(decodeHtml(g.title))}</strong> yet. Drop photos into your Drive folder and run your R2 gallery sync to populate this grid automatically.</div>`;
+
+      viewer.innerHTML = `
+        <div class="viewer-head">
+          <div>
+            <h2>${esc(decodeHtml(g.title))}</h2>
+            <p>${esc(decodeHtml(g.description))}</p>
+          </div>
+          <div>${driveBtn}</div>
+        </div>
+        ${body}
+      `;
+
+      viewer.querySelectorAll(".photo-card").forEach(c => {
+        c.addEventListener("click", () => openLightbox(Number(c.dataset.pidx)));
+      });
+    }
+
+    function openLightbox(idx){
+      const g = list[activeIdx];
+      const photos = g?.photos || [];
+      if (!photos.length) return;
+      lbIdx = idx;
+      const p = photos[lbIdx];
+      document.getElementById("lbTitle").textContent = `${decodeHtml(g.title)} — ${p.file}`;
+      document.getElementById("lbCount").textContent = `${lbIdx + 1} of ${photos.length}`;
+      const driveEl = document.getElementById("lbDrive");
+      const targetDrive = p.driveUrl || g.fullAlbumUrl || "";
+      driveEl.style.display = targetDrive ? "inline-flex" : "none";
+      if (targetDrive) driveEl.href = targetDrive;
+      document.getElementById("lbStage").innerHTML = `<img src="${photoUrl(g, p)}" alt="${esc(p.file)}" />`;
+      document.getElementById("lightbox").classList.add("open");
+    }
+
+    function closeLightbox(){
+      document.getElementById("lightbox").classList.remove("open");
+      document.getElementById("lbStage").innerHTML = "";
+    }
+
+    document.getElementById("lbClose").addEventListener("click", closeLightbox);
+    document.getElementById("lbPrev").addEventListener("click", () => {
+      if (lbIdx > 0) openLightbox(lbIdx - 1);
+    });
+    document.getElementById("lbNext").addEventListener("click", () => {
+      const len = (list[activeIdx]?.photos || []).length;
+      if (lbIdx < len - 1) openLightbox(lbIdx + 1);
+    });
+    document.addEventListener("keydown", e => {
+      if (!document.getElementById("lightbox").classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft" && lbIdx > 0) openLightbox(lbIdx - 1);
+      if (e.key === "ArrowRight"){
+        const len = (list[activeIdx]?.photos || []).length;
+        if (lbIdx < len
