@@ -46,8 +46,6 @@ input[type=text],input[type=email],input[type=url],input[type=password],select,t
 .perkbox ul{margin:4px 0 0;padding-left:16px;color:#cbd5e1;font-size:.78rem}
 .gatebox{background:rgba(15,23,42,.88);border:1px solid rgba(56,189,248,.35);border-radius:12px;padding:12px;display:grid;gap:8px}
 .subbox{background:rgba(15,23,42,.7);border:1px solid var(--line);border-radius:10px;padding:10px;display:none;gap:6px}
-.link-muted{background:none;border:0;padding:0;color:#64748b;font-size:.75rem;text-decoration:underline;cursor:pointer;justify-self:end}
-.link-muted:hover{color:var(--muted)}
 </style></head><body>
 <nav class="topbar"><a href="../" style="text-decoration:none;font-weight:700">🧭 Beyond Views</a><div class="pills"><a class="pill" href="../">Home</a><a class="pill" href="../videos/">Videos</a><a class="pill" href="../shorts/">Last 10</a><a class="pill" href="../galleries/">Galleries</a><a class="pill active" href="./">Creators</a><a class="pill" href="#faq">Q&amp;A</a></div></nav>
 <div class="wrap">
@@ -104,7 +102,7 @@ input[type=text],input[type=email],input[type=url],input[type=password],select,t
       <button type="button" class="pill" id="mClose" aria-label="Close modal">✕ Close</button>
     </div>
   </div>
-  <p style="font-size:.82rem;color:var(--muted);margin:6px 0 0">Setup deposits are non-refundable. Remaining balance is requested once your hub is live (unpaid hubs are removed after 48 hours). If you select or pay a different deposit amount than your chosen plan, we will request the exact remaining balance for your plan.</p>
+  <p style="font-size:.82rem;color:var(--muted);margin:6px 0 0">Submit your channel details now—you can pay the setup deposit on Ko-fi now or after submitting (we will send a reminder if unpaid). Remaining balance is requested once your hub goes live.</p>
   <form class="fg" id="appForm">
     <label class="lbl">Selected Plan<select name="tier" id="fTier"><option>Creator Archive (£19/yr)</option><option>Creator + R2 Gallery (£35/yr)</option><option>Studio / Multi-Hub (£59/yr)</option></select></label>
     <div class="perkbox" id="perkBox"></div>
@@ -135,23 +133,18 @@ input[type=text],input[type=email],input[type=url],input[type=password],select,t
 
     <div class="gatebox" id="depositGate">
       <div id="gateInfo" style="font-size:.82rem;color:#e2e8f0"></div>
-      <div id="depositActions" style="display:grid;gap:8px">
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-          <a class="btn btn-sec" id="payDepositBtn" href="https://ko-fi.com/beyondviews" target="_blank" rel="noopener noreferrer">1. Pay £5 Deposit on Ko-fi ↗</a>
-        </div>
-        <label class="chk"><input type="checkbox" id="chkPaid"><span>2. I have paid the non-refundable deposit (include your Ko-fi name or receipt reference below)</span></label>
-        <input type="text" name="depositRef" id="inpDepositRef" placeholder="Ko-fi display name or payment reference *">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <a class="btn btn-sec" id="payDepositBtn" href="https://ko-fi.com/beyondviews" target="_blank" rel="noopener noreferrer">Pay £5 Deposit on Ko-fi ↗</a>
       </div>
-      <button type="button" class="link-muted" id="toggleCodeBtn">Invite / Test Code</button>
-      <div id="codeBox" style="display:none">
-        <input type="password" name="passCode" id="inpPassCode" placeholder="Enter private invite or test code" autocomplete="off">
-      </div>
+      <label class="lbl">Ko-fi Reference or Test Code (optional while testing)
+        <input type="text" name="depositRef" id="inpDepositRef" placeholder="e.g. TEST-KOFI-0002 or Ko-fi receipt ID">
+      </label>
     </div>
 
     <div id="fMsg" style="font-size:.84rem;display:none"></div>
     <div class="mfooter">
       <button type="button" class="btn btn-sec" id="mCloseBottom">Close Form</button>
-      <button type="submit" class="btn" id="subBtn" disabled>Submit Application →</button>
+      <button type="submit" class="btn" id="subBtn">Submit Application →</button>
     </div>
   </form>
 </div></div>
@@ -200,9 +193,8 @@ var inpSlug=document.getElementById("inpSlug"),slugPreview=document.getElementBy
 var chkN=document.getElementById("chkNotify"),boxN=document.getElementById("boxNotify"),inpN=document.getElementById("inpNotify");
 var chkD=document.getElementById("chkDrive"),boxD=document.getElementById("boxDrive"),inpD=document.getElementById("inpDrive");
 var chkM=document.getElementById("chkMulti"),boxM=document.getElementById("boxMulti"),inpM=document.getElementById("inpMulti");
-var gateInfo=document.getElementById("gateInfo"),depActions=document.getElementById("depositActions"),payBtn=document.getElementById("payDepositBtn");
-var chkPaid=document.getElementById("chkPaid"),inpRef=document.getElementById("inpDepositRef"),subBtn=document.getElementById("subBtn");
-var toggleCodeBtn=document.getElementById("toggleCodeBtn"),codeBox=document.getElementById("codeBox"),inpCode=document.getElementById("inpPassCode");
+var gateInfo=document.getElementById("gateInfo"),payBtn=document.getElementById("payDepositBtn");
+var inpRef=document.getElementById("inpDepositRef"),subBtn=document.getElementById("subBtn");
 var fMsg=document.getElementById("fMsg"),mCloseTop=document.getElementById("mClose"),mCloseBottom=document.getElementById("mCloseBottom");
 
 function closeModal(){
@@ -294,20 +286,10 @@ function syncBoxes(){
 }
 function syncGate(){
   var cfg=DEPOSIT_TIERS[fTier.value]||DEPOSIT_TIERS["Creator Archive (£19/yr)"];
-  var hasCode=inpCode.value.trim().length>0;
-  var hasPaid=chkPaid.checked&&inpRef.value.trim().length>=2;
   payBtn.href=cfg.url;
-  payBtn.textContent="1. Pay "+cfg.deposit+" Non-Refundable Deposit on Ko-fi ↗";
-  if(hasCode){
-    depActions.style.display="none";
-    inpRef.required=false;
-    gateInfo.innerHTML="<strong>Invite / Test Pass Code active</strong> — deposit bypassed (verified on server).";
-  }else{
-    depActions.style.display="grid";
-    inpRef.required=true;
-    gateInfo.innerHTML="<strong>Non-refundable deposit: "+cfg.deposit+"</strong> (remaining <strong>"+cfg.balance+"</strong> balance due once live; any deposit tier mismatch is adjusted on the final balance request).";
-  }
-  subBtn.disabled=!(hasCode||hasPaid);
+  payBtn.textContent="Pay "+cfg.deposit+" Deposit on Ko-fi ↗";
+  gateInfo.innerHTML="<strong>Setup deposit: "+cfg.deposit+"</strong> (remaining <strong>"+cfg.balance+"</strong> balance due once live). Enter a Ko-fi reference or <code>TEST-KOFI-0002</code>, or leave blank to submit as unpaid/pending.";
+  subBtn.disabled=false;
 }
 function syncPlan(){
   pBox.innerHTML=PERKS[fTier.value]||"";
@@ -323,13 +305,8 @@ inpSlug.addEventListener("input",function(){
   syncSlugPreview();
 });
 inpChannel.addEventListener("input",syncSlugPreview);
-toggleCodeBtn.addEventListener("click",function(){
-  codeBox.style.display=codeBox.style.display==="none"?"block":"none";
-  if(codeBox.style.display==="block")inpCode.focus();
-});
 fTier.addEventListener("change",syncPlan);
 [chkN,chkD,chkM].forEach(function(c){c.addEventListener("change",syncBoxes)});
-[chkPaid,inpRef,inpCode].forEach(function(el){el.addEventListener("change",syncGate);el.addEventListener("input",syncGate)});
 document.querySelectorAll("[data-tier]").forEach(function(b){b.addEventListener("click",function(){
   fMsg.style.display="none";
   fMsg.textContent="";
@@ -342,36 +319,37 @@ document.getElementById("appForm").addEventListener("submit",function(ev){
   var fd=new FormData(ev.target),data=Object.fromEntries(fd.entries()),msg=fMsg;
   data.slug=cleanSlugInput(data.slug).replace(/-+$/,"");
   var cfg=DEPOSIT_TIERS[data.tier]||DEPOSIT_TIERS["Creator Archive (£19/yr)"];
-  var trimmedCode=(data.passCode||"").trim();
-  if(trimmedCode){
-    data.inviteCode=trimmedCode;
+  var refVal=String(data.depositRef||"").trim();
+  if(!refVal){
+    refVal="UNPAID-PENDING";
+    data.depositRef=refVal;
   }
-  data.depositAmount=trimmedCode?"£0 (Pass Code)":cfg.deposit;
-  data.balanceDue=trimmedCode?"£0 / Agreed Arrangement":cfg.balance;
   var extraNotes=[
-    trimmedCode?"Payment: Invite/Test Pass Code used":("Non-refundable deposit: "+cfg.deposit+" (Ref: "+(data.depositRef||"-")+") · Balance due when live: "+cfg.balance+" (adjusted if deposit tier differs)"),
+    "Deposit input: "+refVal+" (Expected deposit: "+cfg.deposit+", remaining balance: "+cfg.balance+")",
     data.driveLinks?"Drive links: "+data.driveLinks:"",
     data.extraChannels?"Extra channels: "+data.extraChannels:"",
     data.notes||""
   ].filter(Boolean).join("\n");
   data.notes=extraNotes;
-  var headers={"Content-Type":"application/json"};
-  if(trimmedCode){
-    headers["X-Invite-Code"]=trimmedCode;
-  }
   subBtn.disabled=true;subBtn.textContent="Sending…";
-  fetch("https://beyondviews-api.ian-steel-jw.workers.dev/api/creator-apply",{method:"POST",headers:headers,body:JSON.stringify(data)})
+  fetch("https://beyondviews-api.ian-steel-jw.workers.dev/api/creator-apply",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify(data)
+  })
   .then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok)throw new Error(j.error||"Submission rejected");return j})})
-  .then(function(){
+  .then(function(res){
     msg.style.display="block";msg.style.color="#38bdf8";
-    msg.textContent="Application received! We will review your channel, launch your hub within 24 hours, and email your remaining balance link. You can close this form now.";
+    msg.textContent=res.depositVerified
+      ? "Application received with verified deposit! We will build your hub and email your remaining balance link."
+      : "Application received (deposit not yet verified in Ko-fi records). You can pay the deposit on Ko-fi anytime and we will send a reminder if needed.";
     ev.target.reset();syncBoxes();syncGate();syncSlugPreview();syncYouTubePreview();
     mCloseBottom.textContent="Done & Close";
   })
   .catch(function(err){
     msg.style.display="block";msg.style.color="#f87171";
-    msg.textContent=err.message||"Could not submit right now — please check your deposit reference or pass code.";
+    msg.textContent=err.message||"Could not submit right now.";
   })
-  .finally(function(){subBtn.textContent="Submit Application →";syncGate()})
+  .finally(function(){subBtn.disabled=false;subBtn.textContent="Submit Application →";syncGate()})
 })})();
 </script></body></html>
