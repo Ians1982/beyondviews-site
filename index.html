@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="Beyond Views — A curated, distraction-free home for independent YouTube creators, searchable video archives, themed collections, and R2 photo galleries. Featuring flagship creator Adventures of Ian.">
 <link rel="canonical" href="https://beyondviews.co.uk/">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
+<link rel="icon" type="image/svg+xml" href="./assets/logo-mark.svg">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
@@ -14,7 +14,7 @@
 <meta property="og:title" content="Beyond Views — Curated Creator Hubs, Video Archives &amp; Photo Galleries">
 <meta property="og:description" content="A distraction-free home for independent YouTube creators, searchable archives, themed collections, and R2 photo galleries — led by flagship creator Adventures of Ian.">
 <meta property="og:url" content="https://beyondviews.co.uk/">
-<meta property="og:image" content="https://i.ytimg.com/vi/OyPZyYy5a1c/maxresdefault.jpg">
+<meta property="og:image" content="https://beyondviews.co.uk/logo-banner.jpg">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="720">
 <meta property="og:image:alt" content="Beyond Views — Curated Creator Hubs &amp; Travel Archives">
@@ -23,7 +23,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Beyond Views — Curated Creator Hubs, Video Archives &amp; Photo Galleries">
 <meta name="twitter:description" content="A distraction-free home for independent YouTube creators, searchable archives, themed collections, and R2 photo galleries — led by flagship creator Adventures of Ian.">
-<meta name="twitter:image" content="https://i.ytimg.com/vi/OyPZyYy5a1c/maxresdefault.jpg">
+<meta name="twitter:image" content="https://beyondviews.co.uk/logo-banner.jpg">
 
 <title>Beyond Views — Curated Creator Hubs, Video Archives &amp; Photo Galleries</title>
 <link rel="stylesheet" href="styles.css">
@@ -34,7 +34,7 @@
 <div class="nav-backdrop" id="navBackdrop"></div>
 <aside class="sidenav" id="sideNav" aria-label="Site navigation">
   <div class="sidenav-head">
-    <span class="sidenav-brand">🧭 Beyond Views</span>
+    <span class="sidenav-brand"><img src="./assets/logo-mark.svg" alt="" width="22" height="22"><span>Beyond Views</span></span>
     <button type="button" class="sidenav-toggle" id="railToggleBtn" title="Expand or minimize navigation">‹</button>
   </div>
   <a href="#top" class="side-jump active-page" title="Front Door"><span class="rail-ico">🏠</span><span class="rail-lbl">Front Door</span></a>
@@ -64,7 +64,7 @@
   <div class="topbar-inner">
     <div class="topbar-left">
       <button type="button" class="menu-toggle" id="openSideNav" aria-expanded="false" aria-controls="sideNav">☰ Nav</button>
-      <a class="brand" href="#top"><span class="brand-dot"></span>Beyond Views <small>beyondviews.co.uk</small></a>
+      <a class="brand" href="#top"><img src="./assets/logo-mark.svg" alt="" width="24" height="24">Beyond Views <small>beyondviews.co.uk</small></a>
       <a class="pill-btn" href="./creators/">Creators</a>
       <a class="pill-btn" href="./videos/">Videos</a>
       <a class="pill-btn" href="./shorts/">Last 10</a>
@@ -88,8 +88,13 @@
     <img class="hero-bg" id="heroImg" src="https://i.ytimg.com/vi/OyPZyYy5a1c/maxresdefault.jpg" alt="Beyond Views scenic showcase">
     <div class="hero-grad"></div>
     <div class="hero-content">
-      <span class="hero-eyebrow" id="heroEyebrow">Independent Creator Archive &amp; Discovery Hub</span>
-      <h1 id="heroTitle">Beyond the Algorithm. Built for Real Channels.</h1>
+      <div class="hero-brand-lockup">
+        <img src="./assets/logo-mark.svg" alt="Beyond Views Compass Logo" width="60" height="60">
+        <div>
+          <span class="hero-eyebrow" id="heroEyebrow">Independent Creator Archive &amp; Discovery Hub</span>
+          <h1 id="heroTitle">Beyond the Algorithm. Built for Real Channels.</h1>
+        </div>
+      </div>
       <p id="heroSub">Beyond Views gives independent YouTube creators a clean, permanent home—organizing full back-catalogues into searchable archives, themed collections, watch-progress trackers, and high-resolution R2 photo galleries without algorithmic clutter.</p>
       <div class="hero-pillars">
         <span class="pillar-chip">🧭 Distraction-Free Creator Hubs</span>
