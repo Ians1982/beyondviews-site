@@ -1329,5 +1329,32 @@
   render();
 })();
 </script>
+
+<!-- Beyond Views Analytics Tracker -->
+<script>
+(function(){
+  const API="https://beyondviews-api.ian-steel-jw.workers.dev/api/track";
+  const vid=localStorage.getItem("bv_vid")||(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2));
+  localStorage.setItem("bv_vid",vid);
+  const sid=sessionStorage.getItem("bv_sid")||(crypto.randomUUID?crypto.randomUUID():String(Date.now()));
+  sessionStorage.setItem("bv_sid",sid);
+  const start=Date.now();
+  function send(p,b){
+    const body=JSON.stringify(Object.assign({sessionId:sid,visitorHash:vid,pagePath:location.pathname+location.hash,referrer:document.referrer||""},p));
+    if(b&&navigator.sendBeacon){navigator.sendBeacon(API,new Blob([body],{type:"application/json"}));}
+    else{fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body,keepalive:true}).catch(()=>{});}
+  }
+  send({eventType:"pageview",targetId:location.hash||"home"},false);
+  document.addEventListener("click",function(e){
+    const img=e.target.closest("img"),card=e.target.closest("[data-id],.card,.gal-card,a");
+    const lbl=(img&&(img.alt||img.src.split("/").pop()))||(card&&(card.getAttribute("data-id")||card.textContent.trim().slice(0,60)))||"";
+    if(lbl)send({eventType:"click",targetId:lbl.slice(0,120)},false);
+  },true);
+  function flush(){const s=Math.round((Date.now()-start)/1000);if(s>1)send({eventType:"heartbeat",durationSec:s},true);}
+  document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")flush();});
+  window.addEventListener("pagehide",flush);
+})();
+</script>
+
 </body>
 </html>
