@@ -28,7 +28,7 @@ var CREATORS = [
     "featured": true,
     "active": true,
     "renewsOn": "2099-12-31",
-    "coverYtId": "OyPZyYy5a1c",
+    "coverYtId": "-O_skLtphQA",
     "bio": "4K coastal drives, snowy mountain rail journeys, underwater wildlife, and R2 photo galleries."
   }
 ];

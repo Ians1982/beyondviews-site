@@ -1,4 +1,6 @@
-window.PLAYLISTS = ["Uploads"];
+window.PLAYLISTS = [
+  "Uploads"
+];
 window.VIDEOS = [
   {
     "id": "ialuvUTbubc",
