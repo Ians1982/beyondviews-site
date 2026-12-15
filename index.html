@@ -983,7 +983,7 @@
     }
 
     return '<article class="gal-card">'
-      + '<div class="gal-cover"><img src="'+esc(coverSrc)+'" alt="'+esc(g.title)+'" loading="lazy">'
+      + '<div class="gal-cover" + '\" style=\"cursor:pointer\" onclick=\"if(g.photos&&g.photos.length){openLightbox(\''+g.id+'\',0)}else if(g.fullAlbumUrl){window.open(\''+g.fullAlbumUrl+'\',\'_blank\')}\" data-x=\"'><img src="'+esc(coverSrc)+'" alt="'+esc(g.title)+'" loading="lazy">'
       + '<span class="gal-status">'+(hasPhotos ? g.photos.length + ' R2 Photos' : 'R2 Album Slot')+'</span></div>'
       + '<div class="gal-body"><div class="gal-meta">'+esc(g.location)+' · '+esc(g.date)+'</div>'
       + '<div class="gal-title">'+esc(g.title)+'</div>'
