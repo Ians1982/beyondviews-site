@@ -6,7 +6,7 @@ window.VIDEOS = [
     "id": "BoWHJfEbV_g",
     "title": "English Oak Coffee Table - Complete Build",
     "published": "3 wk ago",
-    "views": 0,
+    "views": 499,
     "playlist": "Uploads",
     "type": "video"
   },
@@ -22,7 +22,7 @@ window.VIDEOS = [
     "id": "YZ0LscIV_Rk",
     "title": "TV Stand Ep 4 - Completion",
     "published": "1 mo ago",
-    "views": 0,
+    "views": 388,
     "playlist": "Uploads",
     "type": "video"
   },
@@ -30,7 +30,7 @@ window.VIDEOS = [
     "id": "Pnq9ilDW8U8",
     "title": "TV Stand Ep 3",
     "published": "1 mo ago",
-    "views": 0,
+    "views": 340,
     "playlist": "Uploads",
     "type": "video"
   },
@@ -38,7 +38,7 @@ window.VIDEOS = [
     "id": "TSCROn_RoZY",
     "title": "TV Stand Ep 2 - The glue up!",
     "published": "2 mo ago",
-    "views": 0,
+    "views": 175,
     "playlist": "Uploads",
     "type": "video"
   },
@@ -46,7 +46,7 @@ window.VIDEOS = [
     "id": "jHLUP0OW_GQ",
     "title": "Vacmaster Workshop Dust Extraction - Review",
     "published": "3 mo ago",
-    "views": 0,
+    "views": 585,
     "playlist": "Uploads",
     "type": "video"
   },
@@ -54,7 +54,7 @@ window.VIDEOS = [
     "id": "hf0Q6Z0tnbU",
     "title": "English Oak TV Stand Ep1 - Cutting the boards",
     "published": "3 mo ago",
-    "views": 0,
+    "views": 296,
     "playlist": "Uploads",
     "type": "video"
   },
@@ -62,7 +62,7 @@ window.VIDEOS = [
     "id": "4KxlGHSkiHY",
     "title": "Building a Solid Oak Console Table | The Finished Build",
     "published": "7 mo ago",
-    "views": 0,
+    "views": 195,
     "playlist": "Uploads",
     "type": "video"
   },
@@ -70,7 +70,7 @@ window.VIDEOS = [
     "id": "yIvYj3Jxbfc",
     "title": "Oak Console Table - Making the Drawer & Top (Part 6)",
     "published": "7 mo ago",
-    "views": 0,
+    "views": 138,
     "playlist": "Uploads",
     "type": "video"
   },
@@ -78,7 +78,7 @@ window.VIDEOS = [
     "id": "ibypGpsjroc",
     "title": "Oak Console Table Ep 5 - Cutting the Drawer Front",
     "published": "9 mo ago",
-    "views": 0,
+    "views": 93,
     "playlist": "Uploads",
     "type": "video"
   },
@@ -86,7 +86,7 @@ window.VIDEOS = [
     "id": "q-3rr9E2LHM",
     "title": "Oak Console Table - Making Table Legs from Scrap Oak | Ep 4",
     "published": "9 mo ago",
-    "views": 0,
+    "views": 123,
     "playlist": "Uploads",
     "type": "video"
   },
@@ -94,7 +94,7 @@ window.VIDEOS = [
     "id": "nIayuEINvjg",
     "title": "Oak Console Table - Apron Joinery | Episode 3",
     "published": "11 mo ago",
-    "views": 0,
+    "views": 188,
     "playlist": "Uploads",
     "type": "video"
   },
@@ -102,7 +102,7 @@ window.VIDEOS = [
     "id": "BD3TBI5E4uc",
     "title": "Oak Console Table - Prepping the table top | Episode 2",
     "published": "1 yr ago",
-    "views": 0,
+    "views": 169,
     "playlist": "Uploads",
     "type": "video"
   },
@@ -110,7 +110,7 @@ window.VIDEOS = [
     "id": "N3C_i8CEQyQ",
     "title": "Oak Console Table - Planning and Designing | Episode 1",
     "published": "1 yr ago",
-    "views": 0,
+    "views": 250,
     "playlist": "Uploads",
     "type": "video"
   },
@@ -118,7 +118,7 @@ window.VIDEOS = [
     "id": "FPmzUnUmVpg",
     "title": "Making a Hank Chair episode 8 - completion",
     "published": "1 yr ago",
-    "views": 0,
+    "views": 941,
     "playlist": "Uploads",
     "type": "video"
   },
@@ -126,7 +126,7 @@ window.VIDEOS = [
     "id": "QG-z29psy-A",
     "title": "Making a Hank Chair episode 7 - nearly there",
     "published": "1 yr ago",
-    "views": 0,
+    "views": 301,
     "playlist": "Uploads",
     "type": "video"
   },
@@ -134,7 +134,7 @@ window.VIDEOS = [
     "id": "cp4cLP71sLc",
     "title": "Making a Hank Chair episode 6 Clamping and cutting and sanding and #deathmetal",
     "published": "1 yr ago",
-    "views": 0,
+    "views": 195,
     "playlist": "Uploads",
     "type": "video"
   },
@@ -142,7 +142,7 @@ window.VIDEOS = [
     "id": "qRlGUiYb-1w",
     "title": "Making a Hank Chair episode 5",
     "published": "1 yr ago",
-    "views": 0,
+    "views": 502,
     "playlist": "Uploads",
     "type": "video"
   },
@@ -150,7 +150,7 @@ window.VIDEOS = [
     "id": "kmSdqu-bkWU",
     "title": "Making a Hank Chair episode 4",
     "published": "1 yr ago",
-    "views": 0,
+    "views": 443,
     "playlist": "Uploads",
     "type": "video"
   },
@@ -158,7 +158,7 @@ window.VIDEOS = [
     "id": "NcN296YQz0U",
     "title": "Making a Hank Chair episode 3",
     "published": "1 yr ago",
-    "views": 0,
+    "views": 589,
     "playlist": "Uploads",
     "type": "video"
   },
@@ -166,7 +166,7 @@ window.VIDEOS = [
     "id": "gX6-r0cqHZc",
     "title": "Making a Hank Chair episode 2",
     "published": "1 yr ago",
-    "views": 0,
+    "views": 705,
     "playlist": "Uploads",
     "type": "video"
   },
@@ -182,7 +182,7 @@ window.VIDEOS = [
     "id": "4Hl8UM9YOVM",
     "title": "End tables part 5 - the finale",
     "published": "1 yr ago",
-    "views": 0,
+    "views": 219,
     "playlist": "Uploads",
     "type": "video"
   },
@@ -190,7 +190,7 @@ window.VIDEOS = [
     "id": "7HkGfx8YUm8",
     "title": "End tables part 4",
     "published": "1 yr ago",
-    "views": 0,
+    "views": 230,
     "playlist": "Uploads",
     "type": "video"
   },
@@ -198,7 +198,7 @@ window.VIDEOS = [
     "id": "Oecg2o2bPIs",
     "title": "End Tables part 3",
     "published": "1 yr ago",
-    "views": 0,
+    "views": 333,
     "playlist": "Uploads",
     "type": "video"
   },
@@ -206,7 +206,7 @@ window.VIDEOS = [
     "id": "xgHq1UjnoDM",
     "title": "End Tables part 2",
     "published": "1 yr ago",
-    "views": 0,
+    "views": 264,
     "playlist": "Uploads",
     "type": "video"
   },
@@ -214,7 +214,7 @@ window.VIDEOS = [
     "id": "iXCdhuowBME",
     "title": "English Oak End Tables Part 1",
     "published": "1 yr ago",
-    "views": 0,
+    "views": 260,
     "playlist": "Uploads",
     "type": "video"
   },
@@ -222,7 +222,7 @@ window.VIDEOS = [
     "id": "6XIS2CklhuE",
     "title": "Walnut Epoxy Experiment 5",
     "published": "1 yr ago",
-    "views": 0,
+    "views": 168,
     "playlist": "Uploads",
     "type": "video"
   },
@@ -230,7 +230,7 @@ window.VIDEOS = [
     "id": "eT5yMiIfRpU",
     "title": "Walnut Epoxy Experiment 4",
     "published": "1 yr ago",
-    "views": 0,
+    "views": 74,
     "playlist": "Uploads",
     "type": "video"
   },
@@ -238,7 +238,7 @@ window.VIDEOS = [
     "id": "DMo8FkhYg60",
     "title": "Walnut Epoxy Experiment 3 - It's Jim!",
     "published": "1 yr ago",
-    "views": 0,
+    "views": 188,
     "playlist": "Uploads",
     "type": "video"
   },
