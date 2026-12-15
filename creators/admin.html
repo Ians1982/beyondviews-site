@@ -3,6 +3,7 @@ body{margin:0;background:#090d16;color:#f1f5f9;font-family:Inter,system-ui,sans-
 .wrap{max-width:1000px;margin:0 auto}.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
 input{padding:8px 12px;border-radius:10px;border:1px solid rgba(148,163,184,.2);background:#111827;color:#fff}
 .btn{padding:8px 14px;border-radius:999px;border:0;background:#38bdf8;color:#06131f;font-weight:700;cursor:pointer;text-decoration:none;font-size:.82rem;display:inline-block}
+.btn-sec{background:#1e293b;color:#f1f5f9}
 .card{background:#111827;border:1px solid rgba(148,163,184,.16);border-radius:14px;padding:16px;margin-bottom:12px}
 .tag{font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;background:#1e293b;color:#38bdf8;text-transform:uppercase}
 </style></head><body><div class="wrap">
@@ -11,28 +12,186 @@ input{padding:8px 12px;border-radius:10px;border:1px solid rgba(148,163,184,.2);
 <div id="list"></div></div>
 <script>
 var TIER_LINKS = {
-  "Creator Archive (£19/yr)": "https://ko-fi.com/beyondviews",
+  "Creator Archive (£19/yr)": "https://ko-fi.com/s/54083831a7",
   "Creator + R2 Gallery (£35/yr)": "https://ko-fi.com/beyondviews",
   "Studio / Multi-Hub (£59/yr)": "https://ko-fi.com/beyondviews"
 };
 var tokEl=document.getElementById("tok"),listEl=document.getElementById("list");
 tokEl.value=localStorage.getItem("bv_admin_tok")||"";
 function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function normSlug(raw, fallback){
+  var s=String(raw||fallback||"").trim().toLowerCase()
+    .replace(/^@+/,"")
+    .replace(/[^a-z0-9]+/g,"-")
+    .replace(/^-+|-+$/g,"");
+  return s||"creator-hub";
+}
+function normHandle(h){
+  var c=String(h||"").trim();
+  if(!c)return"@creator";
+  return c.charAt(0)==="@"?c:"@"+c;
+}
+function shQuote(v){
+  return "'"+String(v||"").replace(/'/g,"'\"'\"'")+"'";
+}
+function buildNasScript(a){
+  var slug=normSlug(a.slug, a.channel_name||a.handle);
+  var name=String(a.channel_name||slug).trim();
+  var handle=normHandle(a.handle);
+  var bio=String(a.notes||(name+" creator archive and video hub on Beyond Views.")).trim();
+  var ytPath=handle.replace(/^@+/,"@");
+
+  return [
+    "set -e",
+    "REPO=/volume1/git/beyondviews-site",
+    "SLUG="+shQuote(slug),
+    "NAME="+shQuote(name),
+    "HANDLE="+shQuote(handle),
+    "BIO="+shQuote(bio),
+    "COVER_YT_ID="+shQuote("OyPZyYy5a1c"),
+    "",
+    "CREATORS_JS=\"$REPO/creators.js\"",
+    "[ -f \"$CREATORS_JS\" ] || CREATORS_JS=\"$REPO/creators/creators.js\"",
+    "",
+    "CREATORS_JS=\"$CREATORS_JS\" SLUG=\"$SLUG\" NAME=\"$NAME\" HANDLE=\"$HANDLE\" BIO=\"$BIO\" COVER_YT_ID=\"$COVER_YT_ID\" node -e '",
+    "const fs = require(\"fs\");",
+    "const p = process.env.CREATORS_JS;",
+    "let src = fs.readFileSync(p, \"utf8\");",
+    "const entry = {",
+    "  slug: process.env.SLUG,",
+    "  name: process.env.NAME,",
+    "  handle: process.env.HANDLE,",
+    "  bio: process.env.BIO,",
+    "  coverYtId: process.env.COVER_YT_ID,",
+    "  url: \"../c/\" + process.env.SLUG + \"/\",",
+    "  active: true",
+    "};",
+    "if (!src.includes(\"\\\"\" + entry.slug + \"\\\"\") && !src.includes(\"'\''\" + entry.slug + \"'\''\")) {",
+    "  const idx = src.indexOf(\"[\");",
+    "  if (idx === -1) throw new Error(\"Could not find array start in creators.js\");",
+    "  const serialized = JSON.stringify(entry, null, 2);",
+    "  src = src.slice(0, idx + 1) + \"\\n  \" + serialized.split(\"\\n\").join(\"\\n  \") + \",\" + src.slice(idx + 1);",
+    "  fs.writeFileSync(p, src, \"utf8\");",
+    "  console.log(\"Added \" + entry.slug + \" to \" + p);",
+    "} else {",
+    "  console.log(entry.slug + \" already in \" + p);",
+    "}",
+    "'",
+    "",
+    "mkdir -p \"$REPO/c/$SLUG\"",
+    "cat << EOF > \"$REPO/c/$SLUG/index.html\"",
+    "<!DOCTYPE html>",
+    "<html lang=\"en\">",
+    "<head>",
+    "  <meta charset=\"UTF-8\" />",
+    "  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />",
+    "  <title>${NAME} (${HANDLE}) — Beyond Views</title>",
+    "  <style>",
+    "    :root { --bg:#0b1120; --panel:#151f32; --panel-2:#1c2942; --text:#f8fafc; --muted:#94a3b8; --accent:#38bdf8; --border:#2b3b57; }",
+    "    * { box-sizing:border-box; margin:0; padding:0; }",
+    "    body { font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; padding:1.5rem 1rem 3.5rem; }",
+    "    .wrap { max-width:1080px; margin:0 auto; }",
+    "    .top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.75rem; margin-bottom:1.25rem; }",
+    "    .nav { display:flex; gap:.5rem; flex-wrap:wrap; }",
+    "    .btn { display:inline-flex; align-items:center; gap:.4rem; padding:.55rem .95rem; border-radius:9px; font-size:.86rem; font-weight:600; text-decoration:none; border:1px solid var(--border); background:var(--panel); color:var(--text); cursor:pointer; }",
+    "    .btn:hover { border-color:var(--accent); }",
+    "    .btn-primary { background:var(--accent); color:#0b1120; border-color:var(--accent); }",
+    "    .hero { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:1.4rem; display:grid; grid-template-columns:280px 1fr; gap:1.25rem; align-items:center; }",
+    "    @media (max-width:760px) { .hero { grid-template-columns:1fr; } }",
+    "    .hero img { width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:11px; border:1px solid var(--border); display:block; }",
+    "    .handle { color:var(--accent); font-size:.9rem; font-weight:700; margin-top:.2rem; }",
+    "    .bio { color:var(--muted); margin-top:.55rem; font-size:.95rem; }",
+    "    .card { margin-top:1.25rem; background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:1.35rem; }",
+    "    .card h2 { font-size:1.1rem; margin-bottom:.45rem; }",
+    "    .card p { color:var(--muted); font-size:.9rem; }",
+    "    .pill { display:inline-block; margin-top:.75rem; padding:.25rem .65rem; border-radius:999px; font-size:.76rem; font-weight:700; background:var(--panel-2); color:var(--accent); border:1px solid var(--border); }",
+    "  </style>",
+    "</head>",
+    "<body>",
+    "  <div class=\"wrap\">",
+    "    <div class=\"top\">",
+    "      <div class=\"nav\">",
+    "        <a class=\"btn\" href=\"../../\">← Beyond Views Home</a>",
+    "        <a class=\"btn\" href=\"../../creators/\">All Creators</a>",
+    "      </div>",
+    "      <a class=\"btn btn-primary\" href=\"https://www.youtube.com/" + ytPath + "\" target=\"_blank\" rel=\"noopener noreferrer\">Open YouTube Channel ↗</a>",
+    "    </div>",
+    "",
+    "    <section class=\"hero\">",
+    "      <img src=\"https://i.ytimg.com/vi/${COVER_YT_ID}/hqdefault.jpg\" alt=\"${NAME} preview\" loading=\"lazy\" />",
+    "      <div>",
+    "        <span class=\"pill\">Creator Hub • Active</span>",
+    "        <h1 style=\"font-size:1.65rem;margin-top:.55rem;\">${NAME}</h1>",
+    "        <div class=\"handle\">${HANDLE}</div>",
+    "        <p class=\"bio\">${BIO}</p>",
+    "        <div class=\"nav\" style=\"margin-top:1rem;\">",
+    "          <a class=\"btn btn-primary\" href=\"https://www.youtube.com/" + ytPath + "/videos\" target=\"_blank\" rel=\"noopener noreferrer\">Watch Uploads ↗</a>",
+    "          <a class=\"btn\" href=\"https://www.youtube.com/" + ytPath + "/streams\" target=\"_blank\" rel=\"noopener noreferrer\">Live Streams ↗</a>",
+    "        </div>",
+    "      </div>",
+    "    </section>",
+    "",
+    "    <section class=\"card\">",
+    "      <h2>Archive &amp; Gallery Status</h2>",
+    "      <p>Hub provisioned at <code>/c/${SLUG}/</code>. Connect your daily YouTube video/playlist sync and R2 photo gallery items to populate the searchable archive grid here.</p>",
+    "    </section>",
+    "  </div>",
+    "</body>",
+    "</html>",
+    "EOF",
+    "",
+    "REL_CREATORS_JS=\"${CREATORS_JS#$REPO/}\"",
+    "git -C \"$REPO\" add \"$REL_CREATORS_JS\" \"c/$SLUG/index.html\"",
+    "git -C \"$REPO\" commit -m \"Publish ${NAME} (${SLUG}) creator hub\"",
+    "git -C \"$REPO\" push origin main",
+    "echo \"CREATOR_LIVE_PUSH_OK\""
+  ].join("\n");
+}
+var cachedApps=[];
+function copyText(text, btn){
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){
+      var prev=btn.textContent;
+      btn.textContent="Copied NAS Script!";
+      setTimeout(function(){btn.textContent=prev;},1800);
+    });
+  }else{
+    var ta=document.createElement("textarea");
+    ta.value=text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+    var prev=btn.textContent;
+    btn.textContent="Copied NAS Script!";
+    setTimeout(function(){btn.textContent=prev;},1800);
+  }
+}
 function load(){var t=tokEl.value.trim();localStorage.setItem("bv_admin_tok",t);
 fetch("https://beyondviews-api.ian-steel-jw.workers.dev/api/creator-applications",{headers:{"X-Admin-Password":t}})
 .then(function(r){if(!r.ok)throw new Error("Unauthorized");return r.json()})
-.then(function(rows){if(!rows.length){listEl.innerHTML="<p>No applications yet.</p>";return}
-listEl.innerHTML=rows.map(function(a){
+.then(function(rows){cachedApps=rows||[];if(!cachedApps.length){listEl.innerHTML="<p>No applications yet.</p>";return}
+listEl.innerHTML=cachedApps.map(function(a,idx){
+  var slug=normSlug(a.slug, a.channel_name||a.handle);
+  var handle=normHandle(a.handle);
   var payUrl=TIER_LINKS[a.tier]||"https://ko-fi.com/beyondviews";
   var subj=encodeURIComponent("Your Beyond Views Creator Hub is Approved ("+a.tier+")");
-  var body=encodeURIComponent("Hi "+a.channel_name+",\n\nGreat news — your channel ("+a.handle+") has been approved for Beyond Views!\n\nSelected Plan: "+a.tier+"\nComplete your annual pass here:\n"+payUrl+"\n\nOnce paid, we will launch your hub at https://beyondviews.co.uk/c/"+(a.slug||"your-channel")+"/ within 24 hours.\n\nCheers,\nIan — Beyond Views");
-  return '<div class="card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><strong>'+esc(a.channel_name)+' ('+esc(a.handle)+')</strong><span class="tag">'+esc(a.status)+' · '+esc(a.tier)+'</span></div>'
-    +'<div style="font-size:.84rem;color:#94a3b8;margin:6px 0">Email: '+esc(a.email)+' · Slug: /c/'+esc(a.slug||"-")+'/ · Extra notify: '+esc(a.extra_contact||"No")+' · Drive: '+(a.opt_drive?"Yes":"No")+' · Multi: '+(a.opt_multi?"Yes":"No")+'</div>'
+  var body=encodeURIComponent("Hi "+a.channel_name+",\n\nGreat news — your channel ("+handle+") has been approved for Beyond Views!\n\nSelected Plan: "+a.tier+"\nComplete your annual pass here:\n"+payUrl+"\n\nOnce paid, we will launch your hub at https://beyondviews.co.uk/c/"+slug+"/ within 24 hours.\n\nCheers,\nIan — Beyond Views");
+  var ytHref="https://www.youtube.com/"+encodeURIComponent(handle);
+  return '<div class="card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><strong>'+esc(a.channel_name)+' ('+esc(handle)+')</strong><span class="tag">'+esc(a.status)+' · '+esc(a.tier)+'</span></div>'
+    +'<div style="font-size:.84rem;color:#94a3b8;margin:6px 0">Email: '+esc(a.email)+' · Slug: /c/'+esc(slug)+'/ · Extra notify: '+esc(a.extra_contact||"No")+' · Drive: '+(a.opt_drive?"Yes":"No")+' · Multi: '+(a.opt_multi?"Yes":"No")+'</div>'
     +(a.notes?'<div style="font-size:.84rem;margin-bottom:8px">Notes: '+esc(a.notes)+'</div>':'')
     +'<div style="display:flex;gap:8px;flex-wrap:wrap">'
     +'<a class="btn" href="mailto:'+esc(a.email)+'?subject='+subj+'&body='+body+'">Approve &amp; Email Exact Payment Link ↗</a>'
-    +'<a class="btn" style="background:#1e293b;color:#f1f5f9" href="https://www.youtube.com/'+esc(a.handle)+'" target="_blank" rel="noopener noreferrer">Check YouTube ↗</a>'
-    +'</div></div>'}).join("")})
+    +'<button type="button" class="btn btn-sec copy-nas-btn" data-idx="'+idx+'">Copy NAS Task Script</button>'
+    +'<a class="btn btn-sec" href="'+ytHref+'" target="_blank" rel="noopener noreferrer">Check YouTube ↗</a>'
+    +'</div></div>'}).join("");
+listEl.querySelectorAll(".copy-nas-btn").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var item=cachedApps[Number(btn.getAttribute("data-idx"))];
+    if(item)copyText(buildNasScript(item), btn);
+  });
+});})
 .catch(function(){listEl.innerHTML="<p style='color:#f87171'>Invalid token or API not wired yet.</p>"})}
 document.getElementById("loadBtn").addEventListener("click",load);if(tokEl.value)load();
 </script></body></html>
