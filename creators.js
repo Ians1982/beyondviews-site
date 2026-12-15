@@ -1,25 +1,16 @@
 var CREATORS = [
   {
-    "slug": "norfolk-garden",
-    "name": "Norfolk Garden",
-    "handle": "@Norfolk_Garden",
-    "bio": "Daytime garden birdsong livestreams, wildlife clips, and Norfolk garden transformation timelapses.",
+    "slug": "adventures-of-ian",
+    "name": "Adventures of Ian (Beyond Views)",
+    "handle": "@Adventures_of_Ian",
+    "url": "../",
+    "youtubeUrl": "https://www.youtube.com/@Adventures_of_Ian",
+    "niche": "4K Travel Films, Driving Timelapses & Wildlife",
+    "tier": "Studio Flagship",
+    "featured": true,
+    "active": true,
+    "renewsOn": "2099-12-31",
     "coverYtId": "OyPZyYy5a1c",
-    "url": "../c/norfolk-garden/",
-    "active": true
-  },
-  {
-    slug: "adventures-of-ian",
-    name: "Adventures of Ian (Beyond Views)",
-    handle: "@Adventures_of_Ian",
-    url: "../",
-    youtubeUrl: "https://www.youtube.com/@Adventures_of_Ian",
-    niche: "4K Travel Films, Driving Timelapses & Wildlife",
-    tier: "Studio Flagship",
-    featured: true,
-    active: true,
-    renewsOn: "2099-12-31",
-    coverYtId: "OyPZyYy5a1c",
-    bio: "4K coastal drives, snowy mountain rail journeys, underwater wildlife, and R2 photo galleries."
+    "bio": "4K coastal drives, snowy mountain rail journeys, underwater wildlife, and R2 photo galleries."
   }
 ];
