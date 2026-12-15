@@ -4,28 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Beyond Views — 4K travel films, driving timelapses, wildlife encounters, night-sky photography, and trip galleries by Adventures of Ian.">
+<meta name="description" content="Beyond Views — A curated, distraction-free home for independent YouTube creators, searchable video archives, themed collections, and R2 photo galleries. Featuring flagship creator Adventures of Ian.">
 <link rel="canonical" href="https://beyondviews.co.uk/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Beyond Views">
-<meta property="og:title" content="Beyond Views — Travel Films, Timelapses &amp; Photo Galleries">
-<meta property="og:description" content="4K travel films, driving timelapses, wildlife encounters, night-sky photography, and trip galleries by Adventures of Ian.">
+<meta property="og:title" content="Beyond Views — Curated Creator Hubs, Video Archives &amp; Photo Galleries">
+<meta property="og:description" content="A distraction-free home for independent YouTube creators, searchable archives, themed collections, and R2 photo galleries — led by flagship creator Adventures of Ian.">
 <meta property="og:url" content="https://beyondviews.co.uk/">
 <meta property="og:image" content="https://i.ytimg.com/vi/OyPZyYy5a1c/maxresdefault.jpg">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="720">
-<meta property="og:image:alt" content="Mauritius Grand Tour driving timelapse — Beyond Views">
+<meta property="og:image:alt" content="Beyond Views — Curated Creator Hubs &amp; Travel Archives">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Beyond Views — Travel Films, Timelapses &amp; Photo Galleries">
-<meta name="twitter:description" content="4K travel films, driving timelapses, wildlife encounters, night-sky photography, and trip galleries by Adventures of Ian.">
+<meta name="twitter:title" content="Beyond Views — Curated Creator Hubs, Video Archives &amp; Photo Galleries">
+<meta name="twitter:description" content="A distraction-free home for independent YouTube creators, searchable archives, themed collections, and R2 photo galleries — led by flagship creator Adventures of Ian.">
 <meta name="twitter:image" content="https://i.ytimg.com/vi/OyPZyYy5a1c/maxresdefault.jpg">
 
-<title>Beyond Views — Travel Films, Timelapses &amp; Photo Galleries</title>
+<title>Beyond Views — Curated Creator Hubs, Video Archives &amp; Photo Galleries</title>
 <style>
   :root{
     --bg:#f8fafc; --surface:#ffffff; --surface2:#f1f5f9; --text:#0f172a; --muted:#64748b;
@@ -135,16 +135,18 @@
 
   .wrap{width:100%;max-width:var(--max-w);margin:0 auto;padding:14px 18px 64px}
 
-  /* Compact Hero */
-  .hero{position:relative;border-radius:16px;overflow:hidden;background:var(--hero-bg);color:var(--hero-text);min-height:200px;display:flex;align-items:flex-end;border:1px solid var(--line);box-shadow:var(--shadow);margin-bottom:18px}
-  .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.34;filter:saturate(1.08)}
-  .hero-grad{position:absolute;inset:0;background:linear-gradient(90deg, rgba(9,13,22,.94) 0%, rgba(9,13,22,.8) 58%, rgba(9,13,22,.48) 100%), linear-gradient(180deg, rgba(9,13,22,.2) 0%, rgba(9,13,22,.95) 100%)}
-  .hero-content{position:relative;z-index:2;padding:20px 24px;max-width:920px;width:100%}
-  @media(min-width:760px){.hero-content{padding:24px 30px}}
-  .hero-eyebrow{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#38bdf8;margin-bottom:5px}
-  .hero h1{font-size:1.6rem;line-height:1.15;margin:0 0 6px;letter-spacing:-.025em;font-weight:800}
-  @media(min-width:760px){.hero h1{font-size:2.05rem}}
-  .hero p{margin:0 0 13px;color:var(--hero-muted);font-size:.9rem;max-width:70ch}
+  /* Front-Door Platform Hero */
+  .hero{position:relative;border-radius:16px;overflow:hidden;background:var(--hero-bg);color:var(--hero-text);min-height:230px;display:flex;align-items:flex-end;border:1px solid var(--line);box-shadow:var(--shadow);margin-bottom:18px}
+  .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.3;filter:saturate(1.08)}
+  .hero-grad{position:absolute;inset:0;background:linear-gradient(95deg, rgba(9,13,22,.96) 0%, rgba(9,13,22,.86) 58%, rgba(9,13,22,.56) 100%), linear-gradient(180deg, rgba(9,13,22,.22) 0%, rgba(9,13,22,.96) 100%)}
+  .hero-content{position:relative;z-index:2;padding:22px 24px;max-width:980px;width:100%}
+  @media(min-width:760px){.hero-content{padding:28px 32px}}
+  .hero-eyebrow{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#38bdf8;margin-bottom:6px}
+  .hero h1{font-size:1.65rem;line-height:1.15;margin:0 0 8px;letter-spacing:-.025em;font-weight:800}
+  @media(min-width:760px){.hero h1{font-size:2.15rem}}
+  .hero p{margin:0 0 14px;color:var(--hero-muted);font-size:.93rem;max-width:72ch}
+  .hero-pillars{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+  .pillar-chip{background:rgba(255,255,255,.06);border:1px solid rgba(148,163,184,.2);color:#e2e8f0;font-size:.76rem;font-weight:600;padding:4px 10px;border-radius:999px}
   .hero-btns{display:flex;flex-wrap:wrap;gap:8px}
   .btn-primary{display:inline-flex;align-items:center;gap:7px;background:var(--accent);color:var(--accent-text);border:0;padding:8px 15px;border-radius:999px;font-weight:700;font-size:.84rem;cursor:pointer;text-decoration:none;min-height:36px;transition:background .15s,transform .15s}
   .btn-primary:hover{background:var(--accent-hover)}
@@ -154,10 +156,45 @@
   .stats{display:none}
 
   /* Section Headings */
-  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:26px 0 12px}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:28px 0 12px}
   .sec-head h2{font-size:1.25rem;margin:0;letter-spacing:-.02em;font-weight:700}
   .sec-head p{margin:2px 0 0;color:var(--muted);font-size:.86rem}
-  .sec-badge{font-size:.74rem;font-weight:600;color:var(--muted);background:var(--surface);border:1px solid var(--line);padding:4px 10px;border-radius:999px}
+  .sec-badge{font-size:.74rem;font-weight:600;color:var(--muted);background:var(--surface);border:1px solid var(--line);padding:4px 10px;border-radius:999px;text-decoration:none}
+  a.sec-badge:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* Flagship Creator Spotlight + Creator Network Grid */
+  .flagship-card{
+    background:var(--surface);border:1px solid var(--line-strong);border-radius:16px;
+    overflow:hidden;box-shadow:var(--shadow);margin-bottom:14px;
+    display:grid;grid-template-columns:1fr;
+  }
+  @media(min-width:860px){.flagship-card{grid-template-columns:1.15fr 1.35fr}}
+  .flagship-media{position:relative;min-height:200px;background:#090d16;overflow:hidden}
+  .flagship-media img{width:100%;height:100%;object-fit:cover;display:block}
+  .flagship-badge{position:absolute;left:12px;top:12px;background:var(--accent);color:var(--accent-text);font-size:.72rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+  .flagship-body{padding:18px 20px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+  .flagship-kicker{font-size:.75rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.05em}
+  .flagship-title{font-size:1.32rem;font-weight:800;margin:0;letter-spacing:-.02em}
+  .flagship-handle{font-size:.82rem;color:var(--muted);font-weight:600}
+  .flagship-bio{font-size:.88rem;color:var(--muted);margin:2px 0 6px;max-width:65ch}
+  .flagship-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+
+  .creators-grid{display:grid;gap:14px}
+  @media(min-width:640px){.creators-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:1024px){.creators-grid{grid-template-columns:repeat(3,1fr)}}
+  @media(min-width:1400px){.creators-grid{grid-template-columns:repeat(4,1fr)}}
+  .creator-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:inherit;box-shadow:var(--shadow);transition:transform .16s ease,border-color .16s ease}
+  .creator-card:hover{transform:translateY(-2px);border-color:var(--accent)}
+  .creator-media{position:relative;aspect-ratio:16/9;background:#0f172a;overflow:hidden}
+  .creator-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+  .creator-card:hover .creator-media img{transform:scale(1.03)}
+  .creator-tag{position:absolute;left:9px;top:9px;background:rgba(9,13,22,.82);color:#f8fafc;font-size:.69rem;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(6px)}
+  .creator-body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+  .creator-name{font-weight:700;font-size:.98rem;line-height:1.25}
+  .creator-handle{font-size:.76rem;color:var(--accent);font-weight:600}
+  .creator-bio{font-size:.82rem;color:var(--muted);line-height:1.4;margin-top:2px}
+  .creator-cta{margin-top:auto;padding-top:8px;font-size:.8rem;font-weight:700;color:var(--accent)}
+  .creator-join{border-style:dashed;border-color:var(--line-strong);justify-content:center;padding:18px}
 
   /* Destination Hubs Grid */
   .hubs{display:grid;gap:14px}
@@ -315,6 +352,7 @@
 
   body.collection-mode .hero,
   body.collection-mode #statsBar,
+  body.collection-mode #creators,
   body.collection-mode #destinations .sec-head,
   body.collection-mode #hubsGrid,
   body.collection-mode #featured,
@@ -335,23 +373,24 @@
     <span class="sidenav-brand">🧭 Beyond Views</span>
     <button type="button" class="sidenav-toggle" id="railToggleBtn" title="Expand or minimize navigation">‹</button>
   </div>
-  <a href="#top" class="side-jump active-page" title="Home"><span class="rail-ico">🏠</span><span class="rail-lbl">Home</span></a>
+  <a href="#top" class="side-jump active-page" title="Front Door"><span class="rail-ico">🏠</span><span class="rail-lbl">Front Door</span></a>
+  <a href="#creators" class="side-jump" title="Featured Creators"><span class="rail-ico">✨</span><span class="rail-lbl">Creator Hubs</span></a>
+  <a href="./creators/" class="side-jump" title="All Creators Directory"><span class="rail-ico">🌐</span><span class="rail-lbl">Creators Directory</span></a>
   <a href="./videos/" class="side-jump" title="All Videos & Search"><span class="rail-ico">🔍</span><span class="rail-lbl">All Videos &amp; Search</span></a>
   <a href="./shorts/" class="side-jump" title="Last 10 Drops"><span class="rail-ico">⚡</span><span class="rail-lbl">Last 10 Drops</span></a>
   <a href="./galleries/" class="side-jump" title="Photo Galleries"><span class="rail-ico">🖼️</span><span class="rail-lbl">Photo Galleries</span></a>
-  <a href="./creators/" class="side-jump" title="Creators Directory"><span class="rail-ico">✨</span><span class="rail-lbl">Creators</span></a>
   <div class="sidenav-sep"></div>
-  <a href="#destinations" class="side-jump" title="Destinations"><span class="rail-ico">🗺️</span><span class="rail-lbl">Destinations (7)</span></a>
-  <a href="#featured" class="side-jump" title="Best Of"><span class="rail-ico">⭐</span><span class="rail-lbl">Best Of</span></a>
+  <a href="#destinations" class="side-jump" title="Destinations"><span class="rail-ico">🗺️</span><span class="rail-lbl">Collections (7)</span></a>
+  <a href="#featured" class="side-jump" title="Best Of"><span class="rail-ico">⭐</span><span class="rail-lbl">Standout Films</span></a>
   <a href="#galleries" class="side-jump" title="R2 Galleries"><span class="rail-ico">📸</span><span class="rail-lbl">R2 Galleries</span></a>
   <a href="#playlists-sec" class="side-jump" title="YouTube Playlists"><span class="rail-ico">📂</span><span class="rail-lbl">YouTube Playlists</span></a>
-  <a href="#archive" class="side-jump" title="Complete Video Archive"><span class="rail-ico">🎬</span><span class="rail-lbl" id="sideArchiveCount">All Videos</span></a>
+  <a href="#archive" class="side-jump" title="Flagship Video Archive"><span class="rail-ico">🎬</span><span class="rail-lbl" id="sideArchiveCount">Flagship Archive</span></a>
   <button type="button" class="rail-item" id="sideRandomBtn" title="Surprise Me (Random Film)"><span class="rail-ico">🎲</span><span class="rail-lbl">Surprise Me</span></button>
   <div class="sidenav-sep"></div>
   <button type="button" class="rail-item" id="toggleWidthBtn" title="Toggle Page Width"><span class="rail-ico">↔️</span><span class="rail-lbl" id="widthLbl">Width: Full Screen</span></button>
   <button type="button" class="rail-item" id="clearProgressBtn" title="Reset Watch Progress"><span class="rail-ico">🧹</span><span class="rail-lbl">Reset Progress</span></button>
-  <a class="nav-sub-side" href="https://www.youtube.com/@Adventures_of_Ian?sub_confirmation=1" target="_blank" rel="noopener noreferrer" title="Subscribe on YouTube"><span class="rail-ico">➕</span><span class="rail-lbl">Subscribe</span></a>
-  <a class="nav-yt-side" href="https://www.youtube.com/@Adventures_of_Ian" target="_blank" rel="noopener noreferrer" title="Open Channel"><span class="rail-ico">▶</span><span class="rail-lbl">Open Channel</span></a>
+  <a class="nav-sub-side" href="./creators/" title="Join Beyond Views as a Creator"><span class="rail-ico">➕</span><span class="rail-lbl">Creator Hubs</span></a>
+  <a class="nav-yt-side" href="https://www.youtube.com/@Adventures_of_Ian" target="_blank" rel="noopener noreferrer" title="Flagship Channel: Adventures of Ian"><span class="rail-ico">▶</span><span class="rail-lbl">Adventures of Ian</span></a>
   <a class="rail-admin-link" href="./creators/admin.html" title="Creator Applications Admin"><span class="rail-ico">🔒</span><span class="rail-lbl">Admin</span></a>
   <div class="sidenav-note">beyondviews.co.uk</div>
 </aside>
@@ -362,49 +401,88 @@
     <div class="topbar-left">
       <button type="button" class="menu-toggle" id="openSideNav" aria-expanded="false" aria-controls="sideNav">☰ Nav</button>
       <a class="brand" href="#top"><span class="brand-dot"></span>Beyond Views <small>beyondviews.co.uk</small></a>
+      <a class="pill-btn" href="./creators/">Creators</a>
       <a class="pill-btn" href="./videos/">Videos</a>
       <a class="pill-btn" href="./shorts/">Last 10</a>
       <a class="pill-btn" href="./galleries/">Galleries</a>
-      <a class="pill-btn" href="./creators/">Creators</a>
     </div>
     <div class="top-actions">
       <button type="button" class="pill-btn" id="topRandomBtn">🎲 Surprise Me</button>
-      <a class="pill-btn" href="https://www.youtube.com/@Adventures_of_Ian?sub_confirmation=1" target="_blank" rel="noopener noreferrer">+ Subscribe</a>
-      <a class="pill-btn pill-yt" href="https://www.youtube.com/@Adventures_of_Ian" target="_blank" rel="noopener noreferrer">▶ YouTube</a>
+      <a class="pill-btn" href="#flagship">★ Flagship Creator</a>
+      <a class="pill-btn pill-yt" href="https://www.youtube.com/@Adventures_of_Ian" target="_blank" rel="noopener noreferrer">▶ @Adventures_of_Ian</a>
     </div>
   </div>
   <div class="topbar-stats" aria-label="Archive statistics">
     <div class="topbar-stats-list" id="topbarStatsStrip"></div>
-    <span>7 Collections · R2 &amp; YouTube Archive</span>
+    <span>Multi-Creator Video &amp; R2 Archive Platform</span>
   </div>
 </nav>
 
 <div class="wrap" id="top">
-  <!-- Compact Hero -->
-  <section class="hero" aria-label="Featured showcase">
-    <img class="hero-bg" id="heroImg" src="https://i.ytimg.com/vi/OyPZyYy5a1c/maxresdefault.jpg" alt="Scenic travel view">
+  <!-- Front-Door Platform Hero -->
+  <section class="hero" aria-label="About Beyond Views">
+    <img class="hero-bg" id="heroImg" src="https://i.ytimg.com/vi/OyPZyYy5a1c/maxresdefault.jpg" alt="Beyond Views scenic showcase">
     <div class="hero-grad"></div>
     <div class="hero-content">
-      <span class="hero-eyebrow" id="heroEyebrow"></span>
-      <h1 id="heroTitle">Beyond the Ordinary View</h1>
-      <p id="heroSub"></p>
+      <span class="hero-eyebrow" id="heroEyebrow">Independent Creator Archive &amp; Discovery Hub</span>
+      <h1 id="heroTitle">Beyond the Algorithm. Built for Real Channels.</h1>
+      <p id="heroSub">Beyond Views gives independent YouTube creators a clean, permanent home—organizing full back-catalogues into searchable archives, themed collections, watch-progress trackers, and high-resolution R2 photo galleries without algorithmic clutter.</p>
+      <div class="hero-pillars">
+        <span class="pillar-chip">🧭 Distraction-Free Creator Hubs</span>
+        <span class="pillar-chip">🔍 Instant Full-Catalogue Search</span>
+        <span class="pillar-chip">📸 High-Res R2 Photo Galleries</span>
+        <span class="pillar-chip">✓ Local Watch Progress &amp; Playlists</span>
+      </div>
       <div class="hero-btns">
-        <button type="button" class="btn-primary" id="heroPlayBtn">▶ Watch Featured Film</button>
-        <button type="button" class="btn-ghost" id="heroRandomBtn">🎲 Random Film</button>
+        <a class="btn-primary" href="#creators">✨ Explore Creator Hubs</a>
+        <button type="button" class="btn-ghost" id="heroPlayBtn">▶ Watch Flagship Film</button>
+        <a class="btn-ghost" href="#destinations">🗺️ Browse Collections</a>
         <a class="btn-ghost" href="./videos/">Search All Videos</a>
-        <a class="btn-ghost" href="./galleries/">Photo Galleries</a>
       </div>
     </div>
   </section>
 
   <div class="stats" id="statsBar"></div>
 
+  <!-- Creators Network + Flagship Creator Spotlight -->
+  <section id="creators" aria-labelledby="creators-h">
+    <div class="sec-head">
+      <div>
+        <h2 id="creators-h">Creators on Beyond Views</h2>
+        <p>Led by flagship channel <strong>Adventures of Ian</strong>, alongside curated creator hubs across travel, gardening, and workshop craft.</p>
+      </div>
+      <a class="sec-badge" href="./creators/">View Full Creator Directory →</a>
+    </div>
+
+    <!-- Flagship Creator Card -->
+    <div class="flagship-card" id="flagship">
+      <div class="flagship-media">
+        <img id="flagshipImg" src="https://i.ytimg.com/vi/OyPZyYy5a1c/maxresdefault.jpg" alt="Adventures of Ian — Flagship Creator">
+        <span class="flagship-badge">★ Flagship &amp; Founding Creator</span>
+      </div>
+      <div class="flagship-body">
+        <span class="flagship-kicker">Top Creator · Travel, Timelapses &amp; Wildlife</span>
+        <h3 class="flagship-title">Adventures of Ian</h3>
+        <div class="flagship-handle">@Adventures_of_Ian · Founder of Beyond Views</div>
+        <p class="flagship-bio">4K scenic driving timelapses, underwater turtle encounters, European road trips, steam railways, northern lights, and garden wildlife—indexed below in 7 curated collections and full searchable archive.</p>
+        <div class="flagship-actions">
+          <a class="btn-primary" href="#destinations">🗺️ Explore Ian's 7 Collections</a>
+          <a class="btn-ghost" style="background:var(--surface2);color:var(--text);border-color:var(--line-strong)" href="#archive">🎬 Full Flagship Archive</a>
+          <a class="btn-ghost" style="background:var(--surface2);color:var(--text);border-color:var(--line-strong)" href="https://www.youtube.com/@Adventures_of_Ian?sub_confirmation=1" target="_blank" rel="noopener noreferrer">+ Subscribe on YouTube ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dynamic Grid of All Active Creator Hubs -->
+    <div class="creators-grid" id="creatorsGrid"></div>
+  </section>
+
   <!-- Destination & Theme Hubs -->
   <section id="destinations" aria-labelledby="dest-h">
     <div class="sec-head">
       <div>
-        <h2 id="dest-h">Explore by Destination &amp; Theme</h2>
-        <p>Tap any collection to open its videos and R2 photo gallery right here, or filter the archive below.</p>
+        <h2 id="dest-h">Flagship Showcase — Explore by Destination &amp; Theme</h2>
+        <p>Curated collections from <strong>Adventures of Ian</strong>. Tap any collection to open its videos and R2 photo gallery right here.</p>
       </div>
       <span class="sec-badge">7 Curated Collections</span>
     </div>
@@ -432,7 +510,7 @@
     <div class="sec-head">
       <div>
         <h2 id="feat-h">Start Here — Standout Films &amp; Timelapses</h2>
-        <p>Signature 4K drives, underwater encounters, steam railways, and rare night-sky timelapses.</p>
+        <p>Signature 4K drives, underwater encounters, steam railways, and rare night-sky timelapses from our flagship catalogue.</p>
       </div>
       <span class="sec-badge">Editor’s Picks</span>
     </div>
@@ -455,7 +533,7 @@
   <section id="playlists-sec" aria-labelledby="pl-h">
     <div class="sec-head">
       <div>
-        <h2 id="pl-h">YouTube Playlists</h2>
+        <h2 id="pl-h">Flagship YouTube Playlists</h2>
         <p>Track how much of each trip or series you have watched and open any playlist on YouTube.</p>
       </div>
       <span class="sec-badge" id="plCountBadge">Playlists</span>
@@ -467,8 +545,8 @@
   <section id="archive" aria-labelledby="vid-h">
     <div class="sec-head">
       <div>
-        <h2 id="vid-h">Complete Video Archive</h2>
-        <p>Search across every film, driving timelapse, livestream, and Short. Click any thumbnail to watch in-page or open on YouTube.</p>
+        <h2 id="vid-h">Flagship Complete Video Archive</h2>
+        <p>Search across every film, driving timelapse, livestream, and Short from <strong>Adventures of Ian</strong>—or switch to any creator hub above.</p>
       </div>
     </div>
 
@@ -519,14 +597,14 @@
   </section>
 
   <footer>
-    <span><strong>Beyond Views</strong> (beyondviews.co.uk) · Hosted on Cloudflare Workers &amp; R2</span>
-    <span><a href="https://www.youtube.com/@Adventures_of_Ian?sub_confirmation=1" target="_blank" rel="noopener noreferrer">Subscribe to @Adventures_of_Ian</a> · <a href="/sitemap.xml">Sitemap</a> · <a class="footer-admin" href="./creators/admin.html">Admin</a></span>
+    <span><strong>Beyond Views</strong> (beyondviews.co.uk) · Independent Creator Archive &amp; Discovery Platform</span>
+    <span><a href="./creators/">Creator Directory</a> · <a href="https://www.youtube.com/@Adventures_of_Ian" target="_blank" rel="noopener noreferrer">Flagship: @Adventures_of_Ian</a> · <a href="/sitemap.xml">Sitemap</a> · <a class="footer-admin" href="./creators/admin.html">Admin</a></span>
   </footer>
 </div>
 
 <button type="button" class="top-fab" id="topFab" aria-label="Scroll back to top">↑ Top</button>
 
-<!-- In-Page YouTube Video Modal -->
+<!-- In-Page Video Modal -->
 <div class="modal-backdrop" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="vmTitle">
   <div class="modal-box">
     <div class="modal-head">
@@ -572,6 +650,7 @@
 </div>
 
 <script src="data.js"></script>
+<script src="creators.js"></script>
 <script src="feedback.js"></script>
 <script src="galleries.js"></script>
 <script>
@@ -776,6 +855,39 @@
   function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
   function ytThumb(id, hi){ return 'https://i.ytimg.com/vi/'+id+'/'+(hi?'maxresdefault':'hqdefault')+'.jpg'; }
 
+  // Render Creator Hubs from creators.js
+  (function renderCreatorHubs(){
+    var grid = document.getElementById('creatorsGrid');
+    if(!grid) return;
+    var list = (typeof CREATORS !== 'undefined' && Array.isArray(CREATORS)) ? CREATORS : [];
+    var active = list.filter(function(c){
+      return c && c.active !== false && c.slug && c.slug !== 'adventures-of-ian';
+    });
+    var cards = active.map(function(c){
+      var cover = c.coverYtId ? ytThumb(c.coverYtId, false) : ytThumb('OyPZyYy5a1c', false);
+      var handle = c.handle ? (c.handle.charAt(0) === '@' ? c.handle : '@' + c.handle) : '';
+      return '<a class="creator-card" href="./c/' + encodeURIComponent(c.slug) + '/">'
+        + '<div class="creator-media"><img src="' + esc(cover) + '" alt="' + esc(c.name || c.slug) + '" loading="lazy">'
+        + '<span class="creator-tag">' + esc(c.category || 'Creator Hub') + '</span></div>'
+        + '<div class="creator-body">'
+        + '<div class="creator-name">' + esc(c.name || c.slug) + '</div>'
+        + (handle ? '<div class="creator-handle">' + esc(handle) + '</div>' : '')
+        + '<div class="creator-bio">' + esc(c.bio || 'Curated video archive and playlists on Beyond Views.') + '</div>'
+        + '<div class="creator-cta">Open creator hub →</div>'
+        + '</div></a>';
+    });
+
+    cards.push(
+      '<a class="creator-card creator-join" href="./creators/">'
+      + '<div class="creator-name">Explore All Creators or Apply</div>'
+      + '<div class="creator-bio">Browse the full Beyond Views creator directory or submit your YouTube channel for a dedicated, distraction-free hub.</div>'
+      + '<div class="creator-cta">Go to Creators Directory →</div>'
+      + '</a>'
+    );
+
+    grid.innerHTML = cards.join('');
+  })();
+
   var HUBS = [
     {
       slug: "mauritius",
@@ -870,22 +982,28 @@
   var PL_THUMB = {};
   VIDEOS.forEach(function(v){ (v.pl || []).forEach(function(n){ if(!PL_THUMB[n]) PL_THUMB[n] = v.id; }); });
 
-  // Hero setup
+  // Hero & Flagship Backdrop Setup (Platform Front Door)
   var heroImg = document.getElementById('heroImg');
-  document.getElementById('heroEyebrow').textContent = HERO_CONFIG.eyebrow;
-  document.getElementById('heroTitle').textContent = HERO_CONFIG.title;
-  document.getElementById('heroSub').textContent = HERO_CONFIG.subtitle;
+  var flagshipImg = document.getElementById('flagshipImg');
   var heroPlayBtn = document.getElementById('heroPlayBtn');
-  heroPlayBtn.textContent = "▶ " + HERO_CONFIG.featuredVideoLabel;
-  if(HERO_CONFIG.heroImageUrl){
+  var featuredVidId = (typeof HERO_CONFIG !== 'undefined' && HERO_CONFIG.featuredVideoId) ? HERO_CONFIG.featuredVideoId : 'OyPZyYy5a1c';
+  var featuredLabel = (typeof HERO_CONFIG !== 'undefined' && HERO_CONFIG.featuredVideoLabel) ? HERO_CONFIG.featuredVideoLabel : 'Watch Flagship Film';
+
+  heroPlayBtn.textContent = "▶ " + featuredLabel;
+  if(typeof HERO_CONFIG !== 'undefined' && HERO_CONFIG.heroImageUrl){
     heroImg.src = HERO_CONFIG.heroImageUrl;
+    if(flagshipImg) flagshipImg.src = HERO_CONFIG.heroImageUrl;
   } else {
-    heroImg.src = ytThumb(HERO_CONFIG.featuredVideoId, true);
-    heroImg.onerror = function(){ this.src = ytThumb(HERO_CONFIG.featuredVideoId, false); };
+    heroImg.src = ytThumb(featuredVidId, true);
+    heroImg.onerror = function(){ this.src = ytThumb(featuredVidId, false); };
+    if(flagshipImg){
+      flagshipImg.src = ytThumb(featuredVidId, true);
+      flagshipImg.onerror = function(){ this.src = ytThumb(featuredVidId, false); };
+    }
   }
   heroPlayBtn.addEventListener('click', function(){
-    var v = VIDEO_BY_ID[HERO_CONFIG.featuredVideoId];
-    openVideoModal(HERO_CONFIG.featuredVideoId, v ? v.t : HERO_CONFIG.featuredVideoLabel);
+    var v = VIDEO_BY_ID[featuredVidId];
+    openVideoModal(featuredVidId, v ? v.t : featuredLabel);
   });
 
   function playRandomVideo(){
@@ -896,18 +1014,20 @@
   }
   document.getElementById('topRandomBtn').addEventListener('click', playRandomVideo);
   document.getElementById('sideRandomBtn').addEventListener('click', playRandomVideo);
-  document.getElementById('heroRandomBtn').addEventListener('click', playRandomVideo);
 
   // Stats mirrored into Top Bar Strip
-  document.getElementById('sideArchiveCount').textContent = 'All Videos (' + VIDEOS.length + ')';
+  document.getElementById('sideArchiveCount').textContent = 'Flagship Archive (' + VIDEOS.length + ')';
   var longCount = VIDEOS.filter(function(v){ return !v.short; }).length;
   var shortCount = VIDEOS.filter(function(v){ return v.short; }).length;
   var totalViews = VIDEOS.reduce(function(acc, v){ return acc + (v.views||0); }, 0);
   var totalPhotos = GALLERIES.reduce(function(acc, g){ return acc + (g.photos ? g.photos.length : 0); }, 0);
+  var creatorCount = (typeof CREATORS !== 'undefined' && Array.isArray(CREATORS))
+    ? CREATORS.filter(function(c){ return c && c.active !== false; }).length
+    : 1;
   var statItems = [
-    { v: fmt(VIDEOS.length), l: "items" },
+    { v: fmt(creatorCount), l: "creators" },
+    { v: fmt(VIDEOS.length), l: "flagship items" },
     { v: fmt(longCount), l: "films" },
-    { v: fmt(shortCount), l: "shorts" },
     { v: fmt(PLAYLISTS.length), l: "playlists" },
     { v: totalPhotos ? fmt(totalPhotos) : fmt(totalViews), l: totalPhotos ? "R2 photos" : "views" }
   ];
@@ -1213,10 +1333,11 @@
     if(sort === 'new') list.sort(function(a,b){ return (b.d||'').localeCompare(a.d||''); });
     if(sort === 'old') list.sort(function(a,b){ return (a.d||'').localeCompare(b.d||''); });
     if(sort === 'views') list.sort(function(a,b){ return (b.views||0) - (a.views||0); });
+    if(sort === 'views_asc') list.sort(function(a,b){ return (a.views||0) - (b.views||0); });
     if(sort === 'long') list.sort(function(a,b){ return (b.sec||0) - (a.sec||0); });
     if(sort === 'shortdur') list.sort(function(a,b){ return (a.sec||0) - (b.sec||0); });
 
-    countEl.innerHTML = 'Showing <strong>'+list.length+'</strong> of '+VIDEOS.length+' videos';
+    countEl.innerHTML = 'Showing <strong>'+list.length+'</strong> of '+VIDEOS.length+' flagship videos';
     syncQuick();
 
     if(!list.length){
