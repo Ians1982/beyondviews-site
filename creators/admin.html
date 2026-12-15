@@ -4,6 +4,7 @@ body{margin:0;background:#090d16;color:#f1f5f9;font-family:Inter,system-ui,sans-
 input{padding:8px 12px;border-radius:10px;border:1px solid rgba(148,163,184,.2);background:#111827;color:#fff}
 .btn{padding:8px 14px;border-radius:999px;border:0;background:#38bdf8;color:#06131f;font-weight:700;cursor:pointer;text-decoration:none;font-size:.82rem;display:inline-block}
 .btn-sec{background:#1e293b;color:#f1f5f9}
+.btn-warn{background:#451a03;color:#fde68a;border:1px solid rgba(251,191,36,.35)}
 .btn-del{background:#7f1d1d;color:#fecaca;border:1px solid rgba(248,113,113,.35)}
 .card{background:#111827;border:1px solid rgba(148,163,184,.16);border-radius:14px;padding:16px;margin-bottom:12px}
 .tag{font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;background:#1e293b;color:#38bdf8;text-transform:uppercase}
@@ -107,18 +108,54 @@ function buildNasScript(a){
     "'",
     "",
     "REL_CREATORS_JS=\"${CREATORS_JS#$REPO/}\"",
-    "git -C \"$REPO\" pull --rebase origin main",
     "git -C \"$REPO\" add \"$REL_CREATORS_JS\" \"c/$SLUG/index.html\" \"c/$SLUG/config.js\" \"c/$SLUG/data.js\"",
-    "git -C \"$REPO\" commit -m \"Publish ${NAME} (${SLUG}) creator hub\"",
+    "git -C \"$REPO\" commit -m \"Publish ${NAME} (${SLUG}) creator hub\" || true",
+    "git -C \"$REPO\" pull --rebase origin main",
     "git -C \"$REPO\" push origin main",
     "echo \"CREATOR_LIVE_PUSH_OK\""
   ].join("\n");
 }
+function buildDeleteNasScript(a){
+  var slug=normSlug(a.slug, a.channel_name||a.handle);
+  var name=String(a.channel_name||slug).trim();
+
+  return [
+    "set -e",
+    "REPO=/volume1/git/beyondviews-site",
+    "SLUG="+shQuote(slug),
+    "NAME="+shQuote(name),
+    "CREATORS_JS=\"$REPO/creators.js\"",
+    "[ -f \"$CREATORS_JS\" ] || CREATORS_JS=\"$REPO/creators/creators.js\"",
+    "",
+    "CREATORS_JS=\"$CREATORS_JS\" SLUG=\"$SLUG\" node -e '",
+    "const fs = require(\"fs\");",
+    "const vm = require(\"vm\");",
+    "const p = process.env.CREATORS_JS;",
+    "const target = process.env.SLUG;",
+    "const raw = fs.readFileSync(p, \"utf8\");",
+    "const match = raw.match(/\\[[\\s\\S]*\\]/);",
+    "if (!match) throw new Error(\"Could not locate array in creators.js\");",
+    "const arr = vm.runInNewContext(\"(\" + match[0] + \")\");",
+    "const filtered = arr.filter(item => item && item.slug !== target);",
+    "const updated = raw.slice(0, match.index) + JSON.stringify(filtered, null, 2) + raw.slice(match.index + match[0].length);",
+    "fs.writeFileSync(p, updated, \"utf8\");",
+    "console.log(\"Removed \" + target + \" from \" + p + \". Remaining: \" + filtered.length);",
+    "'",
+    "",
+    "rm -rf \"$REPO/c/$SLUG\"",
+    "",
+    "git -C \"$REPO\" add -A",
+    "git -C \"$REPO\" commit -m \"Remove ${NAME} (${SLUG}) creator hub\" || true",
+    "git -C \"$REPO\" pull --rebase origin main",
+    "git -C \"$REPO\" push origin main",
+    "echo \"CREATOR_DELETED_PUSH_OK\""
+  ].join("\n");
+}
 var cachedApps=[];
-function copyText(text, btn){
+function copyText(text, btn, label){
   var done=function(){
     var prev=btn.textContent;
-    btn.textContent="Copied NAS Script!";
+    btn.textContent=label||"Copied!";
     setTimeout(function(){btn.textContent=prev;},1800);
   };
   if(navigator.clipboard&&navigator.clipboard.writeText){
@@ -147,7 +184,7 @@ function deleteApplication(id, btn){
   .then(function(){load()})
   .catch(function(){
     btn.disabled=false;
-    btn.textContent="Delete";
+    btn.textContent="Delete (DB)";
     alert("Could not delete application.");
   });
 }
@@ -159,23 +196,30 @@ listEl.innerHTML=cachedApps.map(function(a,idx){
   var slug=normSlug(a.slug, a.channel_name||a.handle);
   var handle=normHandle(a.handle);
   var payUrl=TIER_LINKS[a.tier]||"https://ko-fi.com/beyondviews";
-  var subj=encodeURIComponent("Your Beyond Views Creator Hub is Approved ("+a.tier+")");
-  var body=encodeURIComponent("Hi "+a.channel_name+",\n\nGreat news — your channel ("+handle+") has been approved for Beyond Views!\n\nSelected Plan: "+a.tier+"\nComplete your annual pass here:\n"+payUrl+"\n\nOnce paid, we will launch your hub at https://beyondviews.co.uk/c/"+slug+"/ within 24 hours.\n\nCheers,\nIan — Beyond Views");
+  var subj=encodeURIComponent("Your Beyond Views Creator Hub is Live — Remaining Balance ("+a.tier+")");
+  var body=encodeURIComponent("Hi "+a.channel_name+",\n\nGreat news — your creator hub ("+handle+") is live at:\nhttps://beyondviews.co.uk/c/"+slug+"/\n\nSelected Plan: "+a.tier+"\nComplete your remaining balance here within 48 hours to keep your hub active:\n"+payUrl+"\n\nCheers,\nIan — Beyond Views");
   var ytHref="https://www.youtube.com/"+encodeURIComponent(handle);
   var depText=a.deposit_ref?esc(a.deposit_ref):"-";
   return '<div class="card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><strong>#'+esc(a.id)+' · '+esc(a.channel_name)+' ('+esc(handle)+')</strong><span class="tag">'+esc(a.status)+' · '+esc(a.tier)+'</span></div>'
     +'<div style="font-size:.84rem;color:#94a3b8;margin:6px 0">Email: '+esc(a.email)+' · Slug: /c/'+esc(slug)+'/ · Deposit Ref: '+depText+' · Extra notify: '+esc(a.extra_contact||"No")+' · Drive: '+(a.opt_drive?"Yes":"No")+' · Multi: '+(a.opt_multi?"Yes":"No")+'</div>'
     +(a.notes?'<div style="font-size:.84rem;margin-bottom:8px">Notes: '+esc(a.notes)+'</div>':'')
     +'<div style="display:flex;gap:8px;flex-wrap:wrap">'
-    +'<a class="btn" href="mailto:'+esc(a.email)+'?subject='+subj+'&body='+body+'">Approve &amp; Email Exact Payment Link ↗</a>'
-    +'<button type="button" class="btn btn-sec copy-nas-btn" data-idx="'+idx+'">Copy NAS Task Script</button>'
+    +'<a class="btn" href="mailto:'+esc(a.email)+'?subject='+subj+'&body='+body+'">Request Balance Email ↗</a>'
+    +'<button type="button" class="btn btn-sec copy-nas-btn" data-idx="'+idx+'">Copy Publish NAS Script</button>'
+    +'<button type="button" class="btn btn-warn copy-del-nas-btn" data-idx="'+idx+'">Copy Delete NAS Script</button>'
     +'<a class="btn btn-sec" href="'+ytHref+'" target="_blank" rel="noopener noreferrer">Check YouTube ↗</a>'
-    +'<button type="button" class="btn btn-del del-app-btn" data-id="'+esc(a.id)+'">Delete</button>'
+    +'<button type="button" class="btn btn-del del-app-btn" data-id="'+esc(a.id)+'">Delete (DB)</button>'
     +'</div></div>'}).join("");
 listEl.querySelectorAll(".copy-nas-btn").forEach(function(btn){
   btn.addEventListener("click",function(){
     var item=cachedApps[Number(btn.getAttribute("data-idx"))];
-    if(item)copyText(buildNasScript(item), btn);
+    if(item)copyText(buildNasScript(item), btn, "Copied Publish Script!");
+  });
+});
+listEl.querySelectorAll(".copy-del-nas-btn").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var item=cachedApps[Number(btn.getAttribute("data-idx"))];
+    if(item)copyText(buildDeleteNasScript(item), btn, "Copied Delete Script!");
   });
 });
 listEl.querySelectorAll(".del-app-btn").forEach(function(btn){
