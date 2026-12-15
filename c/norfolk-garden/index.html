@@ -1,58 +1,33 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Norfolk Garden (@Norfolk_Garden) — Beyond Views</title>
-  <style>
-    :root { --bg:#0b1120; --panel:#151f32; --panel-2:#1c2942; --text:#f8fafc; --muted:#94a3b8; --accent:#38bdf8; --border:#2b3b57; }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; padding:1.5rem 1rem 3.5rem; }
-    .wrap { max-width:1080px; margin:0 auto; }
-    .top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.75rem; margin-bottom:1.25rem; }
-    .nav { display:flex; gap:.5rem; flex-wrap:wrap; }
-    .btn { display:inline-flex; align-items:center; gap:.4rem; padding:.55rem .95rem; border-radius:9px; font-size:.86rem; font-weight:600; text-decoration:none; border:1px solid var(--border); background:var(--panel); color:var(--text); cursor:pointer; }
-    .btn:hover { border-color:var(--accent); }
-    .btn-primary { background:var(--accent); color:#0b1120; border-color:var(--accent); }
-    .hero { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:1.4rem; display:grid; grid-template-columns:280px 1fr; gap:1.25rem; align-items:center; }
-    @media (max-width:760px) { .hero { grid-template-columns:1fr; } }
-    .hero img { width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:11px; border:1px solid var(--border); display:block; }
-    .handle { color:var(--accent); font-size:.9rem; font-weight:700; margin-top:.2rem; }
-    .bio { color:var(--muted); margin-top:.55rem; font-size:.95rem; }
-    .card { margin-top:1.25rem; background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:1.35rem; }
-    .card h2 { font-size:1.1rem; margin-bottom:.45rem; }
-    .card p { color:var(--muted); font-size:.9rem; }
-    .pill { display:inline-block; margin-top:.75rem; padding:.25rem .65rem; border-radius:999px; font-size:.76rem; font-weight:700; background:var(--panel-2); color:var(--accent); border:1px solid var(--border); }
-  </style>
-</head>
-<body>
-  <div class="wrap">
-    <div class="top">
-      <div class="nav">
-        <a class="btn" href="../../">← Beyond Views Home</a>
-        <a class="btn" href="../../creators/">All Creators</a>
-      </div>
-      <a class="btn btn-primary" href="https://www.youtube.com/@Norfolk_Garden" target="_blank" rel="noopener noreferrer">Open YouTube Channel ↗</a>
-    </div>
-
-    <section class="hero">
-      <img src="https://i.ytimg.com/vi/OyPZyYy5a1c/hqdefault.jpg" alt="Norfolk Garden preview" loading="lazy" />
-      <div>
-        <span class="pill">Creator Hub • Active</span>
-        <h1 style="font-size:1.65rem;margin-top:.55rem;">Norfolk Garden</h1>
-        <div class="handle">@Norfolk_Garden</div>
-        <p class="bio">Daytime garden birdsong livestreams, wildlife clips, and Norfolk garden transformation timelapses.</p>
-        <div class="nav" style="margin-top:1rem;">
-          <a class="btn btn-primary" href="https://www.youtube.com/@Norfolk_Garden/videos" target="_blank" rel="noopener noreferrer">Watch Uploads ↗</a>
-          <a class="btn" href="https://www.youtube.com/@Norfolk_Garden/streams" target="_blank" rel="noopener noreferrer">Live Streams ↗</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="card">
-      <h2>Archive &amp; Gallery Status</h2>
-      <p>Hub provisioned at <code>/c/norfolk-garden/</code>. Connect your daily YouTube video/playlist sync and R2 photo gallery items to populate the searchable archive grid here.</p>
-    </section>
-  </div>
-</body>
-</html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Creator Archive — Beyond Views</title><style>
+:root{--bg:#090d16;--surface:#111827;--text:#f1f5f9;--muted:#94a3b8;--line:rgba(148,163,184,.16);--accent:#38bdf8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.5}
+a{color:inherit}.topbar{position:sticky;top:0;background:rgba(10,15,26,.9);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.pills{display:flex;gap:6px;flex-wrap:wrap}.pill{text-decoration:none;font-size:.8rem;font-weight:600;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.pill-yt{background:#ef4444;border-color:#ef4444;color:#fff}.wrap{max-width:1320px;margin:0 auto;padding:18px 18px 60px}
+.hero{background:#111827;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:16px}.hero h1{margin:4px 0 6px;font-size:1.8rem}
+.controls{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:10px;margin-bottom:14px}@media(min-width:760px){.controls{grid-template-columns:1.6fr 1fr .9fr .9fr}}
+label{font-size:.75rem;font-weight:700;color:var(--muted);display:grid;gap:4px}input,select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text)}
+.videos{display:grid;gap:14px}@media(min-width:620px){.videos{grid-template-columns:repeat(2,1fr)}}@media(min-width:1024px){.videos{grid-template-columns:repeat(4,1fr)}}
+.vid{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}.thumb{position:relative;aspect-ratio:16/9;background:#000;border:0;padding:0;width:100%;cursor:pointer}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}.dur{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.85);color:#fff;font-size:.72rem;font-weight:700;padding:2px 7px;border-radius:6px}
+.vbody{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}.vtitle{font-weight:700;font-size:.92rem;background:none;border:0;padding:0;text-align:left;color:inherit;cursor:pointer}
+.meta{display:flex;gap:8px;font-size:.78rem;color:var(--muted);margin-top:auto}
+</style></head><body>
+<nav class="topbar"><a href="../../" style="text-decoration:none;font-weight:700">🧭 Beyond Views</a><div class="pills"><a class="pill" href="../../creators/">All Creators</a><a class="pill" href="../../">Main Hub</a><a class="pill pill-yt" id="navYt" href="#" target="_blank" rel="noopener noreferrer">▶ YouTube</a></div></nav>
+<div class="wrap"><section class="hero"><div id="cHandle" style="font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase"></div><h1 id="cName">Creator Archive</h1><p id="cTag" style="color:var(--muted);margin:0 0 12px"></p><a class="pill pill-yt" id="subBtn" href="#" target="_blank" rel="noopener noreferrer">+ Subscribe on YouTube</a></section>
+<div class="controls"><label>Search<input id="q" type="search" placeholder="Search titles…"></label><label>Playlist<select id="pl"><option value="">All playlists</option></select></label><label>Type<select id="tp"><option value="">All</option><option value="video">Videos</option><option value="short">Shorts</option></select></label><label>Sort<select id="so"><option value="new">Newest</option><option value="old">Oldest</option><option value="views">Most viewed</option></select></label></div>
+<div id="cnt" style="font-size:.86rem;color:var(--muted);margin-bottom:12px"></div><div class="videos" id="vids"></div></div>
+<script src="config.js"></script><script src="data.js"></script><script>
+(function(){var c=window.CREATOR_CONFIG||{},v=window.VIDEOS||[],p=window.PLAYLISTS||[];
+document.title=(c.name||"Creator")+" — Beyond Views";document.getElementById("cHandle").textContent=c.handle||"";document.getElementById("cName").textContent=c.name||"Creator Archive";document.getElementById("cTag").textContent=c.tagline||"";
+document.getElementById("navYt").href=c.youtubeUrl||"#";document.getElementById("subBtn").href=c.subscribeUrl||c.youtubeUrl||"#";
+var pe=document.getElementById("pl");p.forEach(function(x){var o=document.createElement("option");o.value=x.t;o.textContent=x.t;pe.appendChild(o)});
+var qe=document.getElementById("q"),te=document.getElementById("tp"),se=document.getElementById("so"),ve=document.getElementById("vids"),ce=document.getElementById("cnt");
+function e(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function r(){var q=qe.value.trim().toLowerCase(),pl=pe.value,tp=te.value,so=se.value;
+var l=v.filter(function(x){if(q&&(x.t||"").toLowerCase().indexOf(q)===-1)return false;if(pl&&(!x.pl||x.pl.indexOf(pl)===-1))return false;if(tp==="short"&&!x.short)return false;if(tp==="video"&&x.short)return false;return true}).slice();
+if(so==="new")l.sort(function(a,b){return(b.d||"").localeCompare(a.d||"")});if(so==="old")l.sort(function(a,b){return(a.d||"").localeCompare(b.d||"")});if(so==="views")l.sort(function(a,b){return(b.views||0)-(a.views||0)});
+ce.textContent="Showing "+l.length+" of "+v.length+" videos";
+vEl=ve;ve.innerHTML=l.map(function(x){var u=e(x.url||("https://www.youtube.com/watch?v="+x.id));return '<article class="vid"><a class="thumb" href="'+u+'" target="_blank" rel="noopener noreferrer"><img src="https://i.ytimg.com/vi/'+e(x.id)+'/hqdefault.jpg" alt="'+e(x.t)+'" loading="lazy"><span class="dur">'+e(x.len||"")+'</span></a><div class="vbody"><a class="vtitle" style="text-decoration:none" href="'+u+'" target="_blank" rel="noopener noreferrer">'+e(x.t)+'</a><div class="meta"><span>'+e(x.d||"")+'</span><span>'+Number(x.views||0).toLocaleString("en-GB")+' views</span></div></div></article>'}).join("")}
+[qe,pe,te,se].forEach(function(x){x.addEventListener("input",r);x.addEventListener("change",r)});r()})();
+</script></body></html>
