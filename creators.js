@@ -1,5 +1,14 @@
 var CREATORS = [
   {
+    "slug": "norfolk-garden",
+    "name": "Norfolk Garden",
+    "handle": "@Norfolk_garden",
+    "bio": "Non-refundable deposit: £5 (Ref: TEST-KOFI-0001) · Balance due when live: £14 (adjusted if deposit tier differs)",
+    "coverYtId": "",
+    "url": "../c/norfolk-garden/",
+    "active": true
+  },
+  {
     "slug": "adventures-of-ian",
     "name": "Adventures of Ian (Beyond Views)",
     "handle": "@Adventures_of_Ian",
