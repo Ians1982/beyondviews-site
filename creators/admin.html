@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Creator Applications — Admin</title><style>
+body{margin:0;background:#090d16;color:#f1f5f9;font-family:Inter,system-ui,sans-serif;padding:20px;line-height:1.5}
+.wrap{max-width:1000px;margin:0 auto}.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+input{padding:8px 12px;border-radius:10px;border:1px solid rgba(148,163,184,.2);background:#111827;color:#fff}
+.btn{padding:8px 14px;border-radius:999px;border:0;background:#38bdf8;color:#06131f;font-weight:700;cursor:pointer;text-decoration:none;font-size:.82rem;display:inline-block}
+.card{background:#111827;border:1px solid rgba(148,163,184,.16);border-radius:14px;padding:16px;margin-bottom:12px}
+.tag{font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;background:#1e293b;color:#38bdf8;text-transform:uppercase}
+</style></head><body><div class="wrap">
+<h2>Creator Hub Applications</h2>
+<div class="bar"><input id="tok" type="password" placeholder="Admin token"><button class="btn" id="loadBtn">Load Applications</button></div>
+<div id="list"></div></div>
+<script>
+var TIER_LINKS = {
+  "Creator Archive (£19/yr)": "https://ko-fi.com/beyondviews",
+  "Creator + R2 Gallery (£35/yr)": "https://ko-fi.com/beyondviews",
+  "Studio / Multi-Hub (£59/yr)": "https://ko-fi.com/beyondviews"
+};
+var tokEl=document.getElementById("tok"),listEl=document.getElementById("list");
+tokEl.value=localStorage.getItem("bv_admin_tok")||"";
+function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function load(){var t=tokEl.value.trim();localStorage.setItem("bv_admin_tok",t);
+fetch("/api/creator-applications",{headers:{"Authorization":"Bearer "+t}})
+.then(function(r){if(!r.ok)throw new Error("Unauthorized");return r.json()})
+.then(function(rows){if(!rows.length){listEl.innerHTML="<p>No applications yet.</p>";return}
+listEl.innerHTML=rows.map(function(a){
+  var payUrl=TIER_LINKS[a.tier]||"https://ko-fi.com/beyondviews";
+  var subj=encodeURIComponent("Your Beyond Views Creator Hub is Approved ("+a.tier+")");
+  var body=encodeURIComponent("Hi "+a.channel_name+",\n\nGreat news — your channel ("+a.handle+") has been approved for Beyond Views!\n\nSelected Plan: "+a.tier+"\nComplete your annual pass here:\n"+payUrl+"\n\nOnce paid, we will launch your hub at https://beyondviews.co.uk/c/"+(a.slug||"your-channel")+"/ within 24 hours.\n\nCheers,\nIan — Beyond Views");
+  return '<div class="card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><strong>'+esc(a.channel_name)+' ('+esc(a.handle)+')</strong><span class="tag">'+esc(a.status)+' · '+esc(a.tier)+'</span></div>'
+    +'<div style="font-size:.84rem;color:#94a3b8;margin:6px 0">Email: '+esc(a.email)+' · Slug: /c/'+esc(a.slug||"-")+'/ · Extra notify: '+esc(a.extra_contact||"No")+' · Drive: '+(a.opt_drive?"Yes":"No")+' · Multi: '+(a.opt_multi?"Yes":"No")+'</div>'
+    +(a.notes?'<div style="font-size:.84rem;margin-bottom:8px">Notes: '+esc(a.notes)+'</div>':'')
+    +'<div style="display:flex;gap:8px;flex-wrap:wrap">'
+    +'<a class="btn" href="mailto:'+esc(a.email)+'?subject='+subj+'&body='+body+'">Approve &amp; Email Exact Payment Link ↗</a>'
+    +'<a class="btn" style="background:#1e293b;color:#f1f5f9" href="https://www.youtube.com/'+esc(a.handle)+'" target="_blank" rel="noopener noreferrer">Check YouTube ↗</a>'
+    +'</div></div>'}).join("")})
+.catch(function(){listEl.innerHTML="<p style='color:#f87171'>Invalid token or API not wired yet.</p>"})}
+document.getElementById("loadBtn").addEventListener("click",load);if(tokEl.value)load();
+</script></body></html>
