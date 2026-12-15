@@ -32,7 +32,8 @@
     --accent:#b91c1c; --accent-hover:#991b1b; --accent-text:#ffffff;
     --chip:#ece8df; --chip-text:#332f2b;
     --hero-bg:#14171a; --hero-text:#f8f6f2; --hero-muted:#e2e8f0;
-    --sidebar-w:250px;
+    --rail-w:248px;
+    --rail-mini-w:56px;
     --max-w:100%;
     --shadow:0 6px 24px rgba(20,18,15,.08);
   }
@@ -52,33 +53,77 @@
   a{color:inherit}
   button,select,input{font-family:inherit}
 
-  /* Collapsible Left Sidebar */
+  /* Orientation-Aware Left Navigation Rail */
   .sidenav{
     position:fixed;top:0;left:0;bottom:0;z-index:70;
-    width:var(--sidebar-w);
-    background:var(--surface);border-right:1px solid var(--line);
-    padding:16px 14px;display:flex;flex-direction:column;gap:6px;
-    transform:translateX(-100%);transition:transform .22s ease;
-    box-shadow:12px 0 32px rgba(0,0,0,.25);overflow-y:auto
+    width:var(--rail-w);
+    background:#12151b;color:#f1f5f9;border-right:1px solid rgba(255,255,255,.12);
+    padding:12px 10px;display:flex;flex-direction:column;gap:4px;
+    transform:translateX(-100%);transition:transform .22s ease, width .22s ease;
+    box-shadow:12px 0 32px rgba(0,0,0,.35);overflow-y:auto;overflow-x:hidden
   }
-  body.nav-open .sidenav{ transform:translateX(0); }
-  .sidenav-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:12px;margin-bottom:6px;border-bottom:1px solid var(--line)}
-  .sidenav-close{background:var(--surface2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:4px 9px;font-weight:700;cursor:pointer}
-  .sidenav a,.sidenav button{
-    display:flex;align-items:center;justify-content:space-between;gap:8px;
+  .sidenav-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 4px 10px;margin-bottom:4px;border-bottom:1px solid rgba(255,255,255,.12);min-height:38px}
+  .sidenav-brand{font-weight:800;font-size:.95rem;white-space:nowrap;overflow:hidden}
+  .sidenav-toggle{background:#1e2430;border:1px solid rgba(255,255,255,.18);color:#f8fafc;border-radius:8px;padding:4px 9px;font-weight:800;cursor:pointer;flex-shrink:0;min-height:30px}
+  .sidenav-toggle:hover{border-color:#38bdf8;color:#38bdf8}
+  .sidenav a,.sidenav button.rail-item{
+    display:flex;align-items:center;gap:10px;
     width:100%;text-align:left;text-decoration:none;
-    padding:9px 12px;border-radius:10px;border:0;background:transparent;
-    color:var(--text);font-size:.9rem;font-weight:700;cursor:pointer
+    padding:8px 10px;border-radius:10px;border:0;background:transparent;
+    color:#e2e8f0;font-size:.86rem;font-weight:700;cursor:pointer;white-space:nowrap
   }
-  .sidenav a:hover,.sidenav button:hover{background:var(--surface2)}
+  .sidenav a:hover,.sidenav button.rail-item:hover{background:rgba(255,255,255,.08);color:#fff}
+  .sidenav a.active-page{background:rgba(56,189,248,.16);color:#38bdf8;border:1px solid rgba(56,189,248,.35)}
+  .rail-ico{width:22px;text-align:center;flex-shrink:0;font-size:1rem}
+  .rail-lbl{overflow:hidden;text-overflow:ellipsis}
   .sidenav .nav-yt-side{background:var(--accent);color:var(--accent-text);margin-top:6px;justify-content:center}
   .sidenav .nav-yt-side:hover{background:var(--accent-hover)}
-  .sidenav .nav-sub-side{background:var(--surface2);border:1px solid var(--line);justify-content:center}
-  .sidenav-sep{height:1px;background:var(--line);margin:8px 0}
-  .sidenav-note{margin-top:auto;padding-top:12px;font-size:.78rem;color:var(--muted)}
+  .sidenav .nav-sub-side{background:#1e2430;border:1px solid rgba(255,255,255,.14);justify-content:center}
+  .sidenav-sep{height:1px;background:rgba(255,255,255,.1);margin:6px 0;flex-shrink:0}
+  .sidenav-note{margin-top:auto;padding-top:10px;font-size:.75rem;color:#94a3b8;white-space:nowrap;overflow:hidden}
 
-  .nav-backdrop{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);display:none}
-  body.nav-open .nav-backdrop{display:block}
+  .nav-backdrop{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.5);display:none}
+
+  /* Portrait / Narrow Drawer Mode */
+  body.nav-open .sidenav{ transform:translateX(0); }
+  body.nav-open .nav-backdrop{ display:block; }
+
+  /* Landscape / Wide Docked Rail Mode */
+  @media (min-width: 960px) and (orientation: landscape) {
+    body.rail-docked .sidenav{
+      transform:translateX(0);
+      box-shadow:none;
+    }
+    body.rail-docked .nav-backdrop{ display:none !important; }
+    body.rail-docked .topbar,
+    body.rail-docked .wrap{
+      margin-left:var(--rail-w);
+      width:calc(100% - var(--rail-w));
+      transition:margin-left .22s ease, width .22s ease;
+    }
+    body.rail-docked.rail-mini .sidenav{
+      width:var(--rail-mini-w);
+      padding:12px 6px;
+    }
+    body.rail-docked.rail-mini .sidenav-brand,
+    body.rail-docked.rail-mini .rail-lbl,
+    body.rail-docked.rail-mini .sidenav-note{
+      display:none;
+    }
+    body.rail-docked.rail-mini .sidenav-head{
+      justify-content:center;
+    }
+    body.rail-docked.rail-mini .sidenav a,
+    body.rail-docked.rail-mini .sidenav button.rail-item{
+      justify-content:center;
+      padding:9px 0;
+    }
+    body.rail-docked.rail-mini .topbar,
+    body.rail-docked.rail-mini .wrap{
+      margin-left:var(--rail-mini-w);
+      width:calc(100% - var(--rail-mini-w));
+    }
+  }
 
   /* Single Compact Sticky Top Bar + Stats Strip */
   .topbar{position:sticky;top:0;z-index:40;background:#101216;color:#f8f6f2;border-bottom:1px solid rgba(255,255,255,.12);box-shadow:0 4px 18px rgba(0,0,0,.28)}
@@ -102,7 +147,7 @@
   .wrap{width:100%;max-width:var(--max-w);margin:0 auto;padding:12px 16px 64px}
 
   /* Tighter Hero Banner */
-  .hero{position:relative;border-radius:16px;overflow:hidden;background:var(--hero-bg);color:var(--hero-text);min-height:210px;display:flex;align-items:flex-end;box-shadow:var(--shadow);margin-bottom:16px}
+  .hero{position:relative;border-radius:16px;overflow:hidden;background:var(--hero-bg);color:var(--hero-text);min-height:205px;display:flex;align-items:flex-end;box-shadow:var(--shadow);margin-bottom:16px}
   .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.38;filter:saturate(1.05) contrast(1.04)}
   .hero-grad{position:absolute;inset:0;background:linear-gradient(90deg, rgba(12,14,18,.94) 0%, rgba(12,14,18,.82) 58%, rgba(12,14,18,.55) 100%), linear-gradient(180deg, rgba(12,14,18,.25) 0%, rgba(12,14,18,.95) 100%)}
   .hero-content{position:relative;z-index:2;padding:18px 22px;max-width:920px;width:100%}
@@ -117,7 +162,6 @@
   .btn-ghost{display:inline-flex;align-items:center;gap:7px;background:rgba(15,18,24,.75);color:#fff;border:1px solid rgba(255,255,255,.28);padding:8px 13px;border-radius:999px;font-weight:700;font-size:.84rem;cursor:pointer;text-decoration:none;min-height:36px;backdrop-filter:blur(6px)}
   .btn-ghost:hover{background:rgba(255,255,255,.18)}
 
-  /* Kept in DOM for compatibility while mirrored into top bar */
   .stats{display:none}
 
   /* Section Headings */
@@ -290,36 +334,37 @@
 </head>
 <body>
 
-<!-- Collapsible Left Drawer -->
+<!-- Orientation-Aware Left Navigation Rail -->
 <div class="nav-backdrop" id="navBackdrop"></div>
-<aside class="sidenav" id="sideNav" aria-label="Site navigation drawer">
+<aside class="sidenav" id="sideNav" aria-label="Site navigation">
   <div class="sidenav-head">
-    <strong>Navigation</strong>
-    <button type="button" class="sidenav-close" id="closeSideNav" aria-label="Close navigation">✕</button>
+    <span class="sidenav-brand">🧭 Beyond Views</span>
+    <button type="button" class="sidenav-toggle" id="railToggleBtn" title="Expand or minimize navigation">‹</button>
   </div>
-  <a href="#top" class="side-jump">🏠 Top / Showcase</a>
-  <a href="./videos/" class="side-jump">🔍 All Videos &amp; Search</a>
-  <a href="./shorts/" class="side-jump">⚡ Last 10 Drops</a>
-  <a href="./galleries/" class="side-jump">🖼️ Photo Galleries</a>
-  <a href="#destinations" class="side-jump">🗺️ Destinations (7)</a>
-  <a href="#featured" class="side-jump">⭐ Best Of</a>
-  <a href="#galleries" class="side-jump">📸 R2 Photo Galleries</a>
-  <a href="#playlists-sec" class="side-jump">📂 YouTube Playlists</a>
-  <a href="#archive" class="side-jump" id="sideArchiveCount">🎬 All Videos</a>
-  <button type="button" id="sideRandomBtn">🎲 Surprise Me (Random Film)</button>
+  <a href="#top" class="side-jump active-page" title="Home"><span class="rail-ico">🏠</span><span class="rail-lbl">Home</span></a>
+  <a href="./videos/" class="side-jump" title="All Videos & Search"><span class="rail-ico">🔍</span><span class="rail-lbl">All Videos &amp; Search</span></a>
+  <a href="./shorts/" class="side-jump" title="Last 10 Drops"><span class="rail-ico">⚡</span><span class="rail-lbl">Last 10 Drops</span></a>
+  <a href="./galleries/" class="side-jump" title="Photo Galleries"><span class="rail-ico">🖼️</span><span class="rail-lbl">Photo Galleries</span></a>
   <div class="sidenav-sep"></div>
-  <button type="button" id="toggleWidthBtn">↔️ Width: Full Screen</button>
-  <button type="button" id="clearProgressBtn">🧹 Reset Watch Progress</button>
-  <a class="nav-sub-side" href="https://www.youtube.com/@Adventures_of_Ian?sub_confirmation=1" target="_blank" rel="noopener noreferrer">+ Subscribe on YouTube</a>
-  <a class="nav-yt-side" href="https://www.youtube.com/@Adventures_of_Ian" target="_blank" rel="noopener noreferrer">▶ Open Channel</a>
-  <div class="sidenav-note">Beyond Views · beyondviews.co.uk</div>
+  <a href="#destinations" class="side-jump" title="Destinations"><span class="rail-ico">🗺️</span><span class="rail-lbl">Destinations (7)</span></a>
+  <a href="#featured" class="side-jump" title="Best Of"><span class="rail-ico">⭐</span><span class="rail-lbl">Best Of</span></a>
+  <a href="#galleries" class="side-jump" title="R2 Galleries"><span class="rail-ico">📸</span><span class="rail-lbl">R2 Galleries</span></a>
+  <a href="#playlists-sec" class="side-jump" title="YouTube Playlists"><span class="rail-ico">📂</span><span class="rail-lbl">YouTube Playlists</span></a>
+  <a href="#archive" class="side-jump" title="Complete Video Archive"><span class="rail-ico">🎬</span><span class="rail-lbl" id="sideArchiveCount">All Videos</span></a>
+  <button type="button" class="rail-item" id="sideRandomBtn" title="Surprise Me (Random Film)"><span class="rail-ico">🎲</span><span class="rail-lbl">Surprise Me</span></button>
+  <div class="sidenav-sep"></div>
+  <button type="button" class="rail-item" id="toggleWidthBtn" title="Toggle Page Width"><span class="rail-ico">↔️</span><span class="rail-lbl" id="widthLbl">Width: Full Screen</span></button>
+  <button type="button" class="rail-item" id="clearProgressBtn" title="Reset Watch Progress"><span class="rail-ico">🧹</span><span class="rail-lbl">Reset Progress</span></button>
+  <a class="nav-sub-side" href="https://www.youtube.com/@Adventures_of_Ian?sub_confirmation=1" target="_blank" rel="noopener noreferrer" title="Subscribe on YouTube"><span class="rail-ico">➕</span><span class="rail-lbl">Subscribe</span></a>
+  <a class="nav-yt-side" href="https://www.youtube.com/@Adventures_of_Ian" target="_blank" rel="noopener noreferrer" title="Open Channel"><span class="rail-ico">▶</span><span class="rail-lbl">Open Channel</span></a>
+  <div class="sidenav-note">beyondviews.co.uk</div>
 </aside>
 
 <!-- Single Sticky Top Bar with Section Pills + Stats Strip -->
 <nav class="topbar" aria-label="Primary">
   <div class="topbar-inner">
     <div class="topbar-left">
-      <button type="button" class="menu-toggle" id="openSideNav" aria-expanded="false" aria-controls="sideNav">☰ Menu</button>
+      <button type="button" class="menu-toggle" id="openSideNav" aria-expanded="false" aria-controls="sideNav">☰ Nav</button>
       <a class="brand" href="#top"><span class="brand-dot"></span>Beyond Views <small>beyondviews.co.uk</small></a>
       <a class="pill-btn" href="./videos/">Videos</a>
       <a class="pill-btn" href="./shorts/">Last 10</a>
@@ -355,7 +400,6 @@
     </div>
   </section>
 
-  <!-- Stats (kept for script compatibility; mirrored into top bar) -->
   <div class="stats" id="statsBar"></div>
 
   <!-- Destination & Theme Hubs -->
@@ -535,28 +579,84 @@
 <script src="galleries.js"></script>
 <script>
 (function(){
-  // Collapsible Left Navigation Drawer
+  // Orientation-Aware Left Navigation Rail
   var openNavBtn = document.getElementById('openSideNav');
-  var closeNavBtn = document.getElementById('closeSideNav');
+  var railToggleBtn = document.getElementById('railToggleBtn');
   var navBackdrop = document.getElementById('navBackdrop');
+  var RAIL_KEY = 'bv_rail_state_v1'; // 'expanded' | 'mini' | null (auto)
 
-  function setNavOpen(open){
-    document.body.classList.toggle('nav-open', open);
-    openNavBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  function isLandscapeWide(){
+    return window.innerWidth >= 960 && window.innerWidth > window.innerHeight;
   }
-  openNavBtn.addEventListener('click', function(){ setNavOpen(!document.body.classList.contains('nav-open')); });
-  closeNavBtn.addEventListener('click', function(){ setNavOpen(false); });
-  navBackdrop.addEventListener('click', function(){ setNavOpen(false); });
-  document.querySelectorAll('.side-jump').forEach(function(a){
-    a.addEventListener('click', function(){ setNavOpen(false); });
+
+  function applyRailMode(){
+    var pref = null;
+    try { pref = localStorage.getItem(RAIL_KEY); } catch(e){}
+
+    if (isLandscapeWide()){
+      document.body.classList.remove('nav-open');
+      document.body.classList.add('rail-docked');
+      var mini = (pref === 'mini');
+      document.body.classList.toggle('rail-mini', mini);
+      railToggleBtn.textContent = mini ? '›' : '‹';
+      railToggleBtn.title = mini ? 'Expand left navigation' : 'Minimize left navigation';
+      openNavBtn.setAttribute('aria-expanded', mini ? 'false' : 'true');
+    } else {
+      document.body.classList.remove('rail-docked', 'rail-mini');
+      railToggleBtn.textContent = '✕';
+      railToggleBtn.title = 'Close navigation';
+      openNavBtn.setAttribute('aria-expanded', document.body.classList.contains('nav-open') ? 'true' : 'false');
+    }
+  }
+
+  openNavBtn.addEventListener('click', function(){
+    if (isLandscapeWide()){
+      var nextMini = !document.body.classList.contains('rail-mini');
+      try { localStorage.setItem(RAIL_KEY, nextMini ? 'mini' : 'expanded'); } catch(e){}
+      applyRailMode();
+    } else {
+      var nextOpen = !document.body.classList.contains('nav-open');
+      document.body.classList.toggle('nav-open', nextOpen);
+      openNavBtn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+    }
   });
+
+  railToggleBtn.addEventListener('click', function(){
+    if (isLandscapeWide()){
+      var nextMini = !document.body.classList.contains('rail-mini');
+      try { localStorage.setItem(RAIL_KEY, nextMini ? 'mini' : 'expanded'); } catch(e){}
+      applyRailMode();
+    } else {
+      document.body.classList.remove('nav-open');
+      openNavBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  navBackdrop.addEventListener('click', function(){
+    document.body.classList.remove('nav-open');
+    openNavBtn.setAttribute('aria-expanded', 'false');
+  });
+
+  document.querySelectorAll('.side-jump').forEach(function(a){
+    a.addEventListener('click', function(){
+      if (!isLandscapeWide()){
+        document.body.classList.remove('nav-open');
+        openNavBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  });
+
+  window.addEventListener('resize', applyRailMode);
+  window.addEventListener('orientationchange', applyRailMode);
+  applyRailMode();
 
   // Width toggle (defaults to 100% width)
   var widthBtn = document.getElementById('toggleWidthBtn');
+  var widthLbl = document.getElementById('widthLbl');
   var WIDTH_KEY = 'bv_constrained_width_v1';
   function applyWidthPref(constrained){
     document.body.classList.toggle('constrained-width', constrained);
-    widthBtn.textContent = constrained ? '↔️ Width: Max 1240px (Click for 100%)' : '↔️ Width: Full Screen (Click to Limit)';
+    if (widthLbl) widthLbl.textContent = constrained ? 'Width: Max 1240px' : 'Width: Full Screen';
   }
   var initialConstrained = false;
   try { initialConstrained = localStorage.getItem(WIDTH_KEY) === '1'; } catch(e){}
@@ -595,7 +695,7 @@
     if(el) el.textContent = '★ Saved (' + savedIds.length + ')';
   }
 
-  // Watch progress state: { [videoId]: { pct: 0..100, sec: number, done: bool } }
+  // Watch progress state
   var PROG_KEY = 'bv_watch_progress_v1';
   var watchProg = {};
   try { watchProg = JSON.parse(localStorage.getItem(PROG_KEY) || '{}') || {}; } catch(e){ watchProg = {}; }
@@ -644,7 +744,7 @@
   document.getElementById('clearProgressBtn').addEventListener('click', function(){
     watchProg = {};
     saveWatchProg();
-    setNavOpen(false);
+    if (!isLandscapeWide()) document.body.classList.remove('nav-open');
     renderPlaylists();
     if(window.BVFeedback) window.BVFeedback.init(function(){ render(); });
     render();
@@ -773,7 +873,7 @@
 
   function playRandomVideo(){
     if(!VIDEOS.length) return;
-    setNavOpen(false);
+    if (!isLandscapeWide()) document.body.classList.remove('nav-open');
     var pick = VIDEOS[Math.floor(Math.random() * VIDEOS.length)];
     openVideoModal(pick.id, pick.t);
   }
@@ -782,7 +882,7 @@
   document.getElementById('heroRandomBtn').addEventListener('click', playRandomVideo);
 
   // Stats mirrored into Top Bar Strip
-  document.getElementById('sideArchiveCount').textContent = '🎬 All Videos (' + VIDEOS.length + ')';
+  document.getElementById('sideArchiveCount').textContent = 'All Videos (' + VIDEOS.length + ')';
   var longCount = VIDEOS.filter(function(v){ return !v.short; }).length;
   var shortCount = VIDEOS.filter(function(v){ return v.short; }).length;
   var totalViews = VIDEOS.reduce(function(acc, v){ return acc + (v.views||0); }, 0);
@@ -1293,7 +1393,11 @@
   });
 
   document.addEventListener('keydown', function(e){
-    if(e.key === 'Escape'){ setNavOpen(false); closeVideoModal(); closeLightbox(); }
+    if(e.key === 'Escape'){
+      if (!isLandscapeWide()) document.body.classList.remove('nav-open');
+      closeVideoModal();
+      closeLightbox();
+    }
     if(lbModal.classList.contains('open')){
       if(e.key === 'ArrowLeft') document.getElementById('lbPrev').click();
       if(e.key === 'ArrowRight') document.getElementById('lbNext').click();
