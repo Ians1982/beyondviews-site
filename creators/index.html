@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Creators — Beyond Views</title><style>
+:root{--bg:#090d16;--surface:#111827;--text:#f1f5f9;--muted:#94a3b8;--line:rgba(148,163,184,.16);--accent:#38bdf8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.5}
+a{color:inherit}.topbar{position:sticky;top:0;background:rgba(10,15,26,.9);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.pills{display:flex;gap:6px;flex-wrap:wrap}.pill{text-decoration:none;font-size:.8rem;font-weight:600;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.pill.active,.pill:hover{border-color:var(--accent);color:var(--accent)}.wrap{max-width:1200px;margin:0 auto;padding:20px 18px 60px}
+.hero{background:#111827;border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:22px}.hero h1{margin:4px 0 8px;font-size:1.9rem}
+.btn{display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:#06131f;text-decoration:none;padding:9px 16px;border-radius:999px;font-weight:700;font-size:.86rem}
+.grid{display:grid;gap:14px}@media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.card.hot{border-color:var(--accent)}.price{font-size:1.65rem;font-weight:800}.price small{font-size:.82rem;color:var(--muted);font-weight:500}
+ul{margin:4px 0 12px;padding-left:18px;color:var(--muted);font-size:.86rem;display:grid;gap:4px}.card .btn{margin-top:auto;justify-content:center}
+.ccard{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.ccard img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}.cbody{padding:14px;display:flex;flex-direction:column;gap:5px;flex:1}
+</style></head><body>
+<nav class="topbar"><a href="../" style="text-decoration:none;font-weight:700">🧭 Beyond Views</a><div class="pills"><a class="pill" href="../">Home</a><a class="pill" href="../videos/">Videos</a><a class="pill" href="../shorts/">Last 10</a><a class="pill" href="../galleries/">Galleries</a><a class="pill active" href="./">Creators</a></div></nav>
+<div class="wrap"><section class="hero"><div style="font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase">Creator Hubs</div><h1>Your YouTube Channel, Indexed &amp; Searchable</h1><p style="color:var(--muted);max-width:66ch;margin:0 0 14px">Get your own searchable archive at <strong>beyondviews.co.uk/c/your-name</strong> with playlist filters, watch tracking, and optional R2 photo galleries.</p><a class="btn" href="#plans">See Annual Plans ↓</a></section>
+<h2>Indexed Creators</h2><div class="grid" id="creatorsGrid"></div>
+<h2 id="plans" style="margin-top:28px">Annual Creator Plans</h2>
+<div class="grid">
+  <div class="card"><strong>Creator Archive</strong><div class="price">£19 <small>/ year</small></div><ul><li>Dedicated <code>/c/your-name/</code> archive</li><li>Search, playlist filters &amp; watch progress</li><li>Automated daily YouTube sync</li></ul><a class="btn" href="https://ko-fi.com/beyondviews" target="_blank" rel="noopener noreferrer">Get Started on Ko-fi ↗</a></div>
+  <div class="card hot"><strong>Creator + R2 Gallery</strong><div class="price">£35 <small>/ year</small></div><ul><li>Everything in Creator Archive</li><li>1 Cloudflare R2 photo gallery (up to 100 photos)</li><li>Lightbox + Drive album link</li></ul><a class="btn" href="https://ko-fi.com/beyondviews" target="_blank" rel="noopener noreferrer">Get Creator + Gallery ↗</a></div>
+  <div class="card"><strong>Studio / Multi-Hub</strong><div class="price">£59 <small>/ year</small></div><ul><li>Up to 3 YouTube channels</li><li>Up to 3 R2 photo galleries</li><li>Featured placement on Creators</li></ul><a class="btn" href="https://ko-fi.com/beyondviews" target="_blank" rel="noopener noreferrer">Get Studio Plan ↗</a></div>
+</div></div>
+<script src="../creators.js"></script><script>
+(function(){var el=document.getElementById("creatorsGrid");if(!el||!window.CREATORS)return;function e(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+el.innerHTML=CREATORS.filter(function(c){return c.active!==false}).map(function(c){var u=c.url||("../c/"+encodeURIComponent(c.slug)+"/");var img="https://i.ytimg.com/vi/"+encodeURIComponent(c.coverYtId||"OyPZyYy5a1c")+"/hqdefault.jpg";
+return '<article class="ccard"><img src="'+e(img)+'" alt="'+e(c.name)+'" loading="lazy"><div class="cbody"><strong>'+e(c.name)+'</strong><span style="color:var(--accent);font-size:.8rem;font-weight:600">'+e(c.handle)+'</span><p style="color:var(--muted);font-size:.84rem;margin:2px 0 8px">'+e(c.bio||"")+'</p><a class="btn" style="margin-top:auto" href="'+e(u)+'">Open Archive →</a></div></article>'}).join("")})();
+</script></body></html>
