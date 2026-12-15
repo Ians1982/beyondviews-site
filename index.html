@@ -80,6 +80,8 @@
   .sidenav .nav-yt-side{background:#ef4444;color:#ffffff;margin-top:6px;justify-content:center;font-weight:700}
   .sidenav .nav-yt-side:hover{background:#dc2626}
   .sidenav .nav-sub-side{background:rgba(255,255,255,.05);justify-content:center}
+  .sidenav a.rail-admin-link{font-size:.76rem;color:#64748b;opacity:.75;padding:6px 10px}
+  .sidenav a.rail-admin-link:hover{color:#94a3b8;opacity:1;background:transparent}
   .sidenav-sep{height:1px;background:var(--rail-line);margin:6px 0;flex-shrink:0}
   .sidenav-note{margin-top:auto;padding-top:10px;font-size:.74rem;color:var(--rail-muted);white-space:nowrap;overflow:hidden}
 
@@ -308,6 +310,8 @@
   .lb-caption{padding:11px 16px;font-size:.86rem;color:var(--muted);display:flex;justify-content:space-between;gap:12px}
 
   footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.84rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  .footer-admin{color:#64748b;opacity:.75;font-size:.75rem;text-decoration:none;transition:opacity .15s,color .15s}
+  .footer-admin:hover{opacity:1;color:var(--text)}
 
   body.collection-mode .hero,
   body.collection-mode #statsBar,
@@ -348,6 +352,7 @@
   <button type="button" class="rail-item" id="clearProgressBtn" title="Reset Watch Progress"><span class="rail-ico">🧹</span><span class="rail-lbl">Reset Progress</span></button>
   <a class="nav-sub-side" href="https://www.youtube.com/@Adventures_of_Ian?sub_confirmation=1" target="_blank" rel="noopener noreferrer" title="Subscribe on YouTube"><span class="rail-ico">➕</span><span class="rail-lbl">Subscribe</span></a>
   <a class="nav-yt-side" href="https://www.youtube.com/@Adventures_of_Ian" target="_blank" rel="noopener noreferrer" title="Open Channel"><span class="rail-ico">▶</span><span class="rail-lbl">Open Channel</span></a>
+  <a class="rail-admin-link" href="./creators/admin.html" title="Creator Applications Admin"><span class="rail-ico">🔒</span><span class="rail-lbl">Admin</span></a>
   <div class="sidenav-note">beyondviews.co.uk</div>
 </aside>
 
@@ -515,7 +520,7 @@
 
   <footer>
     <span><strong>Beyond Views</strong> (beyondviews.co.uk) · Hosted on Cloudflare Workers &amp; R2</span>
-    <span><a href="https://www.youtube.com/@Adventures_of_Ian?sub_confirmation=1" target="_blank" rel="noopener noreferrer">Subscribe to @Adventures_of_Ian</a> · <a href="/sitemap.xml">Sitemap</a></span>
+    <span><a href="https://www.youtube.com/@Adventures_of_Ian?sub_confirmation=1" target="_blank" rel="noopener noreferrer">Subscribe to @Adventures_of_Ian</a> · <a href="/sitemap.xml">Sitemap</a> · <a class="footer-admin" href="./creators/admin.html">Admin</a></span>
   </footer>
 </div>
 
@@ -673,27 +678,7 @@
 
   function persistSaved(){
     try { localStorage.setItem(SAVED_KEY, JSON.stringify(savedIds)); } catch(e){}
-    // Auto-hide top bar on scroll down; reveal on scroll up
-  (function(){
-    var topbar = document.querySelector('.topbar');
-    if(!topbar) return;
-    var lastY = window.scrollY || 0;
-    var ticking = false;
-    window.addEventListener('scroll', function(){
-      if(ticking) return;
-      ticking = true;
-      requestAnimationFrame(function(){
-        var y = window.scrollY || 0;
-        if(y <= 60) topbar.classList.remove('topbar-hidden');
-        else if(y > lastY + 8) topbar.classList.add('topbar-hidden');
-        else if(y < lastY - 6) topbar.classList.remove('topbar-hidden');
-        lastY = y;
-        ticking = false;
-      });
-    }, { passive: true });
-  })();
-
-  updateSavedCounter();
+    updateSavedCounter();
   }
   function isSaved(id){ return savedIds.indexOf(id) !== -1; }
   function toggleSaved(id){
@@ -752,6 +737,26 @@
     var el = document.getElementById('watchedQuickBtn');
     if(el) el.textContent = '✓ Watched (' + count + ')';
   }
+
+  // Auto-hide top bar on scroll down; reveal on scroll up
+  (function(){
+    var topbar = document.querySelector('.topbar');
+    if(!topbar) return;
+    var lastY = window.scrollY || 0;
+    var ticking = false;
+    window.addEventListener('scroll', function(){
+      if(ticking) return;
+      ticking = true;
+      requestAnimationFrame(function(){
+        var y = window.scrollY || 0;
+        if(y <= 60) topbar.classList.remove('topbar-hidden');
+        else if(y > lastY + 8) topbar.classList.add('topbar-hidden');
+        else if(y < lastY - 6) topbar.classList.remove('topbar-hidden');
+        lastY = y;
+        ticking = false;
+      });
+    }, { passive: true });
+  })();
 
   document.getElementById('clearProgressBtn').addEventListener('click', function(){
     watchProg = {};
