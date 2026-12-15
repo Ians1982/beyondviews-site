@@ -6,6 +6,8 @@ a{color:inherit}.topbar{position:sticky;top:0;z-index:30;background:rgba(10,15,2
 .pill.active,.pill:hover{border-color:var(--accent);color:var(--accent)}.wrap{max-width:1200px;margin:0 auto;padding:20px 18px 60px}
 .hero{background:#111827;border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:22px}.hero h1{margin:4px 0 8px;font-size:1.9rem}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--accent);color:#06131f;text-decoration:none;padding:10px 16px;border-radius:999px;font-weight:700;font-size:.86rem;border:0;cursor:pointer}
+.btn:disabled{opacity:.42;cursor:not-allowed}
+.btn-sec{background:#1e293b;color:#f1f5f9;border:1px solid var(--line)}
 .grid{display:grid;gap:14px}@media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr)}}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}
 .card.hot{border-color:var(--accent)}.price{font-size:1.65rem;font-weight:800}.price small{font-size:.82rem;color:var(--muted);font-weight:500}
@@ -15,24 +17,27 @@ ul{margin:4px 0 12px;padding-left:18px;color:var(--muted);font-size:.86rem;displ
 .modal{position:fixed;inset:0;z-index:100;background:rgba(2,6,23,.86);display:none;align-items:center;justify-content:center;padding:14px}
 .modal.open{display:flex}.mbox{background:var(--surface);border:1px solid var(--line);border-radius:16px;width:100%;max-width:540px;padding:20px;max-height:92vh;overflow-y:auto}
 .fg{display:grid;gap:10px;margin-top:12px}label.lbl{font-size:.78rem;font-weight:600;color:var(--muted);display:grid;gap:4px}
-input[type=text],input[type=email],input[type=url],select,textarea{width:100%;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:.88rem}
+input[type=text],input[type=email],input[type=url],input[type=password],select,textarea{width:100%;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:.88rem}
 .chk{display:flex;align-items:flex-start;gap:8px;font-size:.82rem;color:var(--muted);cursor:pointer}.chk input{margin-top:3px;accent-color:var(--accent)}
 .perkbox{background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.3);border-radius:12px;padding:10px 12px;font-size:.8rem;color:#e2e8f0}
 .perkbox ul{margin:4px 0 0;padding-left:16px;color:#cbd5e1;font-size:.78rem}
+.gatebox{background:rgba(15,23,42,.88);border:1px solid rgba(56,189,248,.35);border-radius:12px;padding:12px;display:grid;gap:8px}
 .subbox{background:rgba(15,23,42,.7);border:1px solid var(--line);border-radius:10px;padding:10px;display:none;gap:6px}
+.link-muted{background:none;border:0;padding:0;color:#64748b;font-size:.75rem;text-decoration:underline;cursor:pointer;justify-self:end}
+.link-muted:hover{color:var(--muted)}
 </style></head><body>
 <nav class="topbar"><a href="../" style="text-decoration:none;font-weight:700">🧭 Beyond Views</a><div class="pills"><a class="pill" href="../">Home</a><a class="pill" href="../videos/">Videos</a><a class="pill" href="../shorts/">Last 10</a><a class="pill" href="../galleries/">Galleries</a><a class="pill active" href="./">Creators</a></div></nav>
-<div class="wrap"><section class="hero"><div style="font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase">Creator Hubs</div><h1>Your YouTube Channel, Indexed &amp; Searchable</h1><p style="color:var(--muted);max-width:66ch;margin:0 0 14px">Apply for a dedicated archive at <strong>beyondviews.co.uk/c/your-name</strong>. Once approved, we send your exact payment link and launch your hub within 24 hours.</p><a class="btn" href="#plans">Apply for a Hub ↓</a></section>
+<div class="wrap"><section class="hero"><div style="font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase">Creator Hubs</div><h1>Your YouTube Channel, Indexed &amp; Searchable</h1><p style="color:var(--muted);max-width:66ch;margin:0 0 14px">Apply for a dedicated archive at <strong>beyondviews.co.uk/c/your-name</strong>. Pay a small refundable setup deposit (£5 / £10 / £20) to submit your application, and pay the remaining balance once your hub goes live.</p><a class="btn" href="#plans">Apply for a Hub ↓</a></section>
 <h2>Indexed Creators</h2><div class="grid" id="creatorsGrid"></div>
 <h2 id="plans" style="margin-top:28px">Annual Creator Hub Plans</h2>
 <div class="grid">
-  <div class="card"><strong>Creator Archive</strong><div class="price">£19 <small>/ year</small></div><ul><li>Dedicated <code>/c/your-name/</code> archive</li><li>Search, playlist filters &amp; watch progress</li><li>Automated daily YouTube sync</li></ul><button class="btn" data-tier="Creator Archive (£19/yr)">Apply for Archive →</button></div>
-  <div class="card hot"><strong>Creator + R2 Gallery</strong><div class="price">£35 <small>/ year</small></div><ul><li>Everything in Creator Archive</li><li>1 Cloudflare R2 photo gallery (up to 100 photos)</li><li>Lightbox + Drive album link</li></ul><button class="btn" data-tier="Creator + R2 Gallery (£35/yr)">Apply for Creator + Gallery →</button></div>
-  <div class="card"><strong>Studio / Multi-Hub</strong><div class="price">£59 <small>/ year</small></div><ul><li>Up to 3 YouTube channels</li><li>Up to 3 R2 photo galleries</li><li>Featured placement on Creators</li></ul><button class="btn" data-tier="Studio / Multi-Hub (£59/yr)">Apply for Studio Plan →</button></div>
+  <div class="card"><strong>Creator Archive</strong><div class="price">£19 <small>/ year (£5 deposit)</small></div><ul><li>Dedicated <code>/c/your-name/</code> archive</li><li>Search, playlist filters &amp; watch progress</li><li>Automated daily YouTube sync</li><li>£14 balance due once hub goes live</li></ul><button class="btn" data-tier="Creator Archive (£19/yr)">Apply (£5 Deposit) →</button></div>
+  <div class="card hot"><strong>Creator + R2 Gallery</strong><div class="price">£35 <small>/ year (£10 deposit)</small></div><ul><li>Everything in Creator Archive</li><li>1 Cloudflare R2 photo gallery (up to 100 photos)</li><li>Lightbox + Drive album link</li><li>£25 balance due once hub goes live</li></ul><button class="btn" data-tier="Creator + R2 Gallery (£35/yr)">Apply (£10 Deposit) →</button></div>
+  <div class="card"><strong>Studio / Multi-Hub</strong><div class="price">£59 <small>/ year (£20 deposit)</small></div><ul><li>Up to 3 YouTube channels</li><li>Up to 3 R2 photo galleries</li><li>Featured placement on Creators</li><li>£39 balance due once hub goes live</li></ul><button class="btn" data-tier="Studio / Multi-Hub (£59/yr)">Apply (£20 Deposit) →</button></div>
 </div></div>
 <div class="modal" id="appModal"><div class="mbox">
   <div style="display:flex;justify-content:space-between;align-items:center"><strong style="font-size:1.05rem">Apply for a Beyond Views Hub</strong><button class="pill" id="mClose">✕</button></div>
-  <p style="font-size:.82rem;color:var(--muted);margin:6px 0 0">No payment taken now — we review your channel and email your exact payment link once approved.</p>
+  <p style="font-size:.82rem;color:var(--muted);margin:6px 0 0">Complete the tier deposit first to unlock submission. Remaining balance is requested once your hub is live (unpaid hubs are removed after 48 hours).</p>
   <form class="fg" id="appForm">
     <label class="lbl">Selected Plan<select name="tier" id="fTier"><option>Creator Archive (£19/yr)</option><option>Creator + R2 Gallery (£35/yr)</option><option>Studio / Multi-Hub (£59/yr)</option></select></label>
     <div class="perkbox" id="perkBox"></div>
@@ -47,7 +52,23 @@ input[type=text],input[type=email],input[type=url],select,textarea{width:100%;pa
     <label class="chk"><input type="checkbox" name="optMulti" id="chkMulti"><span>I want multiple YouTube channels combined</span></label>
     <div class="subbox" id="boxMulti"><label class="lbl">Additional YouTube @handles or Channel URLs *<textarea name="extraChannels" id="inpMulti" rows="2" placeholder="List extra @handles or channel URLs"></textarea></label></div>
     <label class="lbl">Notes (optional)<textarea name="notes" rows="2" placeholder="Anything else about your channel or playlists…"></textarea></label>
-    <button type="submit" class="btn" id="subBtn">Submit Application →</button>
+
+    <div class="gatebox" id="depositGate">
+      <div id="gateInfo" style="font-size:.82rem;color:#e2e8f0"></div>
+      <div id="depositActions" style="display:grid;gap:8px">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <a class="btn btn-sec" id="payDepositBtn" href="https://ko-fi.com/beyondviews" target="_blank" rel="noopener noreferrer">1. Pay £5 Deposit on Ko-fi ↗</a>
+        </div>
+        <label class="chk"><input type="checkbox" id="chkPaid"><span>2. I have paid the deposit (include your Ko-fi name or receipt reference below)</span></label>
+        <input type="text" name="depositRef" id="inpDepositRef" placeholder="Ko-fi display name or payment reference *">
+      </div>
+      <button type="button" class="link-muted" id="toggleCodeBtn">Invite / Test Code</button>
+      <div id="codeBox" style="display:none">
+        <input type="password" name="passCode" id="inpPassCode" placeholder="Enter private invite or test code" autocomplete="off">
+      </div>
+    </div>
+
+    <button type="submit" class="btn" id="subBtn" disabled>Submit Application →</button>
     <div id="fMsg" style="font-size:.84rem;display:none"></div>
   </form>
 </div></div>
@@ -55,22 +76,87 @@ input[type=text],input[type=email],input[type=url],select,textarea{width:100%;pa
 (function(){var el=document.getElementById("creatorsGrid");if(el&&window.CREATORS){function e(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 el.innerHTML=CREATORS.filter(function(c){return c.active!==false}).map(function(c){var u=c.url||("../c/"+encodeURIComponent(c.slug)+"/");var img="https://i.ytimg.com/vi/"+encodeURIComponent(c.coverYtId||"OyPZyYy5a1c")+"/hqdefault.jpg";
 return '<article class="ccard"><img src="'+e(img)+'" alt="'+e(c.name)+'" loading="lazy"><div class="cbody"><strong>'+e(c.name)+'</strong><span style="color:var(--accent);font-size:.8rem;font-weight:600">'+e(c.handle)+'</span><p style="color:var(--muted);font-size:.84rem;margin:2px 0 8px">'+e(c.bio||"")+'</p><a class="btn" style="margin-top:auto" href="'+e(u)+'">Open Archive →</a></div></article>'}).join("")}
-var PERKS={"Creator Archive (£19/yr)":"<strong>Included in Creator Archive (£19/yr):</strong><ul><li>Dedicated <code>/c/your-name/</code> video & Shorts archive</li><li>Search, playlist filters & watch progress tracking</li><li>Automated daily YouTube upload & view sync</li></ul>","Creator + R2 Gallery (£35/yr)":"<strong>Included in Creator + R2 Gallery (£35/yr):</strong><ul><li>Everything in Creator Archive (£19/yr)</li><li>1 Cloudflare R2 photo gallery (up to 100 photos)</li><li>Full-screen lightbox + Google Drive album link</li></ul>","Studio / Multi-Hub (£59/yr)":"<strong>Included in Studio / Multi-Hub (£59/yr):</strong><ul><li>Up to 3 YouTube channels indexed & synced daily</li><li>Up to 3 Cloudflare R2 photo galleries (100 photos each)</li><li>Featured placement at the top of Creators</li></ul>"};
+var PERKS={
+  "Creator Archive (£19/yr)":"<strong>Included in Creator Archive (£19/yr):</strong><ul><li>Dedicated <code>/c/your-name/</code> video & Shorts archive</li><li>Search, playlist filters & watch progress tracking</li><li>Automated daily YouTube upload & view sync</li></ul>",
+  "Creator + R2 Gallery (£35/yr)":"<strong>Included in Creator + R2 Gallery (£35/yr):</strong><ul><li>Everything in Creator Archive (£19/yr)</li><li>1 Cloudflare R2 photo gallery (up to 100 photos)</li><li>Full-screen lightbox + Google Drive album link</li></ul>",
+  "Studio / Multi-Hub (£59/yr)":"<strong>Included in Studio / Multi-Hub (£59/yr):</strong><ul><li>Up to 3 YouTube channels indexed & synced daily</li><li>Up to 3 Cloudflare R2 photo galleries (100 photos each)</li><li>Featured placement at the top of Creators</li></ul>"
+};
+var DEPOSIT_TIERS={
+  "Creator Archive (£19/yr)":{deposit:"£5",balance:"£14",url:"https://ko-fi.com/beyondviews"},
+  "Creator + R2 Gallery (£35/yr)":{deposit:"£10",balance:"£25",url:"https://ko-fi.com/beyondviews"},
+  "Studio / Multi-Hub (£59/yr)":{deposit:"£20",balance:"£39",url:"https://ko-fi.com/beyondviews"}
+};
 var mod=document.getElementById("appModal"),fTier=document.getElementById("fTier"),pBox=document.getElementById("perkBox");
 var chkN=document.getElementById("chkNotify"),boxN=document.getElementById("boxNotify"),inpN=document.getElementById("inpNotify");
 var chkD=document.getElementById("chkDrive"),boxD=document.getElementById("boxDrive"),inpD=document.getElementById("inpDrive");
 var chkM=document.getElementById("chkMulti"),boxM=document.getElementById("boxMulti"),inpM=document.getElementById("inpMulti");
-function syncBoxes(){boxN.style.display=chkN.checked?"grid":"none";inpN.required=chkN.checked;boxD.style.display=chkD.checked?"grid":"none";inpD.required=chkD.checked;boxM.style.display=chkM.checked?"grid":"none";inpM.required=chkM.checked}
-function syncPlan(){pBox.innerHTML=PERKS[fTier.value]||"";if(fTier.value.indexOf("£35")>-1)chkD.checked=true;if(fTier.value.indexOf("£59")>-1){chkD.checked=true;chkM.checked=true}syncBoxes()}
-fTier.addEventListener("change",syncPlan);[chkN,chkD,chkM].forEach(function(c){c.addEventListener("change",syncBoxes)});
+var gateInfo=document.getElementById("gateInfo"),depActions=document.getElementById("depositActions"),payBtn=document.getElementById("payDepositBtn");
+var chkPaid=document.getElementById("chkPaid"),inpRef=document.getElementById("inpDepositRef"),subBtn=document.getElementById("subBtn");
+var toggleCodeBtn=document.getElementById("toggleCodeBtn"),codeBox=document.getElementById("codeBox"),inpCode=document.getElementById("inpPassCode");
+
+function syncBoxes(){
+  boxN.style.display=chkN.checked?"grid":"none";inpN.required=chkN.checked;
+  boxD.style.display=chkD.checked?"grid":"none";inpD.required=chkD.checked;
+  boxM.style.display=chkM.checked?"grid":"none";inpM.required=chkM.checked;
+}
+function syncGate(){
+  var cfg=DEPOSIT_TIERS[fTier.value]||DEPOSIT_TIERS["Creator Archive (£19/yr)"];
+  var hasCode=inpCode.value.trim().length>0;
+  var hasPaid=chkPaid.checked&&inpRef.value.trim().length>=2;
+  payBtn.href=cfg.url;
+  payBtn.textContent="1. Pay "+cfg.deposit+" Deposit on Ko-fi ↗";
+  if(hasCode){
+    depActions.style.display="none";
+    inpRef.required=false;
+    gateInfo.innerHTML="<strong>Invite / Test Pass Code active</strong> — deposit bypassed (verified on server).";
+  }else{
+    depActions.style.display="grid";
+    inpRef.required=true;
+    gateInfo.innerHTML="<strong>Deposit required: "+cfg.deposit+"</strong> (remaining <strong>"+cfg.balance+"</strong> balance due once your hub goes live).";
+  }
+  subBtn.disabled=!(hasCode||hasPaid);
+}
+function syncPlan(){
+  pBox.innerHTML=PERKS[fTier.value]||"";
+  if(fTier.value.indexOf("£35")>-1)chkD.checked=true;
+  if(fTier.value.indexOf("£59")>-1){chkD.checked=true;chkM.checked=true}
+  syncBoxes();
+  syncGate();
+}
+toggleCodeBtn.addEventListener("click",function(){
+  codeBox.style.display=codeBox.style.display==="none"?"block":"none";
+  if(codeBox.style.display==="block")inpCode.focus();
+});
+fTier.addEventListener("change",syncPlan);
+[chkN,chkD,chkM].forEach(function(c){c.addEventListener("change",syncBoxes)});
+[chkPaid,inpRef,inpCode].forEach(function(el){el.addEventListener("change",syncGate);el.addEventListener("input",syncGate)});
 document.querySelectorAll("[data-tier]").forEach(function(b){b.addEventListener("click",function(){fTier.value=b.getAttribute("data-tier");syncPlan();mod.classList.add("open")})});
 document.getElementById("mClose").addEventListener("click",function(){mod.classList.remove("open")});
-document.getElementById("appForm").addEventListener("submit",function(ev){ev.preventDefault();var fd=new FormData(ev.target),data=Object.fromEntries(fd.entries()),btn=document.getElementById("subBtn"),msg=document.getElementById("fMsg");
-var extraNotes=[data.driveLinks?"Drive links: "+data.driveLinks:"",data.extraChannels?"Extra channels: "+data.extraChannels:"",data.notes||""].filter(Boolean).join("\n");data.notes=extraNotes;
-btn.disabled=true;btn.textContent="Sending…";
-fetch("https://beyondviews-api.ian-steel-jw.workers.dev/api/creator-apply",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)})
-.then(function(r){if(!r.ok)throw new Error("Failed");return r.json()})
-.then(function(){msg.style.display="block";msg.style.color="#38bdf8";msg.textContent="Application received! We will review your channel and email your exact payment link within 24 hours.";ev.target.reset();syncBoxes()})
-.catch(function(){msg.style.display="block";msg.style.color="#f87171";msg.textContent="Could not submit right now — please try again shortly."})
-.finally(function(){btn.disabled=false;btn.textContent="Submit Application →"})})})();
+document.getElementById("appForm").addEventListener("submit",function(ev){
+  ev.preventDefault();
+  var fd=new FormData(ev.target),data=Object.fromEntries(fd.entries()),msg=document.getElementById("fMsg");
+  var cfg=DEPOSIT_TIERS[data.tier]||DEPOSIT_TIERS["Creator Archive (£19/yr)"];
+  data.depositAmount=data.passCode?"£0 (Pass Code)":cfg.deposit;
+  data.balanceDue=data.passCode?"£0 / Agreed Arrangement":cfg.balance;
+  var extraNotes=[
+    data.passCode?"Payment: Invite/Test Pass Code used":("Deposit: "+cfg.deposit+" (Ref: "+(data.depositRef||"-")+") · Balance due when live: "+cfg.balance),
+    data.driveLinks?"Drive links: "+data.driveLinks:"",
+    data.extraChannels?"Extra channels: "+data.extraChannels:"",
+    data.notes||""
+  ].filter(Boolean).join("\n");
+  data.notes=extraNotes;
+  subBtn.disabled=true;subBtn.textContent="Sending…";
+  fetch("https://beyondviews-api.ian-steel-jw.workers.dev/api/creator-apply",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)})
+  .then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok)throw new Error(j.error||"Submission rejected");return j})})
+  .then(function(){
+    msg.style.display="block";msg.style.color="#38bdf8";
+    msg.textContent="Application received! We will review your channel, launch your hub within 24 hours, and email your remaining balance link.";
+    ev.target.reset();syncBoxes();syncGate();
+  })
+  .catch(function(err){
+    msg.style.display="block";msg.style.color="#f87171";
+    msg.textContent=err.message||"Could not submit right now — please check your deposit reference or pass code.";
+  })
+  .finally(function(){subBtn.textContent="Submit Application →";syncGate()})
+})})();
 </script></body></html>
