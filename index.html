@@ -290,6 +290,20 @@
 </head>
 <body>
 
+<!-- Beyond Views Multi-Page Navigation -->
+<style>
+  .bv-multipage-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:12px 16px;background:rgba(15,20,28,0.92);border-bottom:1px solid rgba(255,255,255,0.1);position:sticky;top:0;z-index:900;backdrop-filter:blur(8px)}
+  .bv-multipage-nav a{color:#eef1f6;text-decoration:none;background:#161920;border:1px solid #2b3242;padding:7px 14px;border-radius:999px;font-size:0.86rem;font-weight:600;transition:border-color .15s,color .15s}
+  .bv-multipage-nav a:hover,.bv-multipage-nav a.active{border-color:#38bdf8;color:#38bdf8}
+</style>
+<nav class="bv-multipage-nav" aria-label="Site sections">
+  <a href="./index.html" class="active">Home</a>
+  <a href="./videos/">All Videos &amp; Search</a>
+  <a href="./shorts/">Last 10 Drops</a>
+  <a href="./galleries/">Photo Galleries</a>
+</nav>
+
+
 <!-- Collapsible Left Drawer -->
 <div class="nav-backdrop" id="navBackdrop"></div>
 <aside class="sidenav" id="sideNav" aria-label="Site navigation drawer">
