@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Beyond Views — Video Search &amp; Filter Archive</title>
+  <style>
+    :root{--bg:#0d0f12;--panel:#161920;--panel-2:#1d222c;--text:#eef1f6;--muted:#9aa3b2;--accent:#38bdf8;--border:#272d3a}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;padding:20px}
+    .wrap{max-width:1280px;margin:0 auto}
+    header.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+    header.top h1{font-size:1.5rem}
+    header.top p{color:var(--muted);font-size:0.9rem}
+    nav{display:flex;gap:10px;flex-wrap:wrap}
+    nav a{color:var(--text);text-decoration:none;background:var(--panel);border:1px solid var(--border);padding:7px 13px;border-radius:9px;font-size:0.88rem;font-weight:600}
+    nav a:hover,nav a.active{border-color:var(--accent);color:var(--accent)}
+    .filters{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;align-items:end}
+    .field label{display:block;font-size:0.75rem;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);margin-bottom:5px;font-weight:700}
+    .field input,.field select{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:9px;padding:9px 11px;font-size:0.9rem}
+    .field input:focus,.field select:focus{outline:none;border-color:var(--accent)}
+    .bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px;color:var(--muted);font-size:0.9rem}
+    .reset-btn{background:var(--panel-2);color:var(--text);border:1px solid var(--border);padding:7px 12px;border-radius:8px;cursor:pointer;font-size:0.84rem;font-weight:600}
+    .reset-btn:hover{border-color:var(--accent)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+    .card{background:var(--panel);border:1px solid var(--border);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+    .thumb-wrap{position:relative;aspect-ratio:16/9;background:#07080a;overflow:hidden}
+    .thumb-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+    .badge{position:absolute;top:8px;left:8px;background:rgba(13,15,18,0.86);border:1px solid var(--border);padding:2px 8px;border-radius:999px;font-size:0.72rem;font-weight:700;color:var(--accent)}
+    .dur{position:absolute;bottom:8px;right:8px;background:rgba(13,15,18,0.88);padding:2px 7px;border-radius:6px;font-size:0.75rem;font-weight:600}
+    .body{padding:14px;flex:1;display:flex;flex-direction:column;gap:8px}
+    .title{font-size:0.98rem;font-weight:700}
+    .meta{font-size:0.8rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px}
+    .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto}
+    .chip{font-size:0.72rem;background:var(--panel-2);border:1px solid var(--border);color:var(--muted);padding:2px 7px;border-radius:999px}
+    .foot{padding:10px 14px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--panel-2)}
+    .foot a{color:var(--accent);text-decoration:none;font-weight:700;font-size:0.86rem}
+    .empty{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:36px;text-align:center;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div>
+        <h1>Beyond Views — Video Archive &amp; Search</h1>
+        <p>Search and filter films and Shorts by year, place, playlist, or duration</p>
+      </div>
+      <nav>
+        <a href="../index.html">Home</a>
+        <a href="./index.html" class="active">All Videos</a>
+        <a href="../shorts/index.html">Last 10 Shorts</a>
+      </nav>
+    </header>
+
+    <section class="filters" aria-label="Video filters">
+      <div class="field">
+        <label for="q">Search</label>
+        <input id="q" type="search" placeholder="Title, place, #tag, playlist..." />
+      </div>
+      <div class="field">
+        <label for="fYear">Year</label>
+        <select id="fYear"><option value="">All Years</option></select>
+      </div>
+      <div class="field">
+        <label for="fPlace">Location / Place</label>
+        <select id="fPlace"><option value="">All Places</option></select>
+      </div>
+      <div class="field">
+        <label for="fPlaylist">Playlist / Collection</label>
+        <select id="fPlaylist"><option value="">All Playlists</option></select>
+      </div>
+      <div class="field">
+        <label for="fType">Format</label>
+        <select id="fType">
+          <option value="all">All (Videos + Shorts)</option>
+          <option value="video">Full Videos Only</option>
+          <option value="short">Shorts Only</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="fSort">Sort By</label>
+        <select id="fSort">
+          <option value="newest">Newest First</option>
+          <option value="oldest">Oldest First</option>
+          <option value="views">Most Views</option>
+          <option value="longest">Longest Duration</option>
+        </select>
+      </div>
+    </section>
+
+    <div class="bar">
+      <div id="summary">Loading archive…</div>
+      <button type="button" class="reset-btn" id="resetBtn">Reset Filters</button>
+    </div>
+
+    <main id="results" class="grid"></main>
+  </div>
+
+  <script src="../data.js"></script>
+  <script>
+  (function(){
+    const PLACE_RULES = [
+      ["Mauritius", /\bmauritius\b|🇲🇺|grand baie|mont choisy|pereybere|osterlog|tamarind|ile au phare/i],
+      ["Poland", /\bpoland\b|🇵🇱|zakopane|krakow|kraków|tatras?|koscieliska|kościeliska|zabnica|żabnica|katowice/i],
+      ["Turkey", /\bturkey\b|🇹🇷|ephesus|selçuk|selcuk|fethiye|göcek|gocek|dalaman|çaliş|calis/i],
+      ["France", /\bfrance\b|🇫🇷|rinxent|wimereux|calais|monchy-saint-éloi|northern france/i],
+      ["Germany", /\bgermany\b|🇩🇪|weilburg|titisee|freiburg|schauinsland|blackforest|black forest|bruchsal|selters|menzenschwander/i],
+      ["Lanzarote", /\blanzarote\b|la santa|tenesar|tenessar|puerto del carmen|timanfaya|arrieta|orzola|jameos/i],
+      ["Iceland", /\biceland\b|🇮🇸|reykjavik|reykjavík|geysir|strokkur|gullfoss|skógafoss|skogafoss/i],
+      ["England / Norfolk", /\bengland\b|\buk\b|norfolk|hunstanton|scarborough|king's lynn|kings lynn|wells next|dersingham|sherwood|mansfield|staveley|dukinfield|lincolnshire|wisbech|roydon|gatwick|stansted|folkestone/i],
+      ["Scotland", /\bscotland\b|glenfinnan|fort william|mallaig|jacobite/i],
+      ["Belgium / Netherlands", /\bbelgium\b|\bbelguim\b|lokeren|thuin|netherlands|geleen/i],
+      ["Italy", /\bitaly\b|dolomites|south tyrol/i],
+      ["Latvia", /\blatvia\b|daugavpils/i]
+    ];
+
+    function decodeHtml(str){
+      const el = document.createElement("textarea");
+      el.innerHTML = String(str || "");
+      return el.value;
+    }
+
+    function detectPlaces(v){
+      const blob = [decodeHtml(v.t), ...(v.pl || [])].join(" ");
+      const found = [];
+      for (const [label, rx] of PLACE_RULES){
+        if (rx.test(blob)) found.push(label);
+      }
+      return found;
+    }
+
+    const rawList = Array.isArray(window.VIDEOS) ? window.VIDEOS : [];
+    const items = rawList.map(v => {
+      const title = decodeHtml(v.t);
+      const pls = (v.pl || []).map(decodeHtml);
+      const places = detectPlaces(v);
+      const year = String(v.d || "").slice(0, 4);
+      const tags = (title.match(/#[A-Za-z0-9_]+/g) || []).slice(0, 4);
+      return {
+        raw: v,
+        title,
+        date: v.d || "",
+        year,
+        len: v.len || "",
+        sec: Number(v.sec) || 0,
+        isShort: Boolean(v.short),
+        views: Number(v.views) || 0,
+        url: v.url || `https://www.youtube.com/watch?v=${encodeURIComponent(v.id || "")}`,
+        id: v.id || "",
+        playlists: pls,
+        places,
+        tags,
+        searchBlob: `${title} ${v.d || ""} ${places.join(" ")} ${pls.join(" ")}`.toLowerCase()
+      };
+    });
+
+    const elQ = document.getElementById("q");
+    const elYear = document.getElementById("fYear");
+    const elPlace = document.getElementById("fPlace");
+    const elPl = document.getElementById("fPlaylist");
+    const elType = document.getElementById("fType");
+    const elSort = document.getElementById("fSort");
+    const elSummary = document.getElementById("summary");
+    const elResults = document.getElementById("results");
+
+    const years = [...new Set(items.map(i => i.year).filter(Boolean))].sort().reverse();
+    years.forEach(y => {
+      const opt = document.createElement("option");
+      opt.value = y; opt.textContent = y;
+      elYear.appendChild(opt);
+    });
+
+    const places = [...new Set(items.flatMap(i => i.places))].sort();
+    places.forEach(p => {
+      const opt = document.createElement("option");
+      opt.value = p; opt.textContent = p;
+      elPlace.appendChild(opt);
+    });
+
+    const plCounts = new Map();
+    items.forEach(i => i.playlists.forEach(p => plCounts.set(p, (plCounts.get(p) || 0) + 1)));
+    const playlists = [...plCounts.entries()].sort((a,b) => b[1] - a[1]).map(e => e[0]);
+    playlists.forEach(p => {
+      const opt = document.createElement("option");
+      opt.value = p; opt.textContent = p;
+      elPl.appendChild(opt);
+    });
+
+    function esc(s){
+      return String(s || "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+    }
+
+    function render(){
+      const q = elQ.value.trim().toLowerCase();
+      const yr = elYear.value;
+      const pl = elPlace.value;
+      const col = elPl.value;
+      const tp = elType.value;
+      const so = elSort.value;
+
+      let filtered = items.filter(it => {
+        if (q && !it.searchBlob.includes(q)) return false;
+        if (yr && it.year !== yr) return false;
+        if (pl && !it.places.includes(pl)) return false;
+        if (col && !it.playlists.includes(col)) return false;
+        if (tp === "short" && !it.isShort) return false;
+        if (tp === "video" && it.isShort) return false;
+        return true;
+      });
+
+      filtered.sort((a,b) => {
+        if (so === "oldest") return a.date.localeCompare(b.date);
+        if (so === "views") return b.views - a.views;
+        if (so === "longest") return b.sec - a.sec;
+        return b.date.localeCompare(a.date);
+      });
+
+      elSummary.textContent = `Showing ${filtered.length} of ${items.length} archived items`;
+
+      if (!filtered.length){
+        elResults.innerHTML = `<div class="empty">No videos matched those filters. Try clearing one or more filter choices.</div>`;
+        return;
+      }
+
+      elResults.innerHTML = filtered.map(it => {
+        const thumb = it.id ? `https://i.ytimg.com/vi/${esc(it.id)}/hqdefault.jpg` : "";
+        const chips = [...it.places, ...it.playlists.slice(0, 2)].slice(0, 3)
+          .map(c => `<span class="chip">${esc(c)}</span>`).join("");
+        return `
+          <article class="card">
+            <div class="thumb-wrap">
+              ${thumb ? `<img src="${thumb}" alt="${esc(it.title)}" loading="lazy" />` : ""}
+              <span class="badge">${it.isShort ? "SHORT" : "VIDEO"}</span>
+              ${it.len ? `<span class="dur">${esc(it.len)}</span>` : ""}
+            </div>
+            <div class="body">
+              <div class="title">${esc(it.title)}</div>
+              <div class="meta">
+                <span>${esc(it.date)}</span>
+                <span>•</span>
+                <span>${it.views.toLocaleString()} views</span>
+              </div>
+              <div class="chips">${chips}</div>
+            </div>
+            <div class="foot">
+              <a href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+              <span style="color:var(--muted);font-size:0.78rem">${esc(it.year)}</span>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    [elQ, elYear, elPlace, elPl, elType, elSort].forEach(ctrl => {
+      ctrl.addEventListener("input", render);
+      ctrl.addEventListener("change", render);
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      elQ.value = ""; elYear.value = ""; elPlace.value = "";
+      elPl.value = ""; elType.value = "all"; elSort.value = "newest";
+      render();
+    });
+
+    render();
+  })();
+  </script>
+</body>
+</html>
