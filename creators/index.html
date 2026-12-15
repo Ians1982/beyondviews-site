@@ -1,10 +1,14 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Creators — Beyond Views</title><style>
 :root{--bg:#090d16;--surface:#111827;--text:#f1f5f9;--muted:#94a3b8;--line:rgba(148,163,184,.16);--accent:#38bdf8}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.5}
 a{color:inherit}.topbar{position:sticky;top:0;z-index:30;background:rgba(10,15,26,.92);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 .pills{display:flex;gap:6px;flex-wrap:wrap}.pill{text-decoration:none;font-size:.8rem;font-weight:600;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);cursor:pointer;color:inherit}
 .pill.active,.pill:hover{border-color:var(--accent);color:var(--accent)}.wrap{max-width:1200px;margin:0 auto;padding:20px 18px 60px}
-.hero{background:#111827;border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:22px}.hero h1{margin:4px 0 8px;font-size:1.9rem}
+.hero{background:#111827;border:1px solid var(--line);border-radius:16px;padding:26px;margin-bottom:24px}.hero h1{margin:4px 0 10px;font-size:1.95rem;line-height:1.2}
+.hero-sub{color:var(--muted);max-width:68ch;margin:0 0 16px;font-size:.96rem}
+.hero-points{display:grid;gap:10px;margin:0 0 18px}@media(min-width:760px){.hero-points{grid-template-columns:repeat(3,1fr)}}
+.hpoint{background:rgba(9,13,22,.65);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.85rem}
+.hpoint strong{display:block;color:var(--text);margin-bottom:3px}.hpoint span{color:var(--muted)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--accent);color:#06131f;text-decoration:none;padding:10px 16px;border-radius:999px;font-weight:700;font-size:.86rem;border:0;cursor:pointer}
 .btn:disabled{opacity:.42;cursor:not-allowed}
 .btn-sec{background:#1e293b;color:#f1f5f9;border:1px solid var(--line)}
@@ -14,8 +18,15 @@ a{color:inherit}.topbar{position:sticky;top:0;z-index:30;background:rgba(10,15,2
 ul{margin:4px 0 12px;padding-left:18px;color:var(--muted);font-size:.86rem;display:grid;gap:4px}.card .btn{margin-top:auto}
 .ccard{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
 .ccard img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}.cbody{padding:14px;display:flex;flex-direction:column;gap:5px;flex:1}
+.faq-list{display:grid;gap:10px;margin-top:12px}
+details.faq{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+details.faq summary{cursor:pointer;font-weight:700;font-size:.92rem;list-style:none}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq p{margin:8px 0 0;color:var(--muted);font-size:.86rem}
 .modal{position:fixed;inset:0;z-index:100;background:rgba(2,6,23,.86);display:none;align-items:center;justify-content:center;padding:14px}
 .modal.open{display:flex}.mbox{background:var(--surface);border:1px solid var(--line);border-radius:16px;width:100%;max-width:540px;padding:20px;max-height:92vh;overflow-y:auto}
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.mfooter{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:4px}
 .fg{display:grid;gap:10px;margin-top:12px}label.lbl{font-size:.78rem;font-weight:600;color:var(--muted);display:grid;gap:4px}
 input[type=text],input[type=email],input[type=url],input[type=password],select,textarea{width:100%;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:.88rem}
 .slug-box{display:flex;align-items:center;border-radius:10px;border:1px solid var(--line);background:var(--bg);overflow:hidden}
@@ -38,17 +49,61 @@ input[type=text],input[type=email],input[type=url],input[type=password],select,t
 .link-muted{background:none;border:0;padding:0;color:#64748b;font-size:.75rem;text-decoration:underline;cursor:pointer;justify-self:end}
 .link-muted:hover{color:var(--muted)}
 </style></head><body>
-<nav class="topbar"><a href="../" style="text-decoration:none;font-weight:700">🧭 Beyond Views</a><div class="pills"><a class="pill" href="../">Home</a><a class="pill" href="../videos/">Videos</a><a class="pill" href="../shorts/">Last 10</a><a class="pill" href="../galleries/">Galleries</a><a class="pill active" href="./">Creators</a></div></nav>
-<div class="wrap"><section class="hero"><div style="font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase">Creator Hubs</div><h1>Your YouTube Channel, Indexed &amp; Searchable</h1><p style="color:var(--muted);max-width:66ch;margin:0 0 14px">Apply for a dedicated archive at <strong>beyondviews.co.uk/c/your-name</strong>. Pay a small non-refundable setup deposit (£5 / £10 / £20) to submit your application, and pay the remaining balance once your hub goes live (if you pay a different deposit tier than your selected plan, we will simply adjust the final balance requested).</p><a class="btn" href="#plans">Apply for a Hub ↓</a></section>
-<h2>Indexed Creators</h2><div class="grid" id="creatorsGrid"></div>
-<h2 id="plans" style="margin-top:28px">Annual Creator Hub Plans</h2>
-<div class="grid">
-  <div class="card"><strong>Creator Archive</strong><div class="price">£19 <small>/ year (£5 non-refundable deposit)</small></div><ul><li>Dedicated <code>/c/your-name/</code> archive</li><li>Search, playlist filters &amp; watch progress</li><li>Automated daily YouTube sync</li><li>£14 balance due once hub goes live</li></ul><button class="btn" data-tier="Creator Archive (£19/yr)">Apply (£5 Deposit) →</button></div>
-  <div class="card hot"><strong>Creator + R2 Gallery</strong><div class="price">£35 <small>/ year (£10 non-refundable deposit)</small></div><ul><li>Everything in Creator Archive</li><li>1 Cloudflare R2 photo gallery (up to 100 photos)</li><li>Lightbox + Drive album link</li><li>£25 balance due once hub goes live</li></ul><button class="btn" data-tier="Creator + R2 Gallery (£35/yr)">Apply (£10 Deposit) →</button></div>
-  <div class="card"><strong>Studio / Multi-Hub</strong><div class="price">£59 <small>/ year (£20 non-refundable deposit)</small></div><ul><li>Up to 3 YouTube channels</li><li>Up to 3 R2 photo galleries</li><li>Featured placement on Creators</li><li>£39 balance due once hub goes live</li></ul><button class="btn" data-tier="Studio / Multi-Hub (£59/yr)">Apply (£20 Deposit) →</button></div>
-</div></div>
-<div class="modal" id="appModal"><div class="mbox">
-  <div style="display:flex;justify-content:space-between;align-items:center"><strong style="font-size:1.05rem">Apply for a Beyond Views Hub</strong><button class="pill" id="mClose">✕</button></div>
+<nav class="topbar"><a href="../" style="text-decoration:none;font-weight:700">🧭 Beyond Views</a><div class="pills"><a class="pill" href="../">Home</a><a class="pill" href="../videos/">Videos</a><a class="pill" href="../shorts/">Last 10</a><a class="pill" href="../galleries/">Galleries</a><a class="pill active" href="./">Creators</a><a class="pill" href="#faq">Q&amp;A</a></div></nav>
+<div class="wrap">
+  <section class="hero">
+    <div style="font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase">Creator Hubs</div>
+    <h1>Give Your YouTube Channel a Searchable Home Base</h1>
+    <p class="hero-sub">YouTube feeds scroll fast and bury older series. A Beyond Views Creator Hub turns your channel into a dedicated archive at <strong>beyondviews.co.uk/c/your-name</strong>—complete with instant search, playlist filtering, watch progress, and optional R2 photo galleries for trips, builds, or behind-the-scenes shots.</p>
+    <div class="hero-points">
+      <div class="hpoint"><strong>1. Instant Archive &amp; Search</strong><span>Viewers can filter uploads, browse playlists, and pick up where they left off without fighting feed noise.</span></div>
+      <div class="hpoint"><strong>2. Photo Galleries Alongside Video</strong><span>Pair your videos with curated Cloudflare R2 photo galleries and shared Google Drive albums on higher tiers.</span></div>
+      <div class="hpoint"><strong>3. Low-Risk Setup</strong><span>Start with a small non-refundable setup deposit (£5 / £10 / £20) and pay the remaining balance once your hub is live.</span></div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a class="btn" href="#plans">Choose a Plan &amp; Apply ↓</a>
+      <a class="btn btn-sec" href="#faq">How It Works (Q&amp;A)</a>
+    </div>
+  </section>
+
+  <h2>Indexed Creators</h2>
+  <div class="grid" id="creatorsGrid"></div>
+
+  <h2 id="plans" style="margin-top:28px">Annual Creator Hub Plans</h2>
+  <div class="grid">
+    <div class="card"><strong>Creator Archive</strong><div class="price">£19 <small>/ year (£5 non-refundable deposit)</small></div><ul><li>Dedicated <code>/c/your-name/</code> archive</li><li>Search, playlist filters &amp; watch progress</li><li>Automated daily YouTube sync</li><li>£14 balance due once hub goes live</li></ul><button class="btn" data-tier="Creator Archive (£19/yr)">Apply (£5 Deposit) →</button></div>
+    <div class="card hot"><strong>Creator + R2 Gallery</strong><div class="price">£35 <small>/ year (£10 non-refundable deposit)</small></div><ul><li>Everything in Creator Archive</li><li>1 Cloudflare R2 photo gallery (up to 100 photos)</li><li>Lightbox + Drive album link</li><li>£25 balance due once hub goes live</li></ul><button class="btn" data-tier="Creator + R2 Gallery (£35/yr)">Apply (£10 Deposit) →</button></div>
+    <div class="card"><strong>Studio / Multi-Hub</strong><div class="price">£59 <small>/ year (£20 non-refundable deposit)</small></div><ul><li>Up to 3 YouTube channels</li><li>Up to 3 R2 photo galleries</li><li>Featured placement on Creators</li><li>£39 balance due once hub goes live</li></ul><button class="btn" data-tier="Studio / Multi-Hub (£59/yr)">Apply (£20 Deposit) →</button></div>
+  </div>
+
+  <h2 id="faq" style="margin-top:32px">Frequently Asked Questions</h2>
+  <div class="faq-list">
+    <details class="faq" open>
+      <summary>Why make a Creator Hub if I already have a YouTube channel?</summary>
+      <p>YouTube is built for discovery and short-term feeds, not structured binge-watching or photo companions. Your hub gives fans a clean, fast link (<code>beyondviews.co.uk/c/your-name/</code>) where they can search titles, filter by playlist, track watch progress, and view trip/project galleries in one place.</p>
+    </details>
+    <details class="faq">
+      <summary>How do the deposit and remaining balance work?</summary>
+      <p>You pay a small non-refundable setup deposit (£5, £10, or £20 depending on tier) when applying so we only build active hubs. Once your hub goes live—typically within 24 hours—we email your remaining balance link (if you paid a different deposit tier than your selected plan, we simply adjust the final balance requested).</p>
+    </details>
+    <details class="faq">
+      <summary>What happens if a hub isn't paid or I want to change details later?</summary>
+      <p>Unpaid hubs are removed after 48 hours once the launch notice goes out. Once active, new public uploads sync automatically, and you can reach out if you need to adjust your slug, channels, or gallery links.</p>
+    </details>
+    <details class="faq">
+      <summary>Do I need to know how to code or manage servers?</summary>
+      <p>No. You just share your channel name, YouTube @handle or URL, preferred slug, and (if applicable) shared Google Drive photo folder links—we set up and publish the hub for you.</p>
+    </details>
+  </div>
+</div>
+
+<div class="modal" id="appModal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="mbox">
+  <div class="mhead">
+    <strong id="mTitle" style="font-size:1.05rem">Apply for a Beyond Views Hub</strong>
+    <div style="display:flex;gap:6px;align-items:center">
+      <button type="button" class="pill" id="mClose" aria-label="Close modal">✕ Close</button>
+    </div>
+  </div>
   <p style="font-size:.82rem;color:var(--muted);margin:6px 0 0">Setup deposits are non-refundable. Remaining balance is requested once your hub is live (unpaid hubs are removed after 48 hours). If you select or pay a different deposit amount than your chosen plan, we will request the exact remaining balance for your plan.</p>
   <form class="fg" id="appForm">
     <label class="lbl">Selected Plan<select name="tier" id="fTier"><option>Creator Archive (£19/yr)</option><option>Creator + R2 Gallery (£35/yr)</option><option>Studio / Multi-Hub (£59/yr)</option></select></label>
@@ -76,7 +131,7 @@ input[type=text],input[type=email],input[type=url],input[type=password],select,t
     <div class="subbox" id="boxDrive"><label class="lbl">Shared Google Drive Folder Link(s) *<textarea name="driveLinks" id="inpDrive" rows="2" placeholder="https://drive.google.com/drive/folders/... (set sharing to Anyone with the link)"></textarea></label></div>
     <label class="chk"><input type="checkbox" name="optMulti" id="chkMulti"><span>I want multiple YouTube channels combined</span></label>
     <div class="subbox" id="boxMulti"><label class="lbl">Additional YouTube @handles or Channel URLs *<textarea name="extraChannels" id="inpMulti" rows="2" placeholder="List extra @handles or channel URLs"></textarea></label></div>
-    <label class="lbl">Notes (optional)<textarea name="notes" rows="2" placeholder="Anything else about your channel or playlists…"></textarea></label>
+    <label class="lbl">Notes (optional)<textarea name="notes" id="inpNotes" rows="2" placeholder="Anything else about your channel or playlists…"></textarea></label>
 
     <div class="gatebox" id="depositGate">
       <div id="gateInfo" style="font-size:.82rem;color:#e2e8f0"></div>
@@ -93,8 +148,11 @@ input[type=text],input[type=email],input[type=url],input[type=password],select,t
       </div>
     </div>
 
-    <button type="submit" class="btn" id="subBtn" disabled>Submit Application →</button>
     <div id="fMsg" style="font-size:.84rem;display:none"></div>
+    <div class="mfooter">
+      <button type="button" class="btn btn-sec" id="mCloseBottom">Close Form</button>
+      <button type="submit" class="btn" id="subBtn" disabled>Submit Application →</button>
+    </div>
   </form>
 </div></div>
 <script src="../creators.js"></script><script>
@@ -118,7 +176,11 @@ input[type=text],input[type=email],input[type=url],input[type=password],select,t
       var img=c.coverYtId
         ? "https://i.ytimg.com/vi/"+encodeURIComponent(c.coverYtId)+"/hqdefault.jpg"
         : FALLBACK_COVER;
-      return '<article class="ccard"><img src="'+e(img)+'" alt="'+e(c.name)+'" loading="lazy"><div class="cbody"><strong>'+e(c.name)+'</strong><span style="color:var(--accent);font-size:.8rem;font-weight:600">'+e(c.handle)+'</span><p style="color:var(--muted);font-size:.84rem;margin:2px 0 8px">'+e(c.bio||"")+'</p><a class="btn" style="margin-top:auto" href="'+e(u)+'">Open Archive →</a></div></article>';
+      var bio=String(c.bio||"");
+      if(/Non-refundable deposit:|Balance due when live:/i.test(bio)){
+        bio="YouTube creator archive hub for "+String(c.name||"Creator")+" ("+String(c.handle||"")+").";
+      }
+      return '<article class="ccard"><img src="'+e(img)+'" alt="'+e(c.name)+'" loading="lazy"><div class="cbody"><strong>'+e(c.name)+'</strong><span style="color:var(--accent);font-size:.8rem;font-weight:600">'+e(c.handle)+'</span><p style="color:var(--muted);font-size:.84rem;margin:2px 0 8px">'+e(bio)+'</p><a class="btn" style="margin-top:auto" href="'+e(u)+'">Open Archive →</a></div></article>';
     }).join("");
   }
 var PERKS={
@@ -141,6 +203,21 @@ var chkM=document.getElementById("chkMulti"),boxM=document.getElementById("boxMu
 var gateInfo=document.getElementById("gateInfo"),depActions=document.getElementById("depositActions"),payBtn=document.getElementById("payDepositBtn");
 var chkPaid=document.getElementById("chkPaid"),inpRef=document.getElementById("inpDepositRef"),subBtn=document.getElementById("subBtn");
 var toggleCodeBtn=document.getElementById("toggleCodeBtn"),codeBox=document.getElementById("codeBox"),inpCode=document.getElementById("inpPassCode");
+var fMsg=document.getElementById("fMsg"),mCloseTop=document.getElementById("mClose"),mCloseBottom=document.getElementById("mCloseBottom");
+
+function closeModal(){
+  mod.classList.remove("open");
+  fMsg.style.display="none";
+  fMsg.textContent="";
+}
+mCloseTop.addEventListener("click",closeModal);
+mCloseBottom.addEventListener("click",closeModal);
+mod.addEventListener("click",function(ev){
+  if(ev.target===mod)closeModal();
+});
+document.addEventListener("keydown",function(ev){
+  if(ev.key==="Escape"&&mod.classList.contains("open"))closeModal();
+});
 
 var ytProbeTimer=null,ytProbeSeq=0;
 function resolveYouTubeTarget(raw){
@@ -152,7 +229,7 @@ function resolveYouTubeTarget(raw){
       if(/(^|\.)youtube\.com$/i.test(u.hostname)||/^youtu\.be$/i.test(u.hostname)){
         return{url:u.toString(),handleLabel:u.pathname.replace(/\/+$/,"")||u.hostname};
       }
-      return{url:u.toString(),handleLabel:u.hostname};
+      return null;
     }catch(_){return null;}
   }
   var clean=v.replace(/^@+/,"").replace(/^\/+/,"").split(/[/?#]/)[0].trim();
@@ -253,11 +330,16 @@ toggleCodeBtn.addEventListener("click",function(){
 fTier.addEventListener("change",syncPlan);
 [chkN,chkD,chkM].forEach(function(c){c.addEventListener("change",syncBoxes)});
 [chkPaid,inpRef,inpCode].forEach(function(el){el.addEventListener("change",syncGate);el.addEventListener("input",syncGate)});
-document.querySelectorAll("[data-tier]").forEach(function(b){b.addEventListener("click",function(){fTier.value=b.getAttribute("data-tier");syncPlan();syncSlugPreview();syncYouTubePreview();mod.classList.add("open")})});
-document.getElementById("mClose").addEventListener("click",function(){mod.classList.remove("open")});
+document.querySelectorAll("[data-tier]").forEach(function(b){b.addEventListener("click",function(){
+  fMsg.style.display="none";
+  fMsg.textContent="";
+  fTier.value=b.getAttribute("data-tier");
+  syncPlan();syncSlugPreview();syncYouTubePreview();
+  mod.classList.add("open");
+})});
 document.getElementById("appForm").addEventListener("submit",function(ev){
   ev.preventDefault();
-  var fd=new FormData(ev.target),data=Object.fromEntries(fd.entries()),msg=document.getElementById("fMsg");
+  var fd=new FormData(ev.target),data=Object.fromEntries(fd.entries()),msg=fMsg;
   data.slug=cleanSlugInput(data.slug).replace(/-+$/,"");
   var cfg=DEPOSIT_TIERS[data.tier]||DEPOSIT_TIERS["Creator Archive (£19/yr)"];
   var trimmedCode=(data.passCode||"").trim();
@@ -282,8 +364,9 @@ document.getElementById("appForm").addEventListener("submit",function(ev){
   .then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok)throw new Error(j.error||"Submission rejected");return j})})
   .then(function(){
     msg.style.display="block";msg.style.color="#38bdf8";
-    msg.textContent="Application received! We will review your channel, launch your hub within 24 hours, and email your remaining balance link.";
+    msg.textContent="Application received! We will review your channel, launch your hub within 24 hours, and email your remaining balance link. You can close this form now.";
     ev.target.reset();syncBoxes();syncGate();syncSlugPreview();syncYouTubePreview();
+    mCloseBottom.textContent="Done & Close";
   })
   .catch(function(err){
     msg.style.display="block";msg.style.color="#f87171";
