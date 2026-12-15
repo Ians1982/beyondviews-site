@@ -4,7 +4,7 @@ var CREATORS = [
     "name": "Norfolk Garden",
     "handle": "@norfolk_garden",
     "bio": "YouTube creator archive hub for Norfolk Garden (@norfolk_garden).",
-    "coverYtId": "",
+    "coverYtId": "ialuvUTbubc",
     "url": "../c/norfolkgarden/",
     "active": true
   },
