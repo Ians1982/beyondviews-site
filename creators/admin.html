@@ -19,7 +19,7 @@ var tokEl=document.getElementById("tok"),listEl=document.getElementById("list");
 tokEl.value=localStorage.getItem("bv_admin_tok")||"";
 function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 function load(){var t=tokEl.value.trim();localStorage.setItem("bv_admin_tok",t);
-fetch("/api/creator-applications",{headers:{"Authorization":"Bearer "+t}})
+fetch("https://beyondviews-api.ian-steel-jw.workers.dev/api/creator-applications",{headers:{"X-Admin-Password":t}})
 .then(function(r){if(!r.ok)throw new Error("Unauthorized");return r.json()})
 .then(function(rows){if(!rows.length){listEl.innerHTML="<p>No applications yet.</p>";return}
 listEl.innerHTML=rows.map(function(a){

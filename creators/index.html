@@ -55,7 +55,7 @@ document.getElementById("mClose").addEventListener("click",function(){mod.classL
 chkN.addEventListener("change",function(){extC.style.display=chkN.checked?"block":"none"});
 document.getElementById("appForm").addEventListener("submit",function(ev){ev.preventDefault();var fd=new FormData(ev.target),data=Object.fromEntries(fd.entries()),btn=document.getElementById("subBtn"),msg=document.getElementById("fMsg");
 btn.disabled=true;btn.textContent="Sending…";
-fetch("/api/creator-apply",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)})
+fetch("https://beyondviews-api.ian-steel-jw.workers.dev/api/creator-apply",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)})
 .then(function(r){if(!r.ok)throw new Error("Failed");return r.json()})
 .then(function(){msg.style.display="block";msg.style.color="#38bdf8";msg.textContent="Application received! We will review your channel and email your exact payment link within 24 hours.";ev.target.reset();extC.style.display="none"})
 .catch(function(){msg.style.display="block";msg.style.color="#f87171";msg.textContent="Could not submit right now — please try again shortly."})
