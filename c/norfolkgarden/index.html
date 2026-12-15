@@ -18,7 +18,13 @@ label{font-size:.75rem;font-weight:700;color:var(--muted);display:grid;gap:4px}i
 <div class="controls"><label>Search<input id="q" type="search" placeholder="Search titles…"></label><label>Playlist<select id="pl"><option value="">All playlists</option></select></label><label>Type<select id="tp"><option value="">All</option><option value="video">Videos</option><option value="short">Shorts</option></select></label><label>Sort<select id="so"><option value="new">Newest</option><option value="old">Oldest</option><option value="views">Most viewed</option></select></label></div>
 <div id="cnt" style="font-size:.86rem;color:var(--muted);margin-bottom:12px"></div><div class="videos" id="vids"></div></div>
 <script src="config.js"></script><script src="data.js"></script><script>
-(function(){var c=window.CREATOR_CONFIG||{},v=window.VIDEOS||[],p=window.PLAYLISTS||[];
+(function(){var c=window.CREATOR_CONFIG||{},v0=window.VIDEOS||[],p0=window.PLAYLISTS||[];
+function isoDate(s){return /^\d{4}-\d{2}-\d{2}/.test(String(s||""))}
+/* Accept BOTH data shapes: generator output {id,title,published,playlist,type} and legacy {id,t,d,pl,short,len,views,url} */
+var v=v0.map(function(x,i){var pl=x.pl||(x.playlist?[x.playlist]:[]);return{id:x.id,t:x.t||x.title||"",d:x.d||x.published||"",len:x.len||"",short:x.short===true||x.type==="short",views:x.views||0,pl:pl,url:x.url||"",_i:i}});
+var p=p0.map(function(x){return typeof x==="string"?{t:x}:x});
+/* Real dates sort by date; relative text like "3 wk ago" keeps YouTube's newest-first order */
+function cmpNew(a,b){return isoDate(a.d)&&isoDate(b.d)?String(b.d).localeCompare(String(a.d)):a._i-b._i}
 document.title=(c.name||"Creator")+" — Beyond Views";document.getElementById("cHandle").textContent=c.handle||"";document.getElementById("cName").textContent=c.name||"Creator Archive";document.getElementById("cTag").textContent=c.tagline||"";
 document.getElementById("navYt").href=c.youtubeUrl||"#";document.getElementById("subBtn").href=c.subscribeUrl||c.youtubeUrl||"#";
 var pe=document.getElementById("pl");p.forEach(function(x){var o=document.createElement("option");o.value=x.t;o.textContent=x.t;pe.appendChild(o)});
@@ -26,7 +32,7 @@ var qe=document.getElementById("q"),te=document.getElementById("tp"),se=document
 function e(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 function r(){var q=qe.value.trim().toLowerCase(),pl=pe.value,tp=te.value,so=se.value;
 var l=v.filter(function(x){if(q&&(x.t||"").toLowerCase().indexOf(q)===-1)return false;if(pl&&(!x.pl||x.pl.indexOf(pl)===-1))return false;if(tp==="short"&&!x.short)return false;if(tp==="video"&&x.short)return false;return true}).slice();
-if(so==="new")l.sort(function(a,b){return(b.d||"").localeCompare(a.d||"")});if(so==="old")l.sort(function(a,b){return(a.d||"").localeCompare(b.d||"")});if(so==="views")l.sort(function(a,b){return(b.views||0)-(a.views||0)});
+if(so==="new")l.sort(cmpNew);if(so==="old")l.sort(function(a,b){return cmpNew(b,a)});if(so==="views")l.sort(function(a,b){return(b.views||0)-(a.views||0)});
 ce.textContent="Showing "+l.length+" of "+v.length+" videos";
 vEl=ve;ve.innerHTML=l.map(function(x){var u=e(x.url||("https://www.youtube.com/watch?v="+x.id));return '<article class="vid"><a class="thumb" href="'+u+'" target="_blank" rel="noopener noreferrer"><img src="https://i.ytimg.com/vi/'+e(x.id)+'/hqdefault.jpg" alt="'+e(x.t)+'" loading="lazy"><span class="dur">'+e(x.len||"")+'</span></a><div class="vbody"><a class="vtitle" style="text-decoration:none" href="'+u+'" target="_blank" rel="noopener noreferrer">'+e(x.t)+'</a><div class="meta"><span>'+e(x.d||"")+'</span><span>'+Number(x.views||0).toLocaleString("en-GB")+' views</span></div></div></article>'}).join("")}
 [qe,pe,te,se].forEach(function(x){x.addEventListener("input",r);x.addEventListener("change",r)});r()})();
