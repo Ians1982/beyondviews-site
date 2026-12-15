@@ -1,14 +1,20 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Creator Applications — Admin</title><style>
-body{margin:0;background:#090d16;color:#f1f5f9;font-family:Inter,system-ui,sans-serif;padding:20px;line-height:1.5}
-.wrap{max-width:1000px;margin:0 auto}.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+:root{--bg:#090d16;--surface:#111827;--text:#f1f5f9;--muted:#94a3b8;--line:rgba(148,163,184,.16);--accent:#38bdf8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.5}
+a{color:inherit}.topbar{position:sticky;top:0;z-index:20;background:rgba(10,15,26,.92);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.pills{display:flex;gap:6px;flex-wrap:wrap}.pill{text-decoration:none;font-size:.8rem;font-weight:600;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:inherit}
+.pill:hover{border-color:var(--accent);color:var(--accent)}
+.wrap{max-width:1000px;margin:0 auto;padding:20px}.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
 input{padding:8px 12px;border-radius:10px;border:1px solid rgba(148,163,184,.2);background:#111827;color:#fff}
-.btn{padding:8px 14px;border-radius:999px;border:0;background:#38bdf8;color:#06131f;font-weight:700;cursor:pointer;text-decoration:none;font-size:.82rem;display:inline-block}
+.btn{padding:8px 14px;border-radius:999px;border:0;background:var(--accent);color:#06131f;font-weight:700;cursor:pointer;text-decoration:none;font-size:.82rem;display:inline-block}
 .btn-sec{background:#1e293b;color:#f1f5f9}
 .btn-warn{background:#451a03;color:#fde68a;border:1px solid rgba(251,191,36,.35)}
 .btn-del{background:#7f1d1d;color:#fecaca;border:1px solid rgba(248,113,113,.35)}
-.card{background:#111827;border:1px solid rgba(148,163,184,.16);border-radius:14px;padding:16px;margin-bottom:12px}
-.tag{font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;background:#1e293b;color:#38bdf8;text-transform:uppercase}
-</style></head><body><div class="wrap">
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.tag{font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;background:#1e293b;color:var(--accent);text-transform:uppercase}
+</style></head><body>
+<nav class="topbar"><a href="../" style="text-decoration:none;font-weight:700">🧭 Beyond Views</a><div class="pills"><a class="pill" href="../">Main Site</a><a class="pill" href="./">Creators Page</a><a class="pill" href="../videos/">Videos</a></div></nav>
+<div class="wrap">
 <h2>Creator Hub Applications</h2>
 <div class="bar"><input id="tok" type="password" placeholder="Admin token"><button class="btn" id="loadBtn">Load Applications</button></div>
 <div id="list"></div></div>
@@ -70,6 +76,7 @@ function buildNasScript(a){
     "HANDLE=\"$HANDLE\" SLUG=\"$SLUG\" NAME=\"$NAME\" TAGLINE=\"$TAGLINE\" YT_URL=\"$YT_URL\" SUB_URL=\"$SUB_URL\" DST=\"$DST\" REPO=\"$REPO\" node -e '",
     "const fs = require(\"fs\");",
     "const https = require(\"https\");",
+    "const vm = require(\"vm\");",
     "",
     "function fetchPage(url, redirects = 0, timeoutMs = 10000) {",
     "  return new Promise((resolve, reject) => {",
@@ -108,21 +115,68 @@ function buildNasScript(a){
     "}",
     "",
     "function extractVideos(html) {",
-    "  const m = html.match(/var ytInitialData = (\\{[\\s\\S]*?\\});<\\/script>/);",
+    "  const m = html.match(/(?:var\\s+ytInitialData|window\\[\"ytInitialData\"\\])\\s*=\\s*(\\{[\\s\\S]*?\\});\\s*<\\/script>/);",
     "  if (!m) return [];",
     "  const data = JSON.parse(m[1]);",
     "  const found = [];",
     "  const seen = new Set();",
+    "  function textFrom(obj) {",
+    "    if (!obj) return \"\";",
+    "    if (typeof obj === \"string\") return obj;",
+    "    if (obj.simpleText) return obj.simpleText;",
+    "    if (Array.isArray(obj.runs)) return obj.runs.map(r => r.text || \"\").join(\"\");",
+    "    if (obj.content) return textFrom(obj.content);",
+    "    return \"\";",
+    "  }",
+    "  function addVideo(id, title, published) {",
+    "    const cleanId = String(id || \"\").trim();",
+    "    if (!/^[a-zA-Z0-9_-]{11}$/.test(cleanId) || seen.has(cleanId)) return;",
+    "    seen.add(cleanId);",
+    "    found.push({",
+    "      id: cleanId,",
+    "      title: String(title || \"\").trim() || (\"Video \" + cleanId),",
+    "      published: String(published || \"\").trim(),",
+    "      playlist: \"Uploads\",",
+    "      type: \"video\"",
+    "    });",
+    "  }",
     "  function walk(node) {",
     "    if (!node || typeof node !== \"object\") return;",
-    "    if (node.videoRenderer && node.videoRenderer.videoId && !seen.has(node.videoRenderer.videoId)) {",
-    "      seen.add(node.videoRenderer.videoId);",
-    "      const runs = node.videoRenderer.title && node.videoRenderer.title.runs;",
-    "      const title = runs ? runs.map(r => r.text).join(\"\") : \"Video \" + node.videoRenderer.videoId;",
-    "      const pub = node.videoRenderer.publishedTimeText && node.videoRenderer.publishedTimeText.simpleText || \"\";",
-    "      found.push({ id: node.videoRenderer.videoId, title, published: pub, playlist: \"Uploads\", type: \"video\" });",
+    "    if (Array.isArray(node)) {",
+    "      for (let i = 0; i < node.length; i++) walk(node[i]);",
+    "      return;",
     "    }",
-    "    for (const k of Object.keys(node)) walk(node[k]);",
+    "    if (node.videoRenderer && node.videoRenderer.videoId) {",
+    "      addVideo(",
+    "        node.videoRenderer.videoId,",
+    "        textFrom(node.videoRenderer.title),",
+    "        textFrom(node.videoRenderer.publishedTimeText)",
+    "      );",
+    "    }",
+    "    if (node.lockupViewModel) {",
+    "      const lvm = node.lockupViewModel;",
+    "      const contentId = lvm.contentId || (lvm.rendererContext && lvm.rendererContext.commandContext && lvm.rendererContext.commandContext.onTap && lvm.rendererContext.commandContext.onTap.innertubeCommand && lvm.rendererContext.commandContext.onTap.innertubeCommand.watchEndpoint && lvm.rendererContext.commandContext.onTap.innertubeCommand.watchEndpoint.videoId);",
+    "      const title = textFrom(lvm.metadata && lvm.metadata.lockupMetadataViewModel && lvm.metadata.lockupMetadataViewModel.title);",
+    "      const metaRows = lvm.metadata && lvm.metadata.lockupMetadataViewModel && lvm.metadata.lockupMetadataViewModel.metadata && lvm.metadata.lockupMetadataViewModel.metadata.contentMetadataViewModel && lvm.metadata.lockupMetadataViewModel.metadata.contentMetadataViewModel.metadataRows;",
+    "      let published = \"\";",
+    "      if (Array.isArray(metaRows)) {",
+    "        for (let r = 0; r < metaRows.length; r++) {",
+    "          const parts = metaRows[r] && metaRows[r].metadataParts;",
+    "          if (Array.isArray(parts)) {",
+    "            for (let p = 0; p < parts.length; p++) {",
+    "              const txt = textFrom(parts[p] && parts[p].text);",
+    "              if (/ago|streamed|premiered/i.test(txt)) { published = txt; break; }",
+    "            }",
+    "          }",
+    "          if (published) break;",
+    "        }",
+    "      }",
+    "      addVideo(contentId, title, published);",
+    "    }",
+    "    const keys = Object.keys(node);",
+    "    for (let i = 0; i < keys.length; i++) {",
+    "      walk(node[keys[i]]);",
+    "    }",
     "  }",
     "  walk(data);",
     "  return found.slice(0, 60);",
@@ -151,13 +205,17 @@ function buildNasScript(a){
     "    url: \"../c/\" + process.env.SLUG + \"/\",",
     "    active: true",
     "  };",
-    "  if (!src.includes(\"\\\"\" + entry.slug + \"\\\"\") && !src.includes(\"\\x27\" + entry.slug + \"\\x27\")) {",
-    "    const idx = src.indexOf(\"[\");",
-    "    if (idx === -1) throw new Error(\"Could not find array start in creators.js\");",
-    "    const serialized = JSON.stringify(entry, null, 2);",
-    "    src = src.slice(0, idx + 1) + \"\\n  \" + serialized.split(\"\\n\").join(\"\\n  \") + \",\" + src.slice(idx + 1);",
-    "    fs.writeFileSync(creatorsPath, src, \"utf8\");",
+    "  const arrMatch = src.match(/\\[[\\s\\S]*\\]/);",
+    "  if (!arrMatch) throw new Error(\"Could not find array in creators.js\");",
+    "  const currentList = vm.runInNewContext(\"(\" + arrMatch[0] + \")\");",
+    "  const idxExisting = currentList.findIndex(item => item && item.slug === entry.slug);",
+    "  if (idxExisting >= 0) {",
+    "    currentList[idxExisting] = Object.assign({}, currentList[idxExisting], entry);",
+    "  } else {",
+    "    currentList.unshift(entry);",
     "  }",
+    "  src = src.slice(0, arrMatch.index) + JSON.stringify(currentList, null, 2) + src.slice(arrMatch.index + arrMatch[0].length);",
+    "  fs.writeFileSync(creatorsPath, src, \"utf8\");",
     "",
     "  const cfg = {",
     "    slug: process.env.SLUG,",
