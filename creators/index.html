@@ -73,9 +73,29 @@ input[type=text],input[type=email],input[type=url],input[type=password],select,t
   </form>
 </div></div>
 <script src="../creators.js"></script><script>
-(function(){var el=document.getElementById("creatorsGrid");if(el&&window.CREATORS){function e(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
-el.innerHTML=CREATORS.filter(function(c){return c.active!==false}).map(function(c){var u=c.url||("../c/"+encodeURIComponent(c.slug)+"/");var img="https://i.ytimg.com/vi/"+encodeURIComponent(c.coverYtId||"OyPZyYy5a1c")+"/hqdefault.jpg";
-return '<article class="ccard"><img src="'+e(img)+'" alt="'+e(c.name)+'" loading="lazy"><div class="cbody"><strong>'+e(c.name)+'</strong><span style="color:var(--accent);font-size:.8rem;font-weight:600">'+e(c.handle)+'</span><p style="color:var(--muted);font-size:.84rem;margin:2px 0 8px">'+e(c.bio||"")+'</p><a class="btn" style="margin-top:auto" href="'+e(u)+'">Open Archive →</a></div></article>'}).join("")}
+(function(){
+  var FALLBACK_COVER = "data:image/svg+xml;utf8," + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">' +
+    '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+    '<stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#1e293b"/>' +
+    '</linearGradient></defs>' +
+    '<rect width="640" height="360" fill="url(#g)"/>' +
+    '<circle cx="320" cy="155" r="34" fill="#38bdf8" fill-opacity="0.16" stroke="#38bdf8" stroke-width="2"/>' +
+    '<polygon points="312,141 312,169 336,155" fill="#38bdf8"/>' +
+    '<text x="320" y="222" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="16" font-weight="600" text-anchor="middle">Beyond Views Creator Hub</text>' +
+    '</svg>'
+  );
+  var el=document.getElementById("creatorsGrid");
+  if(el&&window.CREATORS){
+    function e(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+    el.innerHTML=CREATORS.filter(function(c){return c.active!==false}).map(function(c){
+      var u=c.url||("../c/"+encodeURIComponent(c.slug)+"/");
+      var img=c.coverYtId
+        ? "https://i.ytimg.com/vi/"+encodeURIComponent(c.coverYtId)+"/hqdefault.jpg"
+        : FALLBACK_COVER;
+      return '<article class="ccard"><img src="'+e(img)+'" alt="'+e(c.name)+'" loading="lazy"><div class="cbody"><strong>'+e(c.name)+'</strong><span style="color:var(--accent);font-size:.8rem;font-weight:600">'+e(c.handle)+'</span><p style="color:var(--muted);font-size:.84rem;margin:2px 0 8px">'+e(c.bio||"")+'</p><a class="btn" style="margin-top:auto" href="'+e(u)+'">Open Archive →</a></div></article>';
+    }).join("");
+  }
 var PERKS={
   "Creator Archive (£19/yr)":"<strong>Included in Creator Archive (£19/yr):</strong><ul><li>Dedicated <code>/c/your-name/</code> video & Shorts archive</li><li>Search, playlist filters & watch progress tracking</li><li>Automated daily YouTube upload & view sync</li></ul>",
   "Creator + R2 Gallery (£35/yr)":"<strong>Included in Creator + R2 Gallery (£35/yr):</strong><ul><li>Everything in Creator Archive (£19/yr)</li><li>1 Cloudflare R2 photo gallery (up to 100 photos)</li><li>Full-screen lightbox + Google Drive album link</li></ul>",
@@ -136,17 +156,25 @@ document.getElementById("appForm").addEventListener("submit",function(ev){
   ev.preventDefault();
   var fd=new FormData(ev.target),data=Object.fromEntries(fd.entries()),msg=document.getElementById("fMsg");
   var cfg=DEPOSIT_TIERS[data.tier]||DEPOSIT_TIERS["Creator Archive (£19/yr)"];
-  data.depositAmount=data.passCode?"£0 (Pass Code)":cfg.deposit;
-  data.balanceDue=data.passCode?"£0 / Agreed Arrangement":cfg.balance;
+  var trimmedCode=(data.passCode||"").trim();
+  if(trimmedCode){
+    data.inviteCode=trimmedCode;
+  }
+  data.depositAmount=trimmedCode?"£0 (Pass Code)":cfg.deposit;
+  data.balanceDue=trimmedCode?"£0 / Agreed Arrangement":cfg.balance;
   var extraNotes=[
-    data.passCode?"Payment: Invite/Test Pass Code used":("Deposit: "+cfg.deposit+" (Ref: "+(data.depositRef||"-")+") · Balance due when live: "+cfg.balance),
+    trimmedCode?"Payment: Invite/Test Pass Code used":("Deposit: "+cfg.deposit+" (Ref: "+(data.depositRef||"-")+") · Balance due when live: "+cfg.balance),
     data.driveLinks?"Drive links: "+data.driveLinks:"",
     data.extraChannels?"Extra channels: "+data.extraChannels:"",
     data.notes||""
   ].filter(Boolean).join("\n");
   data.notes=extraNotes;
+  var headers={"Content-Type":"application/json"};
+  if(trimmedCode){
+    headers["X-Invite-Code"]=trimmedCode;
+  }
   subBtn.disabled=true;subBtn.textContent="Sending…";
-  fetch("https://beyondviews-api.ian-steel-jw.workers.dev/api/creator-apply",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)})
+  fetch("https://beyondviews-api.ian-steel-jw.workers.dev/api/creator-apply",{method:"POST",headers:headers,body:JSON.stringify(data)})
   .then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok)throw new Error(j.error||"Submission rejected");return j})})
   .then(function(){
     msg.style.display="block";msg.style.color="#38bdf8";
