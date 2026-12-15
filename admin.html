@@ -3,13 +3,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <meta name="robots" content="noindex,nofollow" />
+  <meta name="robots" content="noindex,nofollow,noarchive" />
+  <meta name="referrer" content="no-referrer" />
   <title>Beyond Views — Secret Admin &amp; Analytics</title>
   <style>
     body{background:#0d0f12;color:#e6e8ec;font-family:system-ui,-apple-system,sans-serif;margin:0;padding:24px;line-height:1.5}
     .wrap{max-width:1100px;margin:0 auto}
     h1,h2{margin:0 0 12px}
-    .card{background:#161920;border:1px solid #262b36;border-radius:12px;padding:18px;margin-bottom:20px}
+    .card{background:#161920;border:1px solid #262b36;border-radius:12px;padding:18px;margin-bottom:20px;overflow-x:auto}
     .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:20px}
     .stat{background:#161920;border:1px solid #262b36;border-radius:12px;padding:16px}
     .stat .num{font-size:28px;font-weight:700;color:#60a5fa}
@@ -17,18 +18,23 @@
     button{background:#2563eb;border:none;cursor:pointer;font-weight:600}
     button.danger{background:#dc2626}
     button.ok{background:#16a34a}
+    button.ghost{background:#262b36}
     table{width:100%;border-collapse:collapse;font-size:13px}
     th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #262b36;vertical-align:top}
     th{color:#9ca3af;font-weight:600}
     .pill{display:inline-block;padding:2px 8px;border-radius:999px;background:#262b36;font-size:12px}
+    .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
   </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>Beyond Views — Admin &amp; Visitor Analytics</h1>
+  <div class="top">
+    <h1>Beyond Views — Admin &amp; Visitor Analytics</h1>
+    <button id="logoutBtn" class="ghost" type="button" style="display:none">Lock</button>
+  </div>
   <div id="loginBox" class="card">
-    <input type="password" id="pw" placeholder="Admin password" />
-    <button onclick="loadOverview()">Unlock Dashboard</button>
+    <input type="password" id="pw" placeholder="Admin password" autocomplete="current-password" />
+    <button id="unlockBtn" type="button">Unlock Dashboard</button>
     <span id="err" style="color:#f87171;margin-left:10px"></span>
   </div>
   <div id="dash" style="display:none">
@@ -44,30 +50,113 @@
   </div>
 </div>
 <script>
-const API="https://beyondviews-api.ian-steel-jw.workers.dev";
-let PASS=sessionStorage.getItem("bv_admin_pw")||"";
-if(PASS){document.getElementById("pw").value=PASS;loadOverview();}
-async function loadOverview(){
-  PASS=document.getElementById("pw").value.trim();
-  const res=await fetch(API+"/api/admin/overview",{headers:{"X-Admin-Password":PASS}});
-  if(!res.ok){document.getElementById("err").textContent="Invalid password ("+res.status+")";return;}
-  sessionStorage.setItem("bv_admin_pw",PASS);
-  document.getElementById("loginBox").style.display="none";
-  document.getElementById("dash").style.display="block";
-  const d=await res.json();
-  document.getElementById("sViews").textContent=d.visitSummary?.total_views??0;
-  document.getElementById("sUnique").textContent=d.visitSummary?.unique_visitors??0;
-  document.getElementById("sDwell").textContent=(d.visitSummary?.avg_dwell_sec??0)+"s";
-  document.getElementById("topBody").innerHTML=(d.topTargets||[]).map(r=>`<tr><td><span class="pill">${r.event_type}</span></td><td>${esc(r.target_id)}</td><td>${r.hits}</td></tr>`).join("")||"<tr><td colspan='3'>No interaction data yet</td></tr>";
-  document.getElementById("visitBody").innerHTML=(d.recentVisits||[]).map(v=>`<tr><td>${esc(v.created_at)}</td><td>${esc(v.country)}</td><td><code>${esc((v.visitor_hash||"").slice(0,8))}</code></td><td>${esc(v.event_type)}</td><td>${esc(v.target_id||v.page_path)}</td><td>${v.duration_sec?v.duration_sec+"s":"-"}</td><td>${esc(v.referrer)}</td></tr>`).join("")||"<tr><td colspan='7'>No visits recorded yet</td></tr>";
-  document.getElementById("rateBody").innerHTML=(d.stats||[]).map(s=>`<tr><td>${esc(s.item_id)}</td><td>${esc(s.item_type)}</td><td>${s.votes}</td><td>${s.avg_rating} ★</td></tr>`).join("")||"<tr><td colspan='4'>No ratings yet</td></tr>";
-  document.getElementById("commBody").innerHTML=(d.comments||[]).map(c=>`<tr><td>${esc(c.created_at)}</td><td>${esc(c.item_id)}</td><td>${esc(c.author_name)}</td><td>${esc(c.message)}</td><td>${esc(c.status)}</td><td><button class="ok" onclick="act(${c.id},'approve')">Approve</button> <button class="danger" onclick="act(${c.id},'delete')">Delete</button></td></tr>`).join("")||"<tr><td colspan='6'>No comments yet</td></tr>";
-}
-async function act(id,action){
-  await fetch(API+"/api/admin/comment-action",{method:"POST",headers:{"Content-Type":"application/json","X-Admin-Password":PASS},body:JSON.stringify({id,action})});
-  loadOverview();
-}
-function esc(s){return String(s||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));}
+(function(){
+  "use strict";
+  var API = "https://beyondviews-api.ian-steel-jw.workers.dev";
+  var PASS = sessionStorage.getItem("bv_admin_pw") || "";
+  var $ = function(id){ return document.getElementById(id); };
+
+  // Escapes everything that can break out of HTML text OR an attribute value.
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"'`]/g, function(m){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;","`":"&#96;"}[m];
+    });
+  }
+  // Anything that should be a number is forced to one, never inserted as raw text.
+  function num(n){ var x = Number(n); return isFinite(x) ? x : 0; }
+
+  function fill(id, rows, cols, emptyMsg){
+    $(id).innerHTML = rows.length ? rows.join("") : "<tr><td colspan='" + cols + "'>" + esc(emptyMsg) + "</td></tr>";
+  }
+
+  function lock(msg){
+    PASS = "";
+    sessionStorage.removeItem("bv_admin_pw");
+    $("dash").style.display = "none";
+    $("logoutBtn").style.display = "none";
+    $("loginBox").style.display = "";
+    $("pw").value = "";
+    $("err").textContent = msg || "";
+  }
+
+  async function loadOverview(){
+    PASS = $("pw").value.trim();
+    if(!PASS){ $("err").textContent = "Enter the admin password."; return; }
+    $("err").textContent = "";
+    var res;
+    try{
+      res = await fetch(API + "/api/admin/overview", { headers: { "X-Admin-Password": PASS } });
+    }catch(e){
+      $("err").textContent = "Network error — could not reach the API.";
+      return;
+    }
+    if(!res.ok){ lock("Invalid password (" + res.status + ")"); return; }
+    sessionStorage.setItem("bv_admin_pw", PASS);
+    $("loginBox").style.display = "none";
+    $("dash").style.display = "block";
+    $("logoutBtn").style.display = "";
+
+    var d = await res.json();
+    var vs = d.visitSummary || {};
+    $("sViews").textContent  = num(vs.total_views);
+    $("sUnique").textContent = num(vs.unique_visitors);
+    $("sDwell").textContent  = num(vs.avg_dwell_sec) + "s";
+
+    fill("topBody", (d.topTargets || []).map(function(r){
+      return "<tr><td><span class=\"pill\">" + esc(r.event_type) + "</span></td><td>" + esc(r.target_id) + "</td><td>" + num(r.hits) + "</td></tr>";
+    }), 3, "No interaction data yet");
+
+    fill("visitBody", (d.recentVisits || []).map(function(v){
+      return "<tr><td>" + esc(v.created_at) + "</td><td>" + esc(v.country) + "</td><td><code>" + esc(String(v.visitor_hash || "").slice(0, 8)) +
+        "</code></td><td>" + esc(v.event_type) + "</td><td>" + esc(v.target_id || v.page_path) + "</td><td>" +
+        (v.duration_sec ? num(v.duration_sec) + "s" : "-") + "</td><td>" + esc(v.referrer) + "</td></tr>";
+    }), 7, "No visits recorded yet");
+
+    fill("rateBody", (d.stats || []).map(function(s){
+      return "<tr><td>" + esc(s.item_id) + "</td><td>" + esc(s.item_type) + "</td><td>" + num(s.votes) + "</td><td>" + esc(s.avg_rating) + " ★</td></tr>";
+    }), 4, "No ratings yet");
+
+    fill("commBody", (d.comments || []).map(function(c){
+      var id = num(c.id);
+      return "<tr><td>" + esc(c.created_at) + "</td><td>" + esc(c.item_id) + "</td><td>" + esc(c.author_name) + "</td><td>" + esc(c.message) +
+        "</td><td>" + esc(c.status) + "</td><td>" +
+        "<button type=\"button\" class=\"ok\" data-act=\"approve\" data-id=\"" + id + "\">Approve</button> " +
+        "<button type=\"button\" class=\"danger\" data-act=\"delete\" data-id=\"" + id + "\">Delete</button></td></tr>";
+    }), 6, "No comments yet");
+  }
+
+  async function act(id, action){
+    try{
+      var res = await fetch(API + "/api/admin/comment-action", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Admin-Password": PASS },
+        body: JSON.stringify({ id: id, action: action })
+      });
+      if(!res.ok){ alert("Action failed (" + res.status + ")"); return; }
+    }catch(e){
+      alert("Network error — action not applied.");
+      return;
+    }
+    $("pw").value = PASS;
+    loadOverview();
+  }
+
+  // No inline onclick handlers: one delegated listener reads data-* attributes.
+  $("commBody").addEventListener("click", function(e){
+    var btn = e.target.closest("button[data-act]");
+    if(!btn) return;
+    var id = Number(btn.getAttribute("data-id"));
+    var action = btn.getAttribute("data-act");
+    if(action === "delete" && !confirm("Delete this comment permanently?")) return;
+    act(id, action);
+  });
+
+  $("unlockBtn").addEventListener("click", loadOverview);
+  $("pw").addEventListener("keydown", function(e){ if(e.key === "Enter") loadOverview(); });
+  $("logoutBtn").addEventListener("click", function(){ lock(""); });
+
+  if(PASS){ $("pw").value = PASS; loadOverview(); }
+})();
 </script>
 </body>
 </html>

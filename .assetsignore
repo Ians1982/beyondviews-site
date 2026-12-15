@@ -1,4 +1,14 @@
+# Never deploy these to the public site
 **/node_modules
 **/.git
 **/.wrangler
 .r2.env
+.r2_uploaded_cache.json
+
+# Internal tooling & source data (NAS paths, Drive URLs, etc.)
+sync_galleries.py
+*.csv
+README.txt
+wrangler.jsonc
+.gitignore
+.assetsignore
