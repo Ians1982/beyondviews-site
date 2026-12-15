@@ -13,10 +13,13 @@ ul{margin:4px 0 12px;padding-left:18px;color:var(--muted);font-size:.86rem;displ
 .ccard{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
 .ccard img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}.cbody{padding:14px;display:flex;flex-direction:column;gap:5px;flex:1}
 .modal{position:fixed;inset:0;z-index:100;background:rgba(2,6,23,.86);display:none;align-items:center;justify-content:center;padding:14px}
-.modal.open{display:flex}.mbox{background:var(--surface);border:1px solid var(--line);border-radius:16px;width:100%;max-width:520px;padding:20px;max-height:92vh;overflow-y:auto}
+.modal.open{display:flex}.mbox{background:var(--surface);border:1px solid var(--line);border-radius:16px;width:100%;max-width:540px;padding:20px;max-height:92vh;overflow-y:auto}
 .fg{display:grid;gap:10px;margin-top:12px}label.lbl{font-size:.78rem;font-weight:600;color:var(--muted);display:grid;gap:4px}
-input[type=text],input[type=email],select,textarea{width:100%;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:.88rem}
+input[type=text],input[type=email],input[type=url],select,textarea{width:100%;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:.88rem}
 .chk{display:flex;align-items:flex-start;gap:8px;font-size:.82rem;color:var(--muted);cursor:pointer}.chk input{margin-top:3px;accent-color:var(--accent)}
+.perkbox{background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.3);border-radius:12px;padding:10px 12px;font-size:.8rem;color:#e2e8f0}
+.perkbox ul{margin:4px 0 0;padding-left:16px;color:#cbd5e1;font-size:.78rem}
+.subbox{background:rgba(15,23,42,.7);border:1px solid var(--line);border-radius:10px;padding:10px;display:none;gap:6px}
 </style></head><body>
 <nav class="topbar"><a href="../" style="text-decoration:none;font-weight:700">🧭 Beyond Views</a><div class="pills"><a class="pill" href="../">Home</a><a class="pill" href="../videos/">Videos</a><a class="pill" href="../shorts/">Last 10</a><a class="pill" href="../galleries/">Galleries</a><a class="pill active" href="./">Creators</a></div></nav>
 <div class="wrap"><section class="hero"><div style="font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase">Creator Hubs</div><h1>Your YouTube Channel, Indexed &amp; Searchable</h1><p style="color:var(--muted);max-width:66ch;margin:0 0 14px">Apply for a dedicated archive at <strong>beyondviews.co.uk/c/your-name</strong>. Once approved, we send your exact payment link and launch your hub within 24 hours.</p><a class="btn" href="#plans">Apply for a Hub ↓</a></section>
@@ -32,14 +35,17 @@ input[type=text],input[type=email],select,textarea{width:100%;padding:9px 11px;b
   <p style="font-size:.82rem;color:var(--muted);margin:6px 0 0">No payment taken now — we review your channel and email your exact payment link once approved.</p>
   <form class="fg" id="appForm">
     <label class="lbl">Selected Plan<select name="tier" id="fTier"><option>Creator Archive (£19/yr)</option><option>Creator + R2 Gallery (£35/yr)</option><option>Studio / Multi-Hub (£59/yr)</option></select></label>
+    <div class="perkbox" id="perkBox"></div>
     <label class="lbl">Channel Name *<input type="text" name="channelName" required placeholder="e.g. Adventures of Ian"></label>
     <label class="lbl">YouTube @handle or Channel URL *<input type="text" name="handle" required placeholder="e.g. @Adventures_of_Ian"></label>
     <label class="lbl">Your Contact Email *<input type="email" name="email" required placeholder="you@example.com"></label>
     <label class="lbl">Preferred URL Slug<input type="text" name="slug" placeholder="beyondviews.co.uk/c/your-name"></label>
-    <label class="chk"><input type="checkbox" name="optExtraNotify" id="chkNotify"><span>Also notify me via Discord / Telegram / WhatsApp when my hub goes live</span></label>
-    <input type="text" name="extraContact" id="extraContact" style="display:none" placeholder="Your Discord username, Telegram @handle, or phone">
-    <label class="chk"><input type="checkbox" name="optDrive"><span>I have a Google Drive photo folder ready for an R2 gallery</span></label>
-    <label class="chk"><input type="checkbox" name="optMulti"><span>I want multiple YouTube channels combined</span></label>
+    <label class="chk"><input type="checkbox" name="optExtraNotify" id="chkNotify"><span>Also notify me via WhatsApp / Telegram / Discord when my hub goes live</span></label>
+    <div class="subbox" id="boxNotify"><label class="lbl">WhatsApp Number (with country code) or Telegram / Discord ID *<input type="text" name="extraContact" id="inpNotify" placeholder="e.g. +44 7700 900077 or @telegram_handle"></label></div>
+    <label class="chk"><input type="checkbox" name="optDrive" id="chkDrive"><span>I have shared Google Drive photo folder link(s) for an R2 gallery</span></label>
+    <div class="subbox" id="boxDrive"><label class="lbl">Shared Google Drive Folder Link(s) *<textarea name="driveLinks" id="inpDrive" rows="2" placeholder="https://drive.google.com/drive/folders/... (set sharing to Anyone with the link)"></textarea></label></div>
+    <label class="chk"><input type="checkbox" name="optMulti" id="chkMulti"><span>I want multiple YouTube channels combined</span></label>
+    <div class="subbox" id="boxMulti"><label class="lbl">Additional YouTube @handles or Channel URLs *<textarea name="extraChannels" id="inpMulti" rows="2" placeholder="List extra @handles or channel URLs"></textarea></label></div>
     <label class="lbl">Notes (optional)<textarea name="notes" rows="2" placeholder="Anything else about your channel or playlists…"></textarea></label>
     <button type="submit" class="btn" id="subBtn">Submit Application →</button>
     <div id="fMsg" style="font-size:.84rem;display:none"></div>
@@ -49,15 +55,22 @@ input[type=text],input[type=email],select,textarea{width:100%;padding:9px 11px;b
 (function(){var el=document.getElementById("creatorsGrid");if(el&&window.CREATORS){function e(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 el.innerHTML=CREATORS.filter(function(c){return c.active!==false}).map(function(c){var u=c.url||("../c/"+encodeURIComponent(c.slug)+"/");var img="https://i.ytimg.com/vi/"+encodeURIComponent(c.coverYtId||"OyPZyYy5a1c")+"/hqdefault.jpg";
 return '<article class="ccard"><img src="'+e(img)+'" alt="'+e(c.name)+'" loading="lazy"><div class="cbody"><strong>'+e(c.name)+'</strong><span style="color:var(--accent);font-size:.8rem;font-weight:600">'+e(c.handle)+'</span><p style="color:var(--muted);font-size:.84rem;margin:2px 0 8px">'+e(c.bio||"")+'</p><a class="btn" style="margin-top:auto" href="'+e(u)+'">Open Archive →</a></div></article>'}).join("")}
-var mod=document.getElementById("appModal"),fTier=document.getElementById("fTier"),chkN=document.getElementById("chkNotify"),extC=document.getElementById("extraContact");
-document.querySelectorAll("[data-tier]").forEach(function(b){b.addEventListener("click",function(){fTier.value=b.getAttribute("data-tier");mod.classList.add("open")})});
+var PERKS={"Creator Archive (£19/yr)":"<strong>Included in Creator Archive (£19/yr):</strong><ul><li>Dedicated <code>/c/your-name/</code> video & Shorts archive</li><li>Search, playlist filters & watch progress tracking</li><li>Automated daily YouTube upload & view sync</li></ul>","Creator + R2 Gallery (£35/yr)":"<strong>Included in Creator + R2 Gallery (£35/yr):</strong><ul><li>Everything in Creator Archive (£19/yr)</li><li>1 Cloudflare R2 photo gallery (up to 100 photos)</li><li>Full-screen lightbox + Google Drive album link</li></ul>","Studio / Multi-Hub (£59/yr)":"<strong>Included in Studio / Multi-Hub (£59/yr):</strong><ul><li>Up to 3 YouTube channels indexed & synced daily</li><li>Up to 3 Cloudflare R2 photo galleries (100 photos each)</li><li>Featured placement at the top of Creators</li></ul>"};
+var mod=document.getElementById("appModal"),fTier=document.getElementById("fTier"),pBox=document.getElementById("perkBox");
+var chkN=document.getElementById("chkNotify"),boxN=document.getElementById("boxNotify"),inpN=document.getElementById("inpNotify");
+var chkD=document.getElementById("chkDrive"),boxD=document.getElementById("boxDrive"),inpD=document.getElementById("inpDrive");
+var chkM=document.getElementById("chkMulti"),boxM=document.getElementById("boxMulti"),inpM=document.getElementById("inpMulti");
+function syncBoxes(){boxN.style.display=chkN.checked?"grid":"none";inpN.required=chkN.checked;boxD.style.display=chkD.checked?"grid":"none";inpD.required=chkD.checked;boxM.style.display=chkM.checked?"grid":"none";inpM.required=chkM.checked}
+function syncPlan(){pBox.innerHTML=PERKS[fTier.value]||"";if(fTier.value.indexOf("£35")>-1)chkD.checked=true;if(fTier.value.indexOf("£59")>-1){chkD.checked=true;chkM.checked=true}syncBoxes()}
+fTier.addEventListener("change",syncPlan);[chkN,chkD,chkM].forEach(function(c){c.addEventListener("change",syncBoxes)});
+document.querySelectorAll("[data-tier]").forEach(function(b){b.addEventListener("click",function(){fTier.value=b.getAttribute("data-tier");syncPlan();mod.classList.add("open")})});
 document.getElementById("mClose").addEventListener("click",function(){mod.classList.remove("open")});
-chkN.addEventListener("change",function(){extC.style.display=chkN.checked?"block":"none"});
 document.getElementById("appForm").addEventListener("submit",function(ev){ev.preventDefault();var fd=new FormData(ev.target),data=Object.fromEntries(fd.entries()),btn=document.getElementById("subBtn"),msg=document.getElementById("fMsg");
+var extraNotes=[data.driveLinks?"Drive links: "+data.driveLinks:"",data.extraChannels?"Extra channels: "+data.extraChannels:"",data.notes||""].filter(Boolean).join("\n");data.notes=extraNotes;
 btn.disabled=true;btn.textContent="Sending…";
 fetch("https://beyondviews-api.ian-steel-jw.workers.dev/api/creator-apply",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)})
 .then(function(r){if(!r.ok)throw new Error("Failed");return r.json()})
-.then(function(){msg.style.display="block";msg.style.color="#38bdf8";msg.textContent="Application received! We will review your channel and email your exact payment link within 24 hours.";ev.target.reset();extC.style.display="none"})
+.then(function(){msg.style.display="block";msg.style.color="#38bdf8";msg.textContent="Application received! We will review your channel and email your exact payment link within 24 hours.";ev.target.reset();syncBoxes()})
 .catch(function(){msg.style.display="block";msg.style.color="#f87171";msg.textContent="Could not submit right now — please try again shortly."})
 .finally(function(){btn.disabled=false;btn.textContent="Submit Application →"})})})();
 </script></body></html>
