@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Creator Applications — Admin</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><title>Creator Applications — Admin</title><style>
 :root{--bg:#090d16;--surface:#111827;--text:#f1f5f9;--muted:#94a3b8;--line:rgba(148,163,184,.16);--accent:#38bdf8}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.5}
 a{color:inherit}.topbar{position:sticky;top:0;z-index:20;background:rgba(10,15,26,.92);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
@@ -27,14 +27,18 @@ var TIER_LINKS = {
   "Studio / Multi-Hub (£59/yr)": "https://ko-fi.com/beyondviews"
 };
 var tokEl=document.getElementById("tok"),listEl=document.getElementById("list");
-tokEl.value=localStorage.getItem("bv_admin_tok")||"";
-function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+try{localStorage.removeItem("bv_admin_tok")}catch(e){}
+tokEl.value=sessionStorage.getItem("bv_admin_tok")||"";
+function esc(s){return String(s==null?"":s).replace(/[&<>"'`]/g,function(m){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;","`":"&#96;"}[m]})}
+var RESERVED_SLUGS=["template","adventures-of-ian","admin","creators","videos","galleries","shorts","c","api","assets"];
 function normSlug(raw, fallback){
   var s=String(raw||fallback||"").trim().toLowerCase()
     .replace(/^@+/,"")
     .replace(/[^a-z0-9]+/g,"-")
     .replace(/^-+|-+$/g,"");
-  return s||"creator-hub";
+  s=s||"creator-hub";
+  if(RESERVED_SLUGS.indexOf(s)!==-1)s=s+"-hub";
+  return s;
 }
 function normHandle(h){
   var c=String(h||"").trim();
@@ -459,7 +463,7 @@ function deleteApplication(id, btn){
     alert("Could not delete application.");
   });
 }
-function load(){var t=tokEl.value.trim();localStorage.setItem("bv_admin_tok",t);
+function load(){var t=tokEl.value.trim();sessionStorage.setItem("bv_admin_tok",t);
 fetch(API_BASE+"/api/creator-applications",{headers:{"X-Admin-Password":t}})
 .then(function(r){if(!r.ok)throw new Error("Unauthorized");return r.json()})
 .then(function(rows){cachedApps=rows||[];if(!cachedApps.length){listEl.innerHTML="<p>No applications yet.</p>";return}
@@ -473,14 +477,15 @@ listEl.innerHTML=cachedApps.map(function(a,idx){
   var remindBody=encodeURIComponent("Hi "+a.channel_name+",\n\nThanks for submitting your Beyond Views creator hub request for "+handle+".\n\nWe haven't logged your setup deposit yet. You can complete your deposit on Ko-fi here:\n"+payUrl+"\n\nOnce paid, we'll get your hub set up and send over the remaining balance details.\n\nCheers,\nIan — Beyond Views");
   var subj=encodeURIComponent("Your Beyond Views Creator Hub is Live — Remaining Balance ("+a.tier+")");
   var body=encodeURIComponent("Hi "+a.channel_name+",\n\nGreat news — your creator hub ("+handle+") is live at:\nhttps://beyondviews.co.uk/c/"+slug+"/\n\nSelected Plan: "+a.tier+"\nComplete your remaining balance here within 48 hours to keep your hub active:\n"+payUrl+"\n\nCheers,\nIan — Beyond Views");
+  var mailAddr=esc(encodeURIComponent(String(a.email||"").trim()).replace(/%40/g,"@"));
   var ytHref="https://www.youtube.com/"+encodeURIComponent(handle);
   var depText=a.deposit_ref?esc(a.deposit_ref):"UNPAID";
   return '<div class="card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><strong>#'+esc(a.id)+' · '+esc(a.channel_name)+' ('+esc(handle)+')</strong><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span class="tag '+(isUnpaid?"tag-unpaid":"")+'">'+payBadge+'</span><span class="tag">'+esc(a.status)+' · '+esc(a.tier)+'</span></div></div>'
     +'<div style="font-size:.84rem;color:#94a3b8;margin:6px 0">Email: '+esc(a.email)+' · Slug: /c/'+esc(slug)+'/ · Deposit Ref: '+depText+' · Extra notify: '+esc(a.extra_contact||"No")+' · Drive: '+(a.opt_drive?"Yes":"No")+' · Multi: '+(a.opt_multi?"Yes":"No")+'</div>'
     +(a.notes?'<div style="font-size:.84rem;margin-bottom:8px">Notes: '+esc(a.notes)+'</div>':'')
     +'<div style="display:flex;gap:8px;flex-wrap:wrap">'
-    +'<a class="btn btn-warn" href="mailto:'+esc(a.email)+'?subject='+remindSubj+'&body='+remindBody+'">Remind Deposit ↗</a>'
-    +'<a class="btn" href="mailto:'+esc(a.email)+'?subject='+subj+'&body='+body+'">Request Balance Email ↗</a>'
+    +'<a class="btn btn-warn" href="mailto:'+mailAddr+'?subject='+remindSubj+'&body='+remindBody+'">Remind Deposit ↗</a>'
+    +'<a class="btn" href="mailto:'+mailAddr+'?subject='+subj+'&body='+body+'">Request Balance Email ↗</a>'
     +'<button type="button" class="btn btn-sec copy-nas-btn" data-idx="'+idx+'">Copy Publish NAS Script</button>'
     +'<button type="button" class="btn btn-warn copy-del-nas-btn" data-idx="'+idx+'">Copy Delete NAS Script</button>'
     +'<a class="btn btn-sec" href="'+ytHref+'" target="_blank" rel="noopener noreferrer">Check YouTube ↗</a>'
