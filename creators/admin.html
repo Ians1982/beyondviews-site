@@ -12,6 +12,7 @@ input{padding:8px 12px;border-radius:10px;border:1px solid rgba(148,163,184,.2);
 .btn-del{background:#7f1d1d;color:#fecaca;border:1px solid rgba(248,113,113,.35)}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
 .tag{font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;background:#1e293b;color:var(--accent);text-transform:uppercase}
+.tag-unpaid{background:#451a03;color:#fde68a;border:1px solid rgba(251,191,36,.35)}
 </style></head><body>
 <nav class="topbar"><a href="../" style="text-decoration:none;font-weight:700">🧭 Beyond Views</a><div class="pills"><a class="pill" href="../">Main Site</a><a class="pill" href="./">Creators Page</a><a class="pill" href="../videos/">Videos</a></div></nav>
 <div class="wrap">
@@ -332,14 +333,19 @@ listEl.innerHTML=cachedApps.map(function(a,idx){
   var slug=normSlug(a.slug, a.channel_name||a.handle);
   var handle=normHandle(a.handle);
   var payUrl=TIER_LINKS[a.tier]||"https://ko-fi.com/beyondviews";
+  var isUnpaid=!a.deposit_ref||a.deposit_ref==="UNPAID-PENDING";
+  var payBadge=isUnpaid?"UNPAID DEPOSIT":("REF: "+esc(a.deposit_ref));
+  var remindSubj=encodeURIComponent("Setup Deposit Reminder — Beyond Views Creator Hub ("+a.tier+")");
+  var remindBody=encodeURIComponent("Hi "+a.channel_name+",\n\nThanks for submitting your Beyond Views creator hub request for "+handle+".\n\nWe haven't logged your setup deposit yet. You can complete your deposit on Ko-fi here:\n"+payUrl+"\n\nOnce paid, we'll get your hub set up and send over the remaining balance details.\n\nCheers,\nIan — Beyond Views");
   var subj=encodeURIComponent("Your Beyond Views Creator Hub is Live — Remaining Balance ("+a.tier+")");
   var body=encodeURIComponent("Hi "+a.channel_name+",\n\nGreat news — your creator hub ("+handle+") is live at:\nhttps://beyondviews.co.uk/c/"+slug+"/\n\nSelected Plan: "+a.tier+"\nComplete your remaining balance here within 48 hours to keep your hub active:\n"+payUrl+"\n\nCheers,\nIan — Beyond Views");
   var ytHref="https://www.youtube.com/"+encodeURIComponent(handle);
-  var depText=a.deposit_ref?esc(a.deposit_ref):"-";
-  return '<div class="card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><strong>#'+esc(a.id)+' · '+esc(a.channel_name)+' ('+esc(handle)+')</strong><span class="tag">'+esc(a.status)+' · '+esc(a.tier)+'</span></div>'
+  var depText=a.deposit_ref?esc(a.deposit_ref):"UNPAID";
+  return '<div class="card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><strong>#'+esc(a.id)+' · '+esc(a.channel_name)+' ('+esc(handle)+')</strong><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span class="tag '+(isUnpaid?"tag-unpaid":"")+'">'+payBadge+'</span><span class="tag">'+esc(a.status)+' · '+esc(a.tier)+'</span></div></div>'
     +'<div style="font-size:.84rem;color:#94a3b8;margin:6px 0">Email: '+esc(a.email)+' · Slug: /c/'+esc(slug)+'/ · Deposit Ref: '+depText+' · Extra notify: '+esc(a.extra_contact||"No")+' · Drive: '+(a.opt_drive?"Yes":"No")+' · Multi: '+(a.opt_multi?"Yes":"No")+'</div>'
     +(a.notes?'<div style="font-size:.84rem;margin-bottom:8px">Notes: '+esc(a.notes)+'</div>':'')
     +'<div style="display:flex;gap:8px;flex-wrap:wrap">'
+    +'<a class="btn btn-warn" href="mailto:'+esc(a.email)+'?subject='+remindSubj+'&body='+remindBody+'">Remind Deposit ↗</a>'
     +'<a class="btn" href="mailto:'+esc(a.email)+'?subject='+subj+'&body='+body+'">Request Balance Email ↗</a>'
     +'<button type="button" class="btn btn-sec copy-nas-btn" data-idx="'+idx+'">Copy Publish NAS Script</button>'
     +'<button type="button" class="btn btn-warn copy-del-nas-btn" data-idx="'+idx+'">Copy Delete NAS Script</button>'
