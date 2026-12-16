@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contact — __NAME__ | Beyond Views</title>
+  <link rel="stylesheet" href="/assets/css/creator-hub.css" />
+</head>
+<body>
+  <nav class="topbar">
+    <a class="brand-link" href="../../">🧭 Beyond Views</a>
+    <div class="pills">
+      <a class="pill" href="../../creators/">All Creators</a>
+      <a class="pill" href="../../">Main Hub</a>
+      <a class="pill pill-yt" id="navYt" href="__YOUTUBE_URL__" target="_blank" rel="noopener noreferrer">▶ YouTube</a>
+    </div>
+  </nav>
+
+  <div class="wrap">
+    <section class="hero">
+      <div id="cHandle" style="font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase">__HANDLE__</div>
+      <h1 id="cName">Contact — __NAME__</h1>
+      <p id="cTag" style="color:var(--muted);margin:0">__TAGLINE__</p>
+    </section>
+
+    <nav class="subnav" aria-label="Creator Sections">
+      <a class="tab-link" href="index.html">Home</a>
+      <a class="tab-link" href="videos.html">Videos</a>
+      <a class="tab-link" href="gallery.html">Gallery</a>
+      <a class="tab-link" href="about.html">About</a>
+      <a class="tab-link active" href="contact.html">Contact</a>
+    </nav>
+
+    <div class="grid-cards">
+      <article class="panel">
+        <h3>YouTube Channel</h3>
+        <p>Watch uploads, browse playlists, and leave comments directly on YouTube.</p>
+        <a class="btn-link" id="ytCardLink" href="__YOUTUBE_URL__" target="_blank" rel="noopener noreferrer">Open YouTube Channel →</a>
+      </article>
+      <article class="panel">
+        <h3>Beyond Views</h3>
+        <p>Visit the creator directory or return to the main Beyond Views hub.</p>
+        <a class="btn-link" href="../../creators/">All Creators →</a>
+      </article>
+    </div>
+
+    <footer class="footer">
+      <span id="footName">__NAME__</span> · Hosted on <a href="../../">Beyond Views</a> · <a href="../../terms/">Privacy &amp; Terms</a>
+    </footer>
+  </div>
+
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      var c = window.CREATOR_CONFIG || {};
+      var name = c.name || "__NAME__";
+      document.title = "Contact — " + name + " | Beyond Views";
+      if (c.handle) document.getElementById("cHandle").textContent = c.handle;
+      document.getElementById("cName").textContent = "Contact — " + name;
+      if (c.tagline) document.getElementById("cTag").textContent = c.tagline;
+      document.getElementById("footName").textContent = name;
+      if (c.youtubeUrl) {
+        document.getElementById("navYt").href = c.youtubeUrl;
+        document.getElementById("ytCardLink").href = c.youtubeUrl;
+      }
+    })();
+  </script>
+</body>
+</html>
