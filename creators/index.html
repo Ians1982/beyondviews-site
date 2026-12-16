@@ -396,5 +396,39 @@ input[type=text],input[type=email],input[type=url],input[type=password],input[ty
     .finally(function(){subBtn.disabled=false;subBtn.textContent="Submit Application →";syncGate()});
   });
 })();
-</script><!-- BV-BUILD-STAMP --><div class="bv-build-stamp" style="text-align:center;font-size:11px;line-height:1.4;color:rgba(148,163,184,.55);padding:10px 12px;user-select:none;">Updated: 2026-12-16 21:55:49 UTC (2026-12-16 21:55:49 GMT)</div><!-- /BV-BUILD-STAMP -->
+</script><!-- BV-BUILD-STAMP --><div class="bv-build-stamp" style="text-align:center;font-size:11px;line-height:1.4;color:rgba(148,163,184,.55);padding:10px 12px;user-select:none;">Updated: 2026-12-16 22:00:09 UTC (2026-12-16 22:00:09 GMT)</div><!-- /BV-BUILD-STAMP -->
+<script>
+(function () {
+  function enhanceCreatorCards() {
+    document.querySelectorAll("a").forEach(function (btn) {
+      var label = (btn.textContent || "").trim();
+      if (!/^open archive$/i.test(label)) return;
+      var card = btn.closest("article, .card, .creator-card, li, div[class]");
+      if (!card) return;
+      var heading = card.querySelector("h2, h3, h4, .creator-name, .name");
+      var name = heading ? heading.textContent.trim() : "";
+      if (name) btn.textContent = "Open " + name;
+      var href = btn.getAttribute("href");
+      if (!href) return;
+      card.querySelectorAll("img").forEach(function (img) {
+        if (img.closest("a")) return;
+        var link = document.createElement("a");
+        link.href = href;
+        link.setAttribute("aria-label", name ? ("Open " + name) : "Open Creator Hub");
+        link.style.display = "block";
+        link.style.cursor = "pointer";
+        img.parentNode.insertBefore(link, img);
+        link.appendChild(img);
+      });
+    });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", enhanceCreatorCards);
+  } else {
+    enhanceCreatorCards();
+  }
+  setTimeout(enhanceCreatorCards, 250);
+  setTimeout(enhanceCreatorCards, 900);
+})();
+</script>
 </body></html>
