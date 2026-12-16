@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Creator Archive — Beyond Views</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Woodsy's Woodshop — Creator Archive | Beyond Views</title><style>
 :root{--bg:#090d16;--surface:#111827;--text:#f1f5f9;--muted:#94a3b8;--line:rgba(148,163,184,.16);--accent:#38bdf8}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.5}
 a{color:inherit}.topbar{position:sticky;top:0;background:rgba(10,15,26,.9);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
@@ -14,18 +14,16 @@ label{font-size:.75rem;font-weight:700;color:var(--muted);display:grid;gap:4px}i
 .meta{display:flex;gap:8px;font-size:.78rem;color:var(--muted);margin-top:auto}
 </style></head><body>
 <nav class="topbar"><a href="../../" style="text-decoration:none;font-weight:700">🧭 Beyond Views</a><div class="pills"><a class="pill" href="../../creators/">All Creators</a><a class="pill" href="../../">Main Hub</a><a class="pill pill-yt" id="navYt" href="#" target="_blank" rel="noopener noreferrer">▶ YouTube</a></div></nav>
-<div class="wrap"><section class="hero"><div id="cHandle" style="font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase"></div><h1 id="cName">Creator Archive</h1><p id="cTag" style="color:var(--muted);margin:0 0 12px"></p><a class="pill pill-yt" id="subBtn" href="#" target="_blank" rel="noopener noreferrer">+ Subscribe on YouTube</a></section>
+<div class="wrap"><section class="hero"><div id="cHandle" style="font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase"></div><h1 id="cName">Woodsy's Woodshop</h1><p id="cTag" style="color:var(--muted);margin:0 0 12px"></p><a class="pill pill-yt" id="subBtn" href="#" target="_blank" rel="noopener noreferrer">+ Subscribe on YouTube</a></section>
 <div class="controls"><label>Search<input id="q" type="search" placeholder="Search titles…"></label><label>Playlist<select id="pl"><option value="">All playlists</option></select></label><label>Type<select id="tp"><option value="">All</option><option value="video">Videos</option><option value="short">Shorts</option></select></label><label>Sort<select id="so"><option value="new">Newest</option><option value="old">Oldest</option><option value="views">Most viewed</option></select></label></div>
 <div id="cnt" style="font-size:.86rem;color:var(--muted);margin-bottom:12px"></div><div class="videos" id="vids"></div></div>
 <script src="config.js"></script><script src="data.js"></script><script>
 (function(){var c=window.CREATOR_CONFIG||{},v0=window.VIDEOS||[],p0=window.PLAYLISTS||[];
 function isoDate(s){return /^\d{4}-\d{2}-\d{2}/.test(String(s||""))}
-/* Accept BOTH data shapes: generator output {id,title,published,playlist,type} and legacy {id,t,d,pl,short,len,views,url} */
 var v=v0.map(function(x,i){var pl=x.pl||(x.playlist?[x.playlist]:[]);return{id:x.id,t:x.t||x.title||"",d:x.d||x.published||"",len:x.len||"",short:x.short===true||x.type==="short",views:x.views||0,pl:pl,url:x.url||"",_i:i}});
 var p=p0.map(function(x){return typeof x==="string"?{t:x}:x});
-/* Real dates sort by date; relative text like "3 wk ago" keeps YouTube's newest-first order */
 function cmpNew(a,b){return isoDate(a.d)&&isoDate(b.d)?String(b.d).localeCompare(String(a.d)):a._i-b._i}
-document.title=(c.name||"Creator")+" — Beyond Views";document.getElementById("cHandle").textContent=c.handle||"";document.getElementById("cName").textContent=c.name||"Creator Archive";document.getElementById("cTag").textContent=c.tagline||"";
+document.title=(c.name||"Woodsy's Woodshop")+" — Creator Archive | Beyond Views";document.getElementById("cHandle").textContent=c.handle||"";document.getElementById("cName").textContent=c.name||"Woodsy's Woodshop";document.getElementById("cTag").textContent=c.tagline||"";
 document.getElementById("navYt").href=c.youtubeUrl||"#";document.getElementById("subBtn").href=c.subscribeUrl||c.youtubeUrl||"#";
 var pe=document.getElementById("pl");p.forEach(function(x){var o=document.createElement("option");o.value=x.t;o.textContent=x.t;pe.appendChild(o)});
 var qe=document.getElementById("q"),te=document.getElementById("tp"),se=document.getElementById("so"),ve=document.getElementById("vids"),ce=document.getElementById("cnt");
