@@ -1,14 +1,5 @@
 var CREATORS = [
   {
-    "slug": "norfolk-garden",
-    "name": "Norfolk Garden2",
-    "handle": "@Norfolk_Garden",
-    "bio": "YouTube creator archive hub for Norfolk Garden2 (@Norfolk_Garden).",
-    "coverYtId": "ialuvUTbubc",
-    "url": "../c/norfolk-garden/",
-    "active": true
-  },
-  {
     "slug": "woodsyswoodshop",
     "name": "Woodsy's Woodshop",
     "handle": "@woodsyswoodshop",
