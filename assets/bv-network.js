@@ -197,7 +197,7 @@
     "/creators.js",
     "/creators/creators.js",
     "../../creators.js",
-    "../../creators/creators.js"
+    "../../creators/creators.js", "../creators.js", "/creators/index.js"
   ];
   function parseCreators(txt) {
     if (!txt) return null;
@@ -206,7 +206,7 @@
       if (trimmed.startsWith("[")) return JSON.parse(trimmed);
     } catch (e) {}
     try {
-      var wrapped = txt + "\n;return (typeof BV_CREATORS !== \"undefined\" ? BV_CREATORS : (window.BV_CREATORS || null));";
+      var wrapped = txt + "\n;return (typeof BV_CREATORS !== \"undefined\" ? BV_CREATORS : (window.BV_CREATORS || window.CREATORS || (typeof CREATORS !== "undefined" ? CREATORS : null)));";
       var res = (new Function(wrapped))();
       if (Array.isArray(res)) return res;
     } catch (e) {}
