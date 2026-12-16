@@ -75,7 +75,7 @@
     '<div class="bv-rail-grp"><div class="bv-rail-lbl">Platform</div><a class="bv-rail-link" href="../../">Front Door</a><a class="bv-rail-link" href="../../creators/">Creators Directory</a><a class="bv-rail-link" href="../../videos/">All Videos</a><a class="bv-rail-link" href="../../galleries/">Photo Galleries</a></div>',
     '<div class="bv-rail-grp"><div class="bv-rail-lbl">This Hub</div><a class="bv-rail-link" href="./">Hub Home</a><a class="bv-rail-link" href="./videos.html">Videos</a><a class="bv-rail-link" href="./gallery.html">Gallery</a><a class="bv-rail-link" href="./stats.html">Channel Stats 📊</a></div>',
     '<div class="bv-rail-grp" id="bvRailCreators"><div class="bv-rail-lbl">Creator Hubs</div></div>',
-    '<div class="bv-rail-foot"><a class="bv-rail-link active" href="../../creators/#plans">+ Get Your Hub</a></div>'
+    '<div class="bv-rail-foot"><a class="bv-rail-link" href="#" id="bvTopBtn">↑ Back to Top</a><a class="bv-rail-link active" href="../../creators/#plans">+ Get Your Hub</a></div>'
   ].join("");
   document.body.insertBefore(rail, document.body.firstChild);
 
@@ -192,13 +192,43 @@
     render();
   }
 
-  (function loadCreators(i) {
-    var paths = ["../../creators.js", "../../creators/creators.js"];
-    if (i >= paths.length) return;
-    fetch(paths[i]).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (txt) {
-      var m = txt.match(/\[[\s\S]*\]/);
-      if (m) initCreators((new Function("return (" + m[0] + ")"))());
-      else loadCreators(i + 1);
-    }).catch(function () { loadCreators(i + 1); });
+  (function loadCreators() {
+  var urls = [
+    "/creators.js",
+    "/creators/creators.js",
+    "../../creators.js",
+    "../../creators/creators.js"
+  ];
+  function parseCreators(txt) {
+    if (!txt) return null;
+    try {
+      var trimmed = txt.trim();
+      if (trimmed.startsWith("[")) return JSON.parse(trimmed);
+    } catch (e) {}
+    try {
+      var wrapped = txt + "\n;return (typeof BV_CREATORS !== \"undefined\" ? BV_CREATORS : (window.BV_CREATORS || null));";
+      var res = (new Function(wrapped))();
+      if (Array.isArray(res)) return res;
+    } catch (e) {}
+    var m = txt.match(/\[\s\S]*\]/);
+    if (m) {
+      try {
+        var arr = (new Function("return (" + m[0] + ")"))();
+        if (Array.isArray(arr)) return arr;
+      } catch (e) {}
+    }
+    return null;
+  }
+  (function next(idx) {
+    if (idx >= urls.length) return;
+    fetch(urls[idx], { cache: "no-cache" })
+      .then(function (r) { if (!r.ok) throw 0; return r.text(); })
+      .then(function (txt) {
+        var list = parseCreators(txt);
+        if (list && list.length) initCreators(list);
+        else next(idx + 1);
+      })
+      .catch(function () { next(idx + 1); });
   })(0);
+})();
 })();
