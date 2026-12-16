@@ -2,113 +2,136 @@
   if (window.__BV_NETWORK_LOADED__) return;
   window.__BV_NETWORK_LOADED__ = true;
 
+  var currentPath = location.pathname.replace(/\/+$/, "");
+  var currentSlug = (currentPath.split("/c/")[1] || "").split("/")[0].toLowerCase();
+
+  var ACCENTS = {
+    "norfolkgarden": { main: "#4ade80", soft: "rgba(74,222,128,.16)", border: "rgba(74,222,128,.35)", text: "#86efac" },
+    "woodsyswoodshop": { main: "#fb923c", soft: "rgba(251,146,60,.16)", border: "rgba(251,146,60,.35)", text: "#fdba74" },
+    "adventures-of-ian": { main: "#38bdf8", soft: "rgba(56,189,248,.16)", border: "rgba(56,189,248,.35)", text: "#7dd3fc" }
+  };
+  var PALETTE = [
+    ACCENTS["adventures-of-ian"],
+    ACCENTS["norfolkgarden"],
+    ACCENTS["woodsyswoodshop"],
+    { main: "#c084fc", soft: "rgba(192,132,252,.16)", border: "rgba(192,132,252,.35)", text: "#e9d5ff" },
+    { main: "#2dd4bf", soft: "rgba(45,212,191,.16)", border: "rgba(45,212,191,.35)", text: "#99f6e4" }
+  ];
+  var hash = 0;
+  for (var i = 0; i < currentSlug.length; i++) hash = (hash * 31 + currentSlug.charCodeAt(i)) >>> 0;
+  var theme = ACCENTS[currentSlug] || PALETTE[hash % PALETTE.length];
+
   var style = document.createElement("style");
   style.textContent = [
+    ":root{--bv-acc:" + theme.main + ";--bv-acc-soft:" + theme.soft + ";--bv-acc-border:" + theme.border + ";--bv-acc-text:" + theme.text + "}",
     "body > header:first-of-type, body > .topbar:first-of-type, body > nav:first-of-type{display:none!important}",
-    ".bv-net-bar{position:sticky;top:0;z-index:50;background:rgba(9,13,22,.94);backdrop-filter:blur(12px);border-bottom:1px solid rgba(56,189,248,.22);padding:9px 16px;font-family:Inter,system-ui,sans-serif;color:#f1f5f9}",
-    ".bv-net-inner{max-width:1160px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}",
-    ".bv-net-left,.bv-net-right{display:flex;align-items:center;gap:6px;flex-wrap:wrap}",
-    ".bv-net-brand{font-weight:800;font-size:.86rem;color:#f8fafc;text-decoration:none;display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;background:linear-gradient(135deg,rgba(56,189,248,.22),rgba(168,85,247,.18));border:1px solid rgba(56,189,248,.38)}",
-    ".bv-net-pill{font-size:.76rem;font-weight:600;color:#cbd5e1;text-decoration:none;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid rgba(148,163,184,.18);transition:all .15s ease;cursor:pointer}",
-    ".bv-net-pill:hover{border-color:#38bdf8;color:#38bdf8;background:rgba(56,189,248,.1)}",
-    ".bv-net-pill-accent{background:rgba(56,189,248,.16);border-color:rgba(56,189,248,.38);color:#7dd3fc}",
-    ".bv-hero-upgraded{background:radial-gradient(circle at top right,rgba(56,189,248,.16),transparent 55%),radial-gradient(circle at bottom left,rgba(251,146,60,.12),transparent 55%),rgba(15,23,42,.92)!important;border-color:rgba(56,189,248,.28)!important;box-shadow:0 12px 32px rgba(2,6,23,.45)}",
-    ".bv-featured-chip{display:inline-flex;align-items:center;gap:5px;font-size:.7rem;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.32);color:#7dd3fc;margin-left:8px;vertical-align:middle}",
-    ".bv-net-sec{max-width:1160px;margin:28px auto 12px;padding:18px;border-radius:16px;background:linear-gradient(180deg,rgba(17,24,39,.94),rgba(11,17,30,.98));border:1px solid rgba(148,163,184,.2);font-family:Inter,system-ui,sans-serif;color:#f1f5f9}",
+    "@media(min-width:960px){body{padding-left:204px!important}}",
+    ".bv-rail{position:fixed;top:0;left:0;bottom:0;width:204px;z-index:60;background:rgba(9,13,22,.96);backdrop-filter:blur(12px);border-right:1px solid rgba(148,163,184,.16);padding:14px 12px;display:flex;flex-direction:column;gap:12px;overflow-y:auto;font-family:Inter,system-ui,sans-serif;color:#f1f5f9}",
+    ".bv-rail-brand{font-weight:800;font-size:.88rem;color:#f8fafc;text-decoration:none;display:flex;align-items:center;gap:7px;padding:7px 10px;border-radius:11px;background:linear-gradient(135deg,var(--bv-acc-soft),rgba(168,85,247,.14));border:1px solid var(--bv-acc-border)}",
+    ".bv-rail-grp{display:flex;flex-direction:column;gap:4px}",
+    ".bv-rail-lbl{font-size:.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b;padding:4px 8px 2px}",
+    ".bv-rail-link{font-size:.79rem;font-weight:600;color:#cbd5e1;text-decoration:none;padding:6px 10px;border-radius:9px;border:1px solid transparent;display:flex;align-items:center;justify-content:space-between;gap:6px;transition:all .14s ease}",
+    ".bv-rail-link:hover{background:rgba(255,255,255,.05);border-color:rgba(148,163,184,.18);color:var(--bv-acc-text)}",
+    ".bv-rail-link.active{background:var(--bv-acc-soft);border-color:var(--bv-acc-border);color:var(--bv-acc-text)}",
+    ".bv-rail-foot{margin-top:auto;padding-top:8px;border-top:1px solid rgba(148,163,184,.14);display:flex;flex-direction:column;gap:6px}",
+    ".bv-mob-bar{display:none}",
+    "@media(max-width:959px){.bv-rail{display:none}.bv-mob-bar{display:flex;position:sticky;top:0;z-index:60;background:rgba(9,13,22,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--bv-acc-border);padding:8px 12px;gap:6px;overflow-x:auto;align-items:center;font-family:Inter,system-ui,sans-serif}}"
+  ].join("\n");
+  document.head.appendChild(style);
+  var style2 = document.createElement("style");
+  style2.textContent = [
+    ".bv-net-pill{font-size:.75rem;font-weight:600;color:#cbd5e1;text-decoration:none;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid rgba(148,163,184,.2);white-space:nowrap;cursor:pointer;transition:all .14s ease}",
+    ".bv-net-pill:hover{border-color:var(--bv-acc);color:var(--bv-acc-text)}",
+    ".bv-net-pill-accent{background:var(--bv-acc-soft);border-color:var(--bv-acc-border);color:var(--bv-acc-text)}",
+    ".bv-hero-upgraded{background:radial-gradient(circle at top right,var(--bv-acc-soft),transparent 58%),rgba(15,23,42,.92)!important;border-color:var(--bv-acc-border)!important;box-shadow:0 12px 32px rgba(2,6,23,.45)}",
+    ".bv-featured-chip{display:inline-flex;align-items:center;gap:5px;font-size:.7rem;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--bv-acc-soft);border:1px solid var(--bv-acc-border);color:var(--bv-acc-text);margin-left:8px;vertical-align:middle}",
+    ".bv-net-sec{max-width:1120px;margin:26px auto 12px;padding:18px;border-radius:16px;background:linear-gradient(180deg,rgba(17,24,39,.94),rgba(11,17,30,.98));border:1px solid rgba(148,163,184,.2);font-family:Inter,system-ui,sans-serif;color:#f1f5f9}",
     ".bv-net-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:12px}",
     ".bv-net-title{margin:0;font-size:1.02rem;font-weight:700;color:#f8fafc}",
     ".bv-net-sub{margin:2px 0 0;font-size:.8rem;color:#94a3b8}",
     ".bv-net-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}",
     ".bv-net-search{flex:1 1 220px;min-width:180px;padding:8px 12px;border-radius:999px;border:1px solid rgba(148,163,184,.24);background:#090d16;color:#f8fafc;font-size:.82rem;outline:none}",
-    ".bv-net-search:focus{border-color:#38bdf8}",
+    ".bv-net-search:focus{border-color:var(--bv-acc)}",
     ".bv-net-tags{display:flex;gap:6px;flex-wrap:wrap}",
     ".bv-net-tag{padding:5px 11px;border-radius:999px;border:1px solid rgba(148,163,184,.2);background:rgba(255,255,255,.04);color:#cbd5e1;font-size:.75rem;font-weight:600;cursor:pointer}",
-    ".bv-net-tag.active{background:#38bdf8;color:#06131f;border-color:#38bdf8}",
+    ".bv-net-tag.active{background:var(--bv-acc);color:#06131f;border-color:var(--bv-acc)}",
     ".bv-net-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}",
     ".bv-net-card{display:flex;flex-direction:column;justify-content:space-between;padding:12px 14px;border-radius:12px;background:rgba(15,23,42,.88);border:1px solid rgba(148,163,184,.16);text-decoration:none;color:inherit;transition:transform .14s ease,border-color .14s ease}",
-    ".bv-net-card:hover{transform:translateY(-2px);border-color:#38bdf8}",
+    ".bv-net-card:hover{transform:translateY(-2px);border-color:var(--bv-acc)}",
     ".bv-net-card-top{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px}",
     ".bv-net-name{font-weight:700;font-size:.88rem;color:#f8fafc}",
-    ".bv-net-badge{font-size:.66rem;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,.14);color:#7dd3fc;text-transform:uppercase}",
-    ".bv-net-handle{font-size:.75rem;color:#38bdf8;margin-bottom:5px}",
+    ".bv-net-badge{font-size:.66rem;font-weight:700;padding:2px 7px;border-radius:999px;background:var(--bv-acc-soft);color:var(--bv-acc-text);text-transform:uppercase}",
+    ".bv-net-handle{font-size:.75rem;color:var(--bv-acc-text);margin-bottom:5px}",
     ".bv-net-desc{font-size:.77rem;color:#94a3b8;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}",
+    ".bv-prevnext{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(148,163,184,.14)}",
     ".bv-net-empty{font-size:.82rem;color:#94a3b8;padding:10px 4px}"
   ].join("\n");
-  document.head.appendChild(style);
+  document.head.appendChild(style2);
 
-  var navBar = document.createElement("div");
-  navBar.className = "bv-net-bar";
-  navBar.innerHTML = [
-    '<div class="bv-net-inner">',
-      '<div class="bv-net-left">',
-        '<a class="bv-net-brand" href="../../">🧭 Beyond Views</a>',
-        '<a class="bv-net-pill" href="../../creators/">Creators</a>',
-        '<a class="bv-net-pill" href="../../videos/">Videos</a>',
-        '<a class="bv-net-pill" href="../../galleries/">Galleries</a>',
-      '</div>',
-      '<div class="bv-net-right">',
-        '<a class="bv-net-pill bv-net-pill-accent" href="#bv-explore-creators">Explore Creators ↓</a>',
-        '<a class="bv-net-pill" href="../../creators/#plans">Get Your Hub</a>',
-      '</div>',
-    '</div>'
+  var rail = document.createElement("aside");
+  rail.className = "bv-rail";
+  rail.innerHTML = [
+    '<a class="bv-rail-brand" href="../../">🧭 Beyond Views</a>',
+    '<div class="bv-rail-grp"><div class="bv-rail-lbl">Platform</div><a class="bv-rail-link" href="../../">Front Door</a><a class="bv-rail-link" href="../../creators/">Creators Directory</a><a class="bv-rail-link" href="../../videos/">All Videos</a><a class="bv-rail-link" href="../../galleries/">Photo Galleries</a></div>',
+    '<div class="bv-rail-grp"><div class="bv-rail-lbl">This Hub</div><a class="bv-rail-link" href="./">Hub Home</a><a class="bv-rail-link" href="./videos.html">Videos</a><a class="bv-rail-link" href="./gallery.html">Gallery</a><a class="bv-rail-link" href="./stats.html">Channel Stats 📊</a></div>',
+    '<div class="bv-rail-grp" id="bvRailCreators"><div class="bv-rail-lbl">Creator Hubs</div></div>',
+    '<div class="bv-rail-foot"><a class="bv-rail-link active" href="../../creators/#plans">+ Get Your Hub</a></div>'
   ].join("");
-  document.body.insertBefore(navBar, document.body.firstChild);
-  var currentPath = location.pathname.replace(/\/+$/, "");
-  var currentSlug = (currentPath.split("/c/")[1] || "").split("/")[0].toLowerCase();
+  document.body.insertBefore(rail, document.body.firstChild);
 
+  var mob = document.createElement("div");
+  mob.className = "bv-mob-bar";
+  mob.innerHTML = '<a class="bv-net-pill bv-net-pill-accent" href="../../">🧭 Beyond Views</a><a class="bv-net-pill" href="../../creators/">Creators</a><a class="bv-net-pill" href="./stats.html">Stats 📊</a><a class="bv-net-pill" href="#bv-explore-creators">Switch ↓</a>';
+  document.body.insertBefore(mob, rail.nextSibling);
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (m) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m];
     });
   }
 
-  // Upgrade the existing hero card in-place instead of adding a second box
   var h1 = document.querySelector("h1");
   var heroBox = h1 ? h1.closest("section, .hero, .card, div[class]") : null;
   if (heroBox) {
     heroBox.classList.add("bv-hero-upgraded");
     var handleEl = heroBox.querySelector("div, span, p");
     if (handleEl && !heroBox.querySelector(".bv-featured-chip")) {
+      var vids = (window.CHANNEL_DATA && window.CHANNEL_DATA.videos) || window.VIDEOS || [];
       var chip = document.createElement("span");
       chip.className = "bv-featured-chip";
-      chip.textContent = "Featured on Beyond Views";
+      chip.textContent = vids.length ? ("Featured · " + vids.length + " Indexed Videos") : "Featured on Beyond Views";
       handleEl.appendChild(chip);
     }
     var actionRow = heroBox.querySelector("div:last-of-type");
-    if (actionRow && !document.getElementById("bvShareHubBtn")) {
-      var shareBtn = document.createElement("button");
-      shareBtn.type = "button";
-      shareBtn.id = "bvShareHubBtn";
-      shareBtn.className = "bv-net-pill bv-net-pill-accent";
-      shareBtn.textContent = "Copy Hub Link";
-      shareBtn.addEventListener("click", function () {
-        var done = function () {
-          shareBtn.textContent = "Link Copied!";
-          setTimeout(function () { shareBtn.textContent = "Copy Hub Link"; }, 1600);
-        };
-        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(location.href).then(done);
-      });
-      actionRow.appendChild(shareBtn);
+    if (actionRow) {
+      if (!document.getElementById("bvStatsBtn")) {
+        var st = document.createElement("a");
+        st.id = "bvStatsBtn";
+        st.className = "bv-net-pill bv-net-pill-accent";
+        st.href = "./stats.html";
+        st.textContent = "Channel Stats 📊";
+        actionRow.appendChild(st);
+      }
+      if (!document.getElementById("bvShareHubBtn")) {
+        var shareBtn = document.createElement("button");
+        shareBtn.type = "button";
+        shareBtn.id = "bvShareHubBtn";
+        shareBtn.className = "bv-net-pill";
+        shareBtn.textContent = "Copy Hub Link";
+        shareBtn.addEventListener("click", function () {
+          var done = function () { shareBtn.textContent = "Link Copied!"; setTimeout(function () { shareBtn.textContent = "Copy Hub Link"; }, 1600); };
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(location.href).then(done);
+        });
+        actionRow.appendChild(shareBtn);
+      }
     }
   }
 
   var section = document.createElement("section");
   section.id = "bv-explore-creators";
   section.className = "bv-net-sec";
-  section.innerHTML = [
-    '<div class="bv-net-head">',
-      '<div><h3 class="bv-net-title">Explore More Creators on Beyond Views</h3><p class="bv-net-sub">Search channels, filter by topic, and jump straight into another creator hub.</p></div>',
-      '<a class="bv-net-pill" href="../../creators/">Full Directory →</a>',
-    '</div>',
-    '<div class="bv-net-controls">',
-      '<input type="search" class="bv-net-search" id="bvNetSearch" placeholder="Search creators, @handles, or topics…">',
-      '<div class="bv-net-tags" id="bvNetTags"></div>',
-    '</div>',
-    '<div class="bv-net-grid" id="bvNetGrid"></div>'
-  ].join("");
+  section.innerHTML = '<div class="bv-net-head"><div><h3 class="bv-net-title">Explore More Creators on Beyond Views</h3><p class="bv-net-sub">Search channels, filter by topic, or jump to the next creator hub.</p></div><a class="bv-net-pill" href="../../creators/">Full Directory →</a></div><div class="bv-net-controls"><input type="search" class="bv-net-search" id="bvNetSearch" placeholder="Search creators, @handles, or topics…"><div class="bv-net-tags" id="bvNetTags"></div></div><div class="bv-net-grid" id="bvNetGrid"></div><div class="bv-prevnext" id="bvPrevNext"></div>';
 
-  var stamp = document.querySelector(".bv-build-stamp");
-  var footer = document.querySelector("footer");
+  var stamp = document.querySelector(".bv-build-stamp"), footer = document.querySelector("footer");
   if (footer && footer.parentNode) footer.parentNode.insertBefore(section, footer);
   else if (stamp && stamp.parentNode) stamp.parentNode.insertBefore(section, stamp);
   else document.body.appendChild(section);
@@ -129,8 +152,7 @@
   }
 
   function render() {
-    var q = (document.getElementById("bvNetSearch").value || "").trim().toLowerCase();
-    var grid = document.getElementById("bvNetGrid");
+    var q = (document.getElementById("bvNetSearch").value || "").trim().toLowerCase(), grid = document.getElementById("bvNetGrid");
     var filtered = allCreators.filter(function (c) {
       var slug = String(c.slug || "").toLowerCase();
       if (!slug || slug === "template" || slug === currentSlug) return false;
@@ -139,36 +161,33 @@
       if (!q) return true;
       return [c.name, c.handle, slug, c.tagline, c.description, tags.join(" ")].join(" ").toLowerCase().indexOf(q) !== -1;
     });
-    if (!filtered.length) {
-      grid.innerHTML = '<div class="bv-net-empty">No matching creators found — try clearing the search or filter.</div>';
-      return;
-    }
+    if (!filtered.length) { grid.innerHTML = '<div class="bv-net-empty">No matching creators found — try clearing the search or filter.</div>'; return; }
     grid.innerHTML = filtered.map(function (c) {
-      var slug = String(c.slug || "").trim(), name = String(c.name || slug), handle = String(c.handle || "@" + slug);
-      var desc = String(c.tagline || c.description || ("Explore " + name + " on Beyond Views."));
+      var slug = String(c.slug || "").trim(), name = String(c.name || slug), handle = String(c.handle || "@" + slug), desc = String(c.tagline || c.description || ("Explore " + name + " on Beyond Views."));
       return '<a class="bv-net-card" href="../../c/' + encodeURIComponent(slug) + '/"><div><div class="bv-net-card-top"><span class="bv-net-name">' + esc(name) + '</span><span class="bv-net-badge">' + esc(inferTags(c)[0]) + '</span></div><div class="bv-net-handle">' + esc(handle) + '</div><div class="bv-net-desc">' + esc(desc) + '</div></div></a>';
     }).join("");
   }
 
   function initCreators(list) {
-    allCreators = Array.isArray(list) ? list : [];
+    allCreators = (Array.isArray(list) ? list : []).filter(function (c) { var s = String((c && c.slug) || "").toLowerCase(); return s && s !== "template"; });
+    var railList = document.getElementById("bvRailCreators");
+    if (railList) allCreators.forEach(function (c) {
+      var s = String(c.slug || "").trim(), a = document.createElement("a");
+      a.className = "bv-rail-link" + (s.toLowerCase() === currentSlug ? " active" : "");
+      a.href = "../../c/" + encodeURIComponent(s) + "/";
+      a.textContent = String(c.name || s);
+      railList.appendChild(a);
+    });
+    var idx = allCreators.findIndex(function (c) { return String(c.slug || "").toLowerCase() === currentSlug; }), pn = document.getElementById("bvPrevNext");
+    if (pn && allCreators.length > 1) {
+      var prev = allCreators[(idx - 1 + allCreators.length) % allCreators.length], next = allCreators[(idx + 1) % allCreators.length];
+      pn.innerHTML = '<a class="bv-net-card" href="../../c/' + encodeURIComponent(prev.slug) + '/"><span class="bv-net-handle">← Previous Creator</span><span class="bv-net-name">' + esc(prev.name || prev.slug) + '</span></a><a class="bv-net-card" href="../../c/' + encodeURIComponent(next.slug) + '/"><span class="bv-net-handle">Next Creator →</span><span class="bv-net-name">' + esc(next.name || next.slug) + '</span></a>';
+    }
     var tagSet = { All: true };
-    allCreators.forEach(function (c) {
-      var slug = String(c.slug || "").toLowerCase();
-      if (!slug || slug === "template" || slug === currentSlug) return;
-      inferTags(c).forEach(function (t) { tagSet[t] = true; });
-    });
+    allCreators.forEach(function (c) { if (String(c.slug || "").toLowerCase() !== currentSlug) inferTags(c).forEach(function (t) { tagSet[t] = true; }); });
     var tagsEl = document.getElementById("bvNetTags");
-    tagsEl.innerHTML = Object.keys(tagSet).map(function (t) {
-      return '<button type="button" class="bv-net-tag' + (t === activeTag ? " active" : "") + '" data-tag="' + esc(t) + '">' + esc(t) + '</button>';
-    }).join("");
-    tagsEl.querySelectorAll(".bv-net-tag").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        activeTag = btn.getAttribute("data-tag");
-        tagsEl.querySelectorAll(".bv-net-tag").forEach(function (b) { b.classList.toggle("active", b === btn); });
-        render();
-      });
-    });
+    tagsEl.innerHTML = Object.keys(tagSet).map(function (t) { return '<button type="button" class="bv-net-tag' + (t === activeTag ? " active" : "") + '" data-tag="' + esc(t) + '">' + esc(t) + '</button>'; }).join("");
+    tagsEl.querySelectorAll(".bv-net-tag").forEach(function (btn) { btn.addEventListener("click", function () { activeTag = btn.getAttribute("data-tag"); tagsEl.querySelectorAll(".bv-net-tag").forEach(function (b) { b.classList.toggle("active", b === btn); }); render(); }); });
     document.getElementById("bvNetSearch").addEventListener("input", render);
     render();
   }
