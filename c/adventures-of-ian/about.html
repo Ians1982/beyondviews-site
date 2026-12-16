@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>About — Adventures of Ian | Beyond Views</title>
+  <title>About — Adventures of Ian (Beyond Views) | Beyond Views</title>
   <link rel="stylesheet" href="/assets/css/creator-hub.css" />
 </head>
 <body>
@@ -12,15 +12,15 @@
     <div class="pills">
       <a class="pill" href="../../creators/">All Creators</a>
       <a class="pill" href="../../">Main Hub</a>
-      <a class="pill pill-yt" href="https://www.youtube.com/@Adventures_of_Ian" target="_blank" rel="noopener noreferrer">▶ YouTube</a>
+      <a class="pill pill-yt" id="navYt" href="https://www.youtube.com/@Adventures_of_Ian" target="_blank" rel="noopener noreferrer">▶ YouTube</a>
     </div>
   </nav>
 
   <div class="wrap">
     <section class="hero">
-      <div style="font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase">@Adventures_of_Ian</div>
-      <h1>About Adventures of Ian</h1>
-      <p style="color:var(--muted);margin:0">Scenic driving timelapses, travel routes, walks, and wildlife.</p>
+      <div id="cHandle" style="font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase">@Adventures_of_Ian</div>
+      <h1 id="cName">About Adventures of Ian (Beyond Views)</h1>
+      <p id="cTag" style="color:var(--muted);margin:0">4K coastal drives, snowy mountain rail journeys, underwater wildlife, and R2 photo galleries.</p>
     </section>
 
     <nav class="subnav" aria-label="Creator Sections">
@@ -33,20 +33,35 @@
 
     <div class="grid-cards">
       <article class="panel">
-        <h3>Channel Focus</h3>
-        <p>Adventures of Ian shares road-trip timelapses, destination journeys, coastal walks, and outdoor wildlife clips organized into an easy-to-browse archive on Beyond Views.</p>
+        <h3>Channel Hub</h3>
+        <p><span id="aboutBodyName">Adventures of Ian (Beyond Views)</span> is part of the Beyond Views creator archive, organizing channel uploads and playlists in one clean hub.</p>
         <a class="btn-link" href="videos.html">Explore Videos →</a>
       </article>
       <article class="panel">
         <h3>More on Beyond Views</h3>
-        <p>Also check out <a href="../../c/norfolkgarden/">Norfolk Garden</a> or return to the <a href="../../">Beyond Views Main Hub</a>.</p>
+        <p>Return to the <a href="../../">Beyond Views Main Hub</a> or browse <a href="../../creators/">All Creators</a>.</p>
         <a class="btn-link" href="contact.html">Contact Page →</a>
       </article>
     </div>
 
     <footer class="footer">
-      Adventures of Ian · Hosted on <a href="../../">Beyond Views</a> · <a href="../../terms/">Privacy &amp; Terms</a>
+      <span id="footName">Adventures of Ian (Beyond Views)</span> · Hosted on <a href="../../">Beyond Views</a> · <a href="../../terms/">Privacy &amp; Terms</a>
     </footer>
   </div>
+
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      var c = window.CREATOR_CONFIG || {};
+      var name = c.name || "Adventures of Ian (Beyond Views)";
+      document.title = "About — " + name + " | Beyond Views";
+      if (c.handle) document.getElementById("cHandle").textContent = c.handle;
+      document.getElementById("cName").textContent = "About " + name;
+      if (c.tagline) document.getElementById("cTag").textContent = c.tagline;
+      document.getElementById("aboutBodyName").textContent = name;
+      document.getElementById("footName").textContent = name;
+      if (c.youtubeUrl) document.getElementById("navYt").href = c.youtubeUrl;
+    })();
+  </script>
 </body>
 </html>

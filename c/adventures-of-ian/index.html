@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Adventures of Ian — Creator Hub | Beyond Views</title>
+  <title>Adventures of Ian (Beyond Views) — Creator Hub | Beyond Views</title>
   <link rel="stylesheet" href="/assets/css/creator-hub.css" />
 </head>
 <body>
@@ -12,17 +12,17 @@
     <div class="pills">
       <a class="pill" href="../../creators/">All Creators</a>
       <a class="pill" href="../../">Main Hub</a>
-      <a class="pill pill-yt" id="navYt" href="#" target="_blank" rel="noopener noreferrer">▶ YouTube</a>
+      <a class="pill pill-yt" id="navYt" href="https://www.youtube.com/@Adventures_of_Ian" target="_blank" rel="noopener noreferrer">▶ YouTube</a>
     </div>
   </nav>
 
   <div class="wrap">
     <section class="hero">
-      <div id="cHandle" style="font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase"></div>
-      <h1 id="cName">Adventures of Ian</h1>
-      <p id="cTag" style="color:var(--muted);margin:0 0 12px"></p>
+      <div id="cHandle" style="font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase">@Adventures_of_Ian</div>
+      <h1 id="cName">Adventures of Ian (Beyond Views)</h1>
+      <p id="cTag" style="color:var(--muted);margin:0 0 12px">4K coastal drives, snowy mountain rail journeys, underwater wildlife, and R2 photo galleries.</p>
       <div class="pills">
-        <a class="pill pill-yt" id="subBtn" href="#" target="_blank" rel="noopener noreferrer">+ Subscribe on YouTube</a>
+        <a class="pill pill-yt" id="subBtn" href="https://www.youtube.com/@Adventures_of_Ian?sub_confirmation=1" target="_blank" rel="noopener noreferrer">+ Subscribe on YouTube</a>
         <a class="pill" href="videos.html">Browse Full Archive</a>
         <a class="pill" href="gallery.html">Photo Gallery</a>
       </div>
@@ -53,13 +53,13 @@
       </article>
       <article class="panel">
         <h3>About &amp; Contact</h3>
-        <p>Read about Adventures of Ian, travel series, and channel links.</p>
+        <p>Read about <span id="aboutInlineName">Adventures of Ian (Beyond Views)</span>, series, and channel links.</p>
         <a class="btn-link" href="about.html">About Channel →</a>
       </article>
     </div>
 
     <footer class="footer">
-      Adventures of Ian · Hosted on <a href="../../">Beyond Views</a> · <a href="../../terms/">Privacy &amp; Terms</a>
+      <span id="footName">Adventures of Ian (Beyond Views)</span> · Hosted on <a href="../../">Beyond Views</a> · <a href="../../terms/">Privacy &amp; Terms</a>
     </footer>
   </div>
 
@@ -69,24 +69,31 @@
     (function () {
       var c = window.CREATOR_CONFIG || {};
       var v = window.VIDEOS || [];
-      document.title = (c.name || "Adventures of Ian") + " — Creator Hub | Beyond Views";
-      document.getElementById("cHandle").textContent = c.handle || "@Adventures_of_Ian";
-      document.getElementById("cName").textContent = c.name || "Adventures of Ian";
+      var name = c.name || "Adventures of Ian (Beyond Views)";
+      document.title = name + " — Creator Hub | Beyond Views";
+      document.getElementById("cHandle").textContent = c.handle || "";
+      document.getElementById("cName").textContent = name;
       document.getElementById("cTag").textContent = c.tagline || "";
-      document.getElementById("navYt").href = c.youtubeUrl || "https://www.youtube.com/@Adventures_of_Ian";
-      document.getElementById("subBtn").href = c.subscribeUrl || c.youtubeUrl || "https://www.youtube.com/@Adventures_of_Ian";
+      document.getElementById("aboutInlineName").textContent = name;
+      document.getElementById("footName").textContent = name;
+      if (c.youtubeUrl) document.getElementById("navYt").href = c.youtubeUrl;
+      if (c.subscribeUrl || c.youtubeUrl) document.getElementById("subBtn").href = c.subscribeUrl || c.youtubeUrl;
 
       function esc(s) {
         return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
       }
 
       var wrap = document.getElementById("homeVids");
+      if (!v.length) {
+        wrap.innerHTML = '<article class="panel"><p style="margin:0">No videos added yet for ' + esc(name) + '.</p></article>';
+        return;
+      }
       wrap.innerHTML = v.slice(0, 8).map(function (x) {
         var id = x.id || "";
         var title = x.title || x.t || "Untitled";
         var pub = x.published || x.d || "";
         var views = Number(x.views || 0).toLocaleString("en-GB");
-        var url = "https://www.youtube.com/watch?v=" + encodeURIComponent(id);
+        var url = x.url || ("https://www.youtube.com/watch?v=" + encodeURIComponent(id));
         return '<article class="vid">' +
           '<a class="thumb" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' +
           '<img src="https://i.ytimg.com/vi/' + esc(id) + '/hqdefault.jpg" alt="' + esc(title) + '" loading="lazy">' +

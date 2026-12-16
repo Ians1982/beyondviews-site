@@ -1,52 +1,69 @@
 <!doctype html>
-<html lang="en-GB">
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Contact | Beyond Views</title>
-  <link rel="stylesheet" href="/assets/css/creator-hub.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contact — Norfolk Garden | Beyond Views</title>
+  <link rel="stylesheet" href="/assets/css/creator-hub.css" />
 </head>
-<body data-page="contact">
-  <div class="topbar">
-    <div class="container">
-      <a class="brand-link" href="/">Beyond Views</a>
-      <span>Contact &amp; Links</span>
+<body>
+  <nav class="topbar">
+    <a class="brand-link" href="../../">🧭 Beyond Views</a>
+    <div class="pills">
+      <a class="pill" href="../../creators/">All Creators</a>
+      <a class="pill" href="../../">Main Hub</a>
+      <a class="pill pill-yt" id="navYt" href="https://www.youtube.com/@norfolk_garden" target="_blank" rel="noopener noreferrer">▶ YouTube</a>
     </div>
-  </div>
-
-  <header class="hero">
-    <img id="hub-banner" class="hero-banner" src="" alt="">
-    <div class="container hero-body">
-      <img id="hub-avatar" class="hero-avatar" src="" alt="">
-      <div>
-        <h1 id="hub-name" class="hero-title">Contact</h1>
-        <p id="hub-tagline" class="hero-tagline"></p>
-      </div>
-      <div id="hub-actions" class="hero-actions"></div>
-    </div>
-  </header>
-
-  <nav class="hub-nav" aria-label="Creator navigation">
-    <div id="hub-nav" class="container"></div>
   </nav>
 
-  <main class="container">
-    <section class="section card">
-      <h2>Get in Touch</h2>
-      <p id="contact-note"></p>
+  <div class="wrap">
+    <section class="hero">
+      <div id="cHandle" style="font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase">@norfolk_garden</div>
+      <h1 id="cName">Contact — Norfolk Garden</h1>
+      <p id="cTag" style="color:var(--muted);margin:0">YouTube creator archive hub for Norfolk Garden (@norfolk_garden).</p>
     </section>
 
-    <section class="section">
-      <div id="contact-links" class="grid-3"></div>
-    </section>
-  </main>
+    <nav class="subnav" aria-label="Creator Sections">
+      <a class="tab-link" href="index.html">Home</a>
+      <a class="tab-link" href="videos.html">Videos</a>
+      <a class="tab-link" href="gallery.html">Gallery</a>
+      <a class="tab-link" href="about.html">About</a>
+      <a class="tab-link active" href="contact.html">Contact</a>
+    </nav>
 
-  <footer>
-    <div class="container">
-      <span id="footer-creator">Creator</span> &middot; Hosted on <a href="/">Beyond Views</a> &middot; <a href="/terms/">Privacy &amp; Terms</a>
+    <div class="grid-cards">
+      <article class="panel">
+        <h3>YouTube Channel</h3>
+        <p>Watch uploads, browse playlists, and leave comments directly on YouTube.</p>
+        <a class="btn-link" id="ytCardLink" href="https://www.youtube.com/@norfolk_garden" target="_blank" rel="noopener noreferrer">Open YouTube Channel →</a>
+      </article>
+      <article class="panel">
+        <h3>Beyond Views</h3>
+        <p>Visit the creator directory or return to the main Beyond Views hub.</p>
+        <a class="btn-link" href="../../creators/">All Creators →</a>
+      </article>
     </div>
-  </footer>
 
-  <script src="/assets/js/creator-hub.js" defer></script>
+    <footer class="footer">
+      <span id="footName">Norfolk Garden</span> · Hosted on <a href="../../">Beyond Views</a> · <a href="../../terms/">Privacy &amp; Terms</a>
+    </footer>
+  </div>
+
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      var c = window.CREATOR_CONFIG || {};
+      var name = c.name || "Norfolk Garden";
+      document.title = "Contact — " + name + " | Beyond Views";
+      if (c.handle) document.getElementById("cHandle").textContent = c.handle;
+      document.getElementById("cName").textContent = "Contact — " + name;
+      if (c.tagline) document.getElementById("cTag").textContent = c.tagline;
+      document.getElementById("footName").textContent = name;
+      if (c.youtubeUrl) {
+        document.getElementById("navYt").href = c.youtubeUrl;
+        document.getElementById("ytCardLink").href = c.youtubeUrl;
+      }
+    })();
+  </script>
 </body>
 </html>

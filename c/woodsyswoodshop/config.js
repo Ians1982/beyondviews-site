@@ -1,4 +1,4 @@
-var CREATOR_CONFIG = {
+window.CREATOR_CONFIG = {
   "slug": "woodsyswoodshop",
   "name": "Woodsy's Woodshop",
   "handle": "@woodsyswoodshop",
