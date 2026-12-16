@@ -213,3 +213,38 @@
     })(0);
   })();
 })();
+(function () {
+  function setMeta(attr, key, val) {
+    if (!val) return;
+    var el = document.querySelector('meta[' + attr + '="' + key + '"]');
+    if (!el) {
+      el = document.createElement("meta");
+      el.setAttribute(attr, key);
+      document.head.appendChild(el);
+    }
+    el.setAttribute("content", val);
+  }
+  function absUrl(u) {
+    if (!u) return location.href;
+    try { return new URL(u, location.origin + location.pathname).href; } catch (e) { return location.href; }
+  }
+  fetch("./creator.json", { cache: "no-cache" })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .catch(function () { return null; })
+    .then(function (c) {
+      var title = (c && c.name) ? (c.name + " — Beyond Views") : (document.title || "Beyond Views");
+      var desc = (c && (c.tagline || c.description)) || "Creator archive, video hub, and galleries on Beyond Views.";
+      var img = absUrl((c && (c.banner || c.avatar || c.image)) || "/assets/logo-mark.svg");
+      var url = location.href.split("#")[0];
+      setMeta("property", "og:type", "website");
+      setMeta("property", "og:site_name", "Beyond Views");
+      setMeta("property", "og:title", title);
+      setMeta("property", "og:description", desc);
+      setMeta("property", "og:url", url);
+      setMeta("property", "og:image", img);
+      setMeta("name", "twitter:card", "summary_large_image");
+      setMeta("name", "twitter:title", title);
+      setMeta("name", "twitter:description", desc);
+      setMeta("name", "twitter:image", img);
+    });
+})();
