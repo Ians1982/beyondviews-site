@@ -127,7 +127,47 @@
       r();
     })();
   </script>
-<!-- BV-BUILD-STAMP --><div class="bv-build-stamp" style="text-align:center;font-size:11px;line-height:1.4;color:rgba(148,163,184,.55);padding:10px 12px;user-select:none;">Updated: 2026-12-16 22:45:26 UTC (2026-12-16 22:45:26 GMT)</div><!-- /BV-BUILD-STAMP -->
+<!-- BV-BUILD-STAMP --><div class="bv-build-stamp" style="text-align:center;font-size:11px;line-height:1.4;color:rgba(148,163,184,.55);padding:10px 12px;user-select:none;">Updated: 2026-12-16 23:02:31 UTC (2026-12-16 23:02:31 GMT)</div><!-- /BV-BUILD-STAMP -->
 <script src="../../assets/bv-network.js" defer></script>
+
+<script>
+(function () {
+  var slug = (location.pathname.split("/c/")[1] || "").split("/")[0] || "creator";
+  var key = "bv_ref_" + slug;
+  function readStats() {
+    try { return JSON.parse(localStorage.getItem(key) || '{"hubViews":0,"ytClicks":0,"subClicks":0,"lastClick":""}'); }
+    catch (e) { return { hubViews: 0, ytClicks: 0, subClicks: 0, lastClick: "" }; }
+  }
+  function saveStats(s) {
+    try { localStorage.setItem(key, JSON.stringify(s)); } catch (e) {}
+  }
+  var st = readStats();
+  if (/\/stats(\/|\.html|$)/.test(location.pathname)) {
+    st.hubViews += 1;
+    saveStats(st);
+  }
+  document.addEventListener("click", function (ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+    if (!a) return;
+    var href = a.getAttribute("href") || "";
+    if (/youtube\.com|youtu\.be/i.test(href)) {
+      if (!/utm_source=beyondviews\.co\.uk/i.test(href)) {
+        var sep = href.indexOf("?") === -1 ? "?" : "&";
+        a.setAttribute("href", href + sep + "utm_source=beyondviews.co.uk&utm_medium=creator_hub&utm_campaign=" + encodeURIComponent(slug));
+      }
+      var cur = readStats();
+      if (/sub_confirmation=1/i.test(href) || /subscribe/i.test(a.textContent || "")) {
+        cur.subClicks += 1;
+      } else {
+        cur.ytClicks += 1;
+      }
+      cur.lastClick = new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC";
+      saveStats(cur);
+    }
+  }, true);
+  window.BV_REF_STATS = readStats;
+})();
+</script>
+
 </body>
 </html>
