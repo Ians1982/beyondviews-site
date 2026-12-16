@@ -183,6 +183,27 @@ input[type=text],input[type=email],input[type=url],input[type=password],input[ty
     return [];
   }
 
+  function normalizeCreatorCard(c){
+    var slug=String(c.slug||"").trim().replace(/^\/+|\/+$/g,"");
+    var isIan=slug==="adventures-of-ian"||/^adventures of ian/i.test(String(c.name||"").trim());
+    var name=isIan?"Adventures of Ian":String(c.name||slug||"Creator").trim();
+    var handle=String(c.handle||"").trim();
+    var hubUrl=isIan?"../c/adventures-of-ian/":(c.url||("../c/"+encodeURIComponent(slug)+"/"));
+    var bio=String(c.bio||"").trim();
+    if(/Non-refundable deposit:|Balance due when live:/i.test(bio)){
+      bio="YouTube creator archive hub for "+name+(handle?" ("+handle+")":"")+".";
+    }
+    return {
+      slug:slug,
+      name:name,
+      handle:handle,
+      bio:bio,
+      coverYtId:String(c.coverYtId||c.bannerYtId||"").trim(),
+      url:hubUrl,
+      active:c.active!==false
+    };
+  }
+
   var el=document.getElementById("creatorsGrid");
   var dirSearch=document.getElementById("dirSearch");
   var dirStatus=document.getElementById("dirStatus");
@@ -190,14 +211,13 @@ input[type=text],input[type=email],input[type=url],input[type=password],input[ty
 
   function renderCreators(){
     if(!el)return;
-    var raw=extractCreators();
+    var raw=extractCreators().map(function(item){ return item ? normalizeCreatorCard(item) : null; }).filter(Boolean);
     var q=dirSearch?dirSearch.value.trim().toLowerCase():"";
     var st=dirStatus?dirStatus.value:"active";
     var list=raw.filter(function(c){
-      if(!c)return false;
-      if(st==="active"&&c.active===false)return false;
+      if(st==="active"&&!c.active)return false;
       if(!q)return true;
-      var hay=(String(c.name||"")+" "+String(c.handle||"")+" "+String(c.bio||"")+" "+String(c.slug||"")).toLowerCase();
+      var hay=(c.name+" "+c.handle+" "+c.bio+" "+c.slug).toLowerCase();
       return hay.indexOf(q)!==-1;
     });
     if(dirCount){
@@ -208,13 +228,8 @@ input[type=text],input[type=email],input[type=url],input[type=password],input[ty
       return;
     }
     el.innerHTML=list.map(function(c){
-      var u=c.url||("../c/"+encodeURIComponent(c.slug)+"/");
       var img=c.coverYtId ? "https://i.ytimg.com/vi/"+encodeURIComponent(c.coverYtId)+"/hqdefault.jpg" : FALLBACK_COVER;
-      var bio=String(c.bio||"");
-      if(/Non-refundable deposit:|Balance due when live:/i.test(bio)){
-        bio="YouTube creator archive hub for "+String(c.name||"Creator")+" ("+String(c.handle||"")+").";
-      }
-      return '<article class="ccard"><img src="'+e(img)+'" alt="'+e(c.name)+'" loading="lazy"><div class="cbody"><strong>'+e(c.name)+'</strong><span style="color:var(--accent);font-size:.8rem;font-weight:600">'+e(c.handle)+'</span><p style="color:var(--muted);font-size:.84rem;margin:2px 0 8px">'+e(bio)+'</p><a class="btn" style="margin-top:auto" href="'+e(u)+'">Open Archive →</a></div></article>';
+      return '<article class="ccard"><img src="'+e(img)+'" alt="'+e(c.name)+'" loading="lazy"><div class="cbody"><strong>'+e(c.name)+'</strong><span style="color:var(--accent);font-size:.8rem;font-weight:600">'+e(c.handle)+'</span><p style="color:var(--muted);font-size:.84rem;margin:2px 0 8px">'+e(c.bio)+'</p><a class="btn" style="margin-top:auto" href="'+e(c.url)+'">Open Archive →</a></div></article>';
     }).join("");
   }
 
