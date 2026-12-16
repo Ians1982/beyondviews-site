@@ -12,11 +12,8 @@
     ".bv-net-pill{font-size:.76rem;font-weight:600;color:#cbd5e1;text-decoration:none;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid rgba(148,163,184,.18);transition:all .15s ease;cursor:pointer}",
     ".bv-net-pill:hover{border-color:#38bdf8;color:#38bdf8;background:rgba(56,189,248,.1)}",
     ".bv-net-pill-accent{background:rgba(56,189,248,.16);border-color:rgba(56,189,248,.38);color:#7dd3fc}",
-    ".bv-creator-banner{max-width:1160px;margin:16px auto 6px;padding:16px 20px;border-radius:16px;background:radial-gradient(circle at top right,rgba(56,189,248,.14),transparent 55%),radial-gradient(circle at bottom left,rgba(251,146,60,.12),transparent 55%),rgba(15,23,42,.9);border:1px solid rgba(148,163,184,.2);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;font-family:Inter,system-ui,sans-serif}",
-    ".bv-creator-title{margin:0;font-size:1.25rem;font-weight:800;color:#f8fafc;letter-spacing:-.01em}",
-    ".bv-creator-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px;font-size:.8rem;color:#94a3b8}",
-    ".bv-creator-handle{color:#38bdf8;font-weight:700}",
-    ".bv-creator-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}",
+    ".bv-hero-upgraded{background:radial-gradient(circle at top right,rgba(56,189,248,.16),transparent 55%),radial-gradient(circle at bottom left,rgba(251,146,60,.12),transparent 55%),rgba(15,23,42,.92)!important;border-color:rgba(56,189,248,.28)!important;box-shadow:0 12px 32px rgba(2,6,23,.45)}",
+    ".bv-featured-chip{display:inline-flex;align-items:center;gap:5px;font-size:.7rem;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.32);color:#7dd3fc;margin-left:8px;vertical-align:middle}",
     ".bv-net-sec{max-width:1160px;margin:28px auto 12px;padding:18px;border-radius:16px;background:linear-gradient(180deg,rgba(17,24,39,.94),rgba(11,17,30,.98));border:1px solid rgba(148,163,184,.2);font-family:Inter,system-ui,sans-serif;color:#f1f5f9}",
     ".bv-net-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:12px}",
     ".bv-net-title{margin:0;font-size:1.02rem;font-weight:700;color:#f8fafc}",
@@ -58,8 +55,6 @@
   document.body.insertBefore(navBar, document.body.firstChild);
   var currentPath = location.pathname.replace(/\/+$/, "");
   var currentSlug = (currentPath.split("/c/")[1] || "").split("/")[0].toLowerCase();
-  var h1 = document.querySelector("h1");
-  var pageTitle = (h1 && h1.textContent.trim()) || document.title.split("|")[0].trim() || "Creator Hub";
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (m) {
@@ -67,30 +62,34 @@
     });
   }
 
-  var banner = document.createElement("div");
-  banner.className = "bv-creator-banner";
-  banner.id = "bvCreatorSpotlight";
-  banner.innerHTML = [
-    '<div>',
-      '<h2 class="bv-creator-title">' + esc(pageTitle) + '</h2>',
-      '<div class="bv-creator-meta" id="bvCreatorMeta"><span class="bv-creator-handle">/' + esc(currentSlug || "hub") + '/</span><span>Featured on Beyond Views</span></div>',
-    '</div>',
-    '<div class="bv-creator-actions" id="bvCreatorActions">',
-      '<button type="button" class="bv-net-pill bv-net-pill-accent" id="bvShareHubBtn">Copy Hub Link</button>',
-    '</div>'
-  ].join("");
-  navBar.insertAdjacentElement("afterend", banner);
-
-  var shareBtn = document.getElementById("bvShareHubBtn");
-  if (shareBtn) {
-    shareBtn.addEventListener("click", function () {
-      var u = location.href;
-      var done = function () {
-        shareBtn.textContent = "Link Copied!";
-        setTimeout(function () { shareBtn.textContent = "Copy Hub Link"; }, 1600);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(done);
-    });
+  // Upgrade the existing hero card in-place instead of adding a second box
+  var h1 = document.querySelector("h1");
+  var heroBox = h1 ? h1.closest("section, .hero, .card, div[class]") : null;
+  if (heroBox) {
+    heroBox.classList.add("bv-hero-upgraded");
+    var handleEl = heroBox.querySelector("div, span, p");
+    if (handleEl && !heroBox.querySelector(".bv-featured-chip")) {
+      var chip = document.createElement("span");
+      chip.className = "bv-featured-chip";
+      chip.textContent = "Featured on Beyond Views";
+      handleEl.appendChild(chip);
+    }
+    var actionRow = heroBox.querySelector("div:last-of-type");
+    if (actionRow && !document.getElementById("bvShareHubBtn")) {
+      var shareBtn = document.createElement("button");
+      shareBtn.type = "button";
+      shareBtn.id = "bvShareHubBtn";
+      shareBtn.className = "bv-net-pill bv-net-pill-accent";
+      shareBtn.textContent = "Copy Hub Link";
+      shareBtn.addEventListener("click", function () {
+        var done = function () {
+          shareBtn.textContent = "Link Copied!";
+          setTimeout(function () { shareBtn.textContent = "Copy Hub Link"; }, 1600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(location.href).then(done);
+      });
+      actionRow.appendChild(shareBtn);
+    }
   }
 
   var section = document.createElement("section");
@@ -129,29 +128,6 @@
     return raw.length ? raw : ["Creator Hub"];
   }
 
-  function hydrateCurrentCreator(list) {
-    var cur = (list || []).find(function (x) { return x && String(x.slug || "").toLowerCase() === currentSlug; });
-    if (!cur) return;
-    var meta = document.getElementById("bvCreatorMeta");
-    var actions = document.getElementById("bvCreatorActions");
-    if (meta) {
-      var parts = [];
-      if (cur.handle) parts.push('<span class="bv-creator-handle">' + esc(cur.handle) + '</span>');
-      if (cur.tagline || cur.description) parts.push('<span>' + esc(cur.tagline || cur.description) + '</span>');
-      if (parts.length) meta.innerHTML = parts.join(" · ");
-    }
-    if (actions && cur.youtube && !document.getElementById("bvCreatorYtLink")) {
-      var a = document.createElement("a");
-      a.id = "bvCreatorYtLink";
-      a.className = "bv-net-pill";
-      a.href = cur.youtube;
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
-      a.textContent = "YouTube Channel ↗";
-      actions.appendChild(a);
-    }
-  }
-
   function render() {
     var q = (document.getElementById("bvNetSearch").value || "").trim().toLowerCase();
     var grid = document.getElementById("bvNetGrid");
@@ -176,7 +152,6 @@
 
   function initCreators(list) {
     allCreators = Array.isArray(list) ? list : [];
-    hydrateCurrentCreator(allCreators);
     var tagSet = { All: true };
     allCreators.forEach(function (c) {
       var slug = String(c.slug || "").toLowerCase();
