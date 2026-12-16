@@ -1,9 +1,9 @@
 {
-  "slug": "norfolk-garden",
+  "slug": "norfolkgarden",
   "name": "Norfolk Garden",
   "tagline": "Seasonal garden transformations, wildflower plots, and garden wildlife cameras in Norfolk.",
-  "banner": "/logo-banner.jpg",
-  "avatar": "/assets/ian-portrait.jpg",
+  "banner": "/assets/logo-mark.svg",
+  "avatar": "/assets/logo-mark.svg",
   "socials": {
     "youtube": "https://www.youtube.com/@Norfolk_Garden",
     "secondChannel": "/c/adventures-of-ian/index.html",
@@ -56,8 +56,8 @@
       "description": "Snapshots of planting beds, wildflower progress, and garden visitors.",
       "photos": [
         {
-          "src": "/logo-banner.jpg",
-          "caption": "Norfolk garden seasonal progress — replace with your garden photo path"
+          "src": "/assets/logo-mark.svg",
+          "caption": "Norfolk garden seasonal progress — Beyond Views archive"
         }
       ]
     }
