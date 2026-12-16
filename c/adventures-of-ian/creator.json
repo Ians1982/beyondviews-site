@@ -2,11 +2,11 @@
   "slug": "adventures-of-ian",
   "name": "Adventures of Ian",
   "tagline": "Road trip timelapses, international travel, coastal walks, and wildlife clips.",
-  "banner": "/logo-banner.jpg",
-  "avatar": "/assets/ian-portrait.jpg",
+  "banner": "/assets/logo-mark.svg",
+  "avatar": "/assets/logo-mark.svg",
   "socials": {
     "youtube": "https://www.youtube.com/@Adventures_of_Ian",
-    "secondChannel": "/c/norfolk-garden/index.html",
+    "secondChannel": "/c/norfolkgarden/index.html",
     "secondChannelLabel": "Norfolk Garden Hub"
   },
   "nav": [
@@ -75,8 +75,8 @@
       "description": "High-resolution photos alongside the road-trip videos.",
       "photos": [
         {
-          "src": "/logo-banner.jpg",
-          "caption": "Mauritius coastal vista — replace with your Mauritius photo path"
+          "src": "/assets/logo-mark.svg",
+          "caption": "Mauritius coastal vista — Beyond Views archive"
         }
       ]
     }
@@ -118,7 +118,7 @@
       {
         "label": "Norfolk Garden",
         "detail": "My second channel covering garden projects and wildlife cameras.",
-        "href": "/c/norfolk-garden/index.html",
+        "href": "/c/norfolkgarden/index.html",
         "actionLabel": "Open Norfolk Garden Hub"
       }
     ]
