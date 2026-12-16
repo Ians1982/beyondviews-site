@@ -248,3 +248,40 @@
       setMeta("name", "twitter:image", img);
     });
 })();
+(function () {
+  if (document.getElementById("bv-launch-list")) return;
+  var box = document.createElement("section");
+  box.id = "bv-launch-list";
+  box.style.cssText = "max-width:960px;margin:28px auto 18px;padding:20px 22px;border-radius:16px;background:rgba(15,23,42,.92);border:1px solid rgba(56,189,248,.28);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;font-family:Inter,system-ui,sans-serif;color:#f1f5f9";
+  box.innerHTML = [
+    '<div style="max-width:520px">',
+      '<div style="font-size:1rem;font-weight:700;color:#f8fafc;margin-bottom:4px">Not ready for a hub yet? Join the launch list.</div>',
+      '<div style="font-size:.82rem;color:#94a3b8">Own your audience beyond the algorithm. Get founding creator updates and early invites.</div>',
+    '</div>',
+    '<form id="bv-launch-form" style="display:flex;flex-wrap:wrap;gap:8px;flex:1;min-width:260px;max-width:400px">',
+      '<input id="bv-launch-email" type="email" required placeholder="you@channel.com" style="flex:1;min-width:170px;padding:10px 12px;border-radius:10px;border:1px solid rgba(148,163,184,.3);background:#090d16;color:#f8fafc;font-size:.86rem">',
+      '<button type="submit" style="padding:10px 16px;border-radius:10px;border:0;background:#38bdf8;color:#082f49;font-weight:700;font-size:.86rem;cursor:pointer">Join List</button>',
+    '</form>',
+    '<div id="bv-launch-msg" style="width:100%;font-size:.8rem;color:#7dd3fc;display:none"></div>'
+  ].join("");
+
+  var anchor = document.querySelector("footer") || document.querySelector(".bv-build-stamp");
+  if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(box, anchor);
+  else document.body.appendChild(box);
+
+  var form = document.getElementById("bv-launch-form");
+  var msg = document.getElementById("bv-launch-msg");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var email = (document.getElementById("bv-launch-email").value || "").trim();
+    if (!email) return;
+    try {
+      var saved = JSON.parse(localStorage.getItem("bv_launch_list") || "[]");
+      if (saved.indexOf(email) === -1) saved.push(email);
+      localStorage.setItem("bv_launch_list", JSON.stringify(saved));
+    } catch (err) {}
+    msg.style.display = "block";
+    msg.innerHTML = 'You\'re on the list (<strong>' + email.replace(/[<>&"]/g, "") + '</strong>). Want priority onboarding? <a href="mailto:hello@beyondviews.co.uk?subject=Beyond%20Views%20Launch%20List&body=Please%20add%20' + encodeURIComponent(email) + '%20to%20the%20launch%20list." style="color:#38bdf8;text-decoration:underline">Confirm via email</a>.';
+    form.reset();
+  });
+})();
