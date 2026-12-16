@@ -1,0 +1,126 @@
+{
+  "slug": "adventures-of-ian",
+  "name": "Adventures of Ian",
+  "tagline": "Road trip timelapses, international travel, coastal walks, and wildlife clips.",
+  "banner": "/logo-banner.jpg",
+  "avatar": "/assets/ian-portrait.jpg",
+  "socials": {
+    "youtube": "https://www.youtube.com/@Adventures_of_Ian",
+    "secondChannel": "/c/norfolk-garden/index.html",
+    "secondChannelLabel": "Norfolk Garden Hub"
+  },
+  "nav": [
+    { "id": "home", "label": "Home", "href": "index.html" },
+    { "id": "videos", "label": "Videos", "href": "videos.html" },
+    { "id": "gallery", "label": "Gallery", "href": "gallery.html" },
+    { "id": "about", "label": "About", "href": "about.html" },
+    { "id": "contact", "label": "Contact", "href": "contact.html" }
+  ],
+  "featuredVideo": {
+    "youtubeId": "REPLACE_WITH_FEATURED_VIDEO_ID",
+    "title": "Mauritius Island Road Trip & Endemic Garden Drive",
+    "summary": "A full scenic drive across Mauritius paired with location notes and still photography."
+  },
+  "series": [
+    {
+      "id": "mauritius-2026",
+      "title": "Mauritius 2026",
+      "description": "Coastal drives, endemic gardens, and reef wildlife",
+      "videos": [
+        {
+          "youtubeId": "REPLACE_WITH_MAURITIUS_ID_1",
+          "title": "Northern Island & Mountain Timelapse Loop",
+          "date": "2026-12",
+          "notes": "Full windscreen timelapse loop through northern Mauritius."
+        },
+        {
+          "youtubeId": "REPLACE_WITH_MAURITIUS_ID_2",
+          "title": "Vallée d'Osterlog Endemic Garden Walk",
+          "date": "2026-12",
+          "notes": "Exploring native Mauritian plants and forest trails."
+        }
+      ]
+    },
+    {
+      "id": "poland-2026",
+      "title": "Poland & Tatra Mountains",
+      "description": "Winter valley walks and scenic mountain routes",
+      "videos": [
+        {
+          "youtubeId": "REPLACE_WITH_POLAND_ID_1",
+          "title": "Kościeliska Valley Winter Walk near Zakopane",
+          "date": "2026-02",
+          "notes": "Snow-covered valley trail in the Polish Tatras."
+        }
+      ]
+    },
+    {
+      "id": "uk-drives",
+      "title": "UK Drives & Days Out",
+      "description": "Norfolk coast, country roads, and local trips",
+      "videos": [
+        {
+          "youtubeId": "REPLACE_WITH_UK_ID_1",
+          "title": "North Norfolk Coastal Drive Timelapse",
+          "date": "2026-09",
+          "notes": "Morning coastal route across Norfolk."
+        }
+      ]
+    }
+  ],
+  "galleries": [
+    {
+      "id": "mauritius-stills",
+      "title": "Mauritius Coast & Nature Stills",
+      "description": "High-resolution photos alongside the road-trip videos.",
+      "photos": [
+        {
+          "src": "/logo-banner.jpg",
+          "caption": "Mauritius coastal vista — replace with your Mauritius photo path"
+        }
+      ]
+    }
+  ],
+  "about": {
+    "paragraphs": [
+      "Welcome to the Adventures of Ian hub — a dedicated home for my travel films, windscreen driving timelapses, and wildlife encounters.",
+      "Here you can browse full trips grouped by destination, read route notes, and view photo sets alongside the videos."
+    ],
+    "setup": [
+      "4K & 5.3K action cameras for windscreen driving timelapses",
+      "Compact stabilised camera and phone photography for trails and wildlife",
+      "Edited into full journey films and short highlights"
+    ],
+    "highlights": [
+      {
+        "title": "Driving Timelapses",
+        "detail": "Continuous route timelapses from UK country roads to mountain passes."
+      },
+      {
+        "title": "Travel & Nature",
+        "detail": "On-foot walks, coastal spots, and wildlife encounters."
+      },
+      {
+        "title": "Photo + Video Together",
+        "detail": "Every major trip pairs full videos with still photo galleries."
+      }
+    ]
+  },
+  "contact": {
+    "note": "Have a question about a route, camera mount, or trip featured on the channel? Reach out via YouTube or check out my second channel Norfolk Garden.",
+    "channels": [
+      {
+        "label": "YouTube Channel",
+        "detail": "Subscribe and leave a comment on the latest upload.",
+        "href": "https://www.youtube.com/@Adventures_of_Ian",
+        "actionLabel": "Visit @Adventures_of_Ian"
+      },
+      {
+        "label": "Norfolk Garden",
+        "detail": "My second channel covering garden projects and wildlife cameras.",
+        "href": "/c/norfolk-garden/index.html",
+        "actionLabel": "Open Norfolk Garden Hub"
+      }
+    ]
+  }
+}
