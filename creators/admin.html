@@ -63,6 +63,7 @@ function buildDeleteNasScript(a){
     "SLUG="+shQuote(slug),
     "NAME="+shQuote(name),
     "rm -rf \"$REPO/c/$SLUG\"",
+    "SLUG=\"$SLUG\" REPO=\"$REPO\" node -e 'const fs=require(\"fs\"),vm=require(\"vm\");const p=fs.existsSync(process.env.REPO+\"/creators.js\")?process.env.REPO+\"/creators.js\":process.env.REPO+\"/creators/creators.js\";let s=fs.readFileSync(p,\"utf8\");const m=s.match(/\\[[\\s\\S]*\\]/);if(m){const list=vm.runInNewContext(\"(\"+m[0]+\")\").filter(x=>x&&x.slug!==process.env.SLUG);fs.writeFileSync(p,s.slice(0,m.index)+JSON.stringify(list,null,2)+s.slice(m.index+m[0].length),\"utf8\")}'",
     "git -C \"$REPO\" add -A",
     "git -C \"$REPO\" commit -m \"Remove ${NAME} (${SLUG}) creator hub\" || true",
     "git -C \"$REPO\" pull --rebase origin main",
