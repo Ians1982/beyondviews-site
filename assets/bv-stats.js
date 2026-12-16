@@ -1,5 +1,5 @@
 (function () {
-  if (!/\/stats(\.html)?$/i.test(location.pathname) || window.__BV_STATS_LOADED__) return;
+  if (!/\/stats(\.html)?\/?$/i.test(location.pathname) || window.__BV_STATS_LOADED__) return;
   window.__BV_STATS_LOADED__ = true;
 
   var style = document.createElement("style");
@@ -36,13 +36,17 @@
     });
   }
 
-  function buildDashboard(data) {
-    var vids = Array.isArray(data && data.videos) ? data.videos : [];
-    if (!vids.length) return;
+  function hideTokenBox() {
+    document.querySelectorAll("main .section.card, main .card").forEach(function (el) {
+      if (el.querySelector("#creator-token-input") || el.querySelector("#unlock-stats-btn") || /Private Creator Stats/i.test(el.textContent || "")) {
+        el.style.display = "none";
+      }
+    });
+  }
 
-    // Clean up the offline token box wording so visitors see live channel analytics immediately
-    var oldCard = document.querySelector("main .section.card");
-    if (oldCard) oldCard.style.display = "none";
+  function buildDashboard(name, vids) {
+    if (!Array.isArray(vids) || !vids.length) return;
+    hideTokenBox();
 
     var totalViews = 0, topVid = vids[0], byYear = {};
     vids.forEach(function (v) {
@@ -73,7 +77,7 @@
         '<div class="bv-st-kpi"><div class="bv-st-kpi-lbl">Top Performing Film</div><div class="bv-st-kpi-val">' + fmt(topVid.views || topVid.viewCount || 0) + '</div><div class="bv-st-kpi-sub">' + esc(String(topVid.title || "Featured").slice(0, 38)) + '</div></div>',
       '</div>',
       '<div class="bv-st-grid">',
-        '<div class="bv-st-panel"><h3 class="bv-st-h">Top Performing Videos</h3><p class="bv-st-sub">Most-watched films in ' + esc(data.name || "this") + ' archive.</p>' +
+        '<div class="bv-st-panel"><h3 class="bv-st-h">Top Performing Videos</h3><p class="bv-st-sub">Most-watched films in ' + esc(name || "this") + ' archive.</p>' +
           sorted.map(function (v) {
             var vw = Number(v.views || v.viewCount || 0) || 0;
             var pct = Math.max(6, Math.round((vw / maxViews) * 100));
@@ -94,8 +98,22 @@
     else document.body.appendChild(wrap);
   }
 
-  fetch("creator.json", { cache: "no-cache" })
-    .then(function (r) { return r.json(); })
-    .then(buildDashboard)
-    .catch(function () {});
+  hideTokenBox();
+
+  fetch("./creator.json", { cache: "no-cache" })
+    .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+    .then(function (data) {
+      if (data && Array.isArray(data.videos) && data.videos.length) {
+        buildDashboard(data.name, data.videos);
+        return true;
+      }
+      return false;
+    })
+    .catch(function () { return false; })
+    .then(function (loaded) {
+      if (loaded) return;
+      var cd = window.CHANNEL_DATA || {};
+      var fallbackVids = Array.isArray(cd.videos) ? cd.videos : (Array.isArray(window.VIDEOS) ? window.VIDEOS : []);
+      if (fallbackVids.length) buildDashboard(cd.name || document.title, fallbackVids);
+    });
 })();
