@@ -1,43 +1,70 @@
-<!doctype html>
-<html lang="en-GB">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Videos | Beyond Views</title>
-  <link rel="stylesheet" href="/assets/css/creator-hub.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Videos — Adventures of Ian | Beyond Views</title>
+  <link rel="stylesheet" href="/assets/css/creator-hub.css" />
 </head>
-<body data-page="videos">
+<body data-creator="adventures-of-ian" data-page="videos">
   <div class="topbar">
     <div class="container">
-      <a class="brand-link" href="/">Beyond Views</a>
-      <span>Videos &amp; Series</span>
+      <a class="brand-link" href="/">← Beyond Views</a>
+      <a href="index.html">Adventures of Ian Hub</a>
     </div>
   </div>
 
   <header class="hero">
-    <img id="hub-banner" class="hero-banner" src="" alt="">
     <div class="container hero-body">
-      <img id="hub-avatar" class="hero-avatar" src="" alt="">
+      <img
+        class="hero-avatar"
+        src="/assets/logo-mark.svg"
+        alt="Adventures of Ian avatar"
+        onerror="this.style.display='none'"
+      />
       <div>
-        <h1 id="hub-name" class="hero-title">Videos</h1>
-        <p id="hub-tagline" class="hero-tagline"></p>
+        <h1 class="hero-title">Adventures of Ian — Videos</h1>
+        <p class="hero-tagline">
+          Travel films, windscreen driving timelapses, and outdoor walks.
+        </p>
       </div>
-      <div id="hub-actions" class="hero-actions"></div>
     </div>
   </header>
 
-  <nav class="hub-nav" aria-label="Creator navigation">
-    <div id="hub-nav" class="container"></div>
+  <nav class="hub-nav" aria-label="Creator Hub Navigation">
+    <div class="container">
+      <a href="index.html">Home</a>
+      <a class="active" href="videos.html">Videos</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
   </nav>
 
   <main class="container">
-    <div id="series-filters" class="filter-bar"></div>
-    <div id="videos-list"></div>
+    <section class="section">
+      <div class="section-header">
+        <h2>Videos &amp; Series</h2>
+      </div>
+      <div id="videos-container" class="grid-2">
+        <article class="card">
+          <span class="badge">Travel &amp; Timelapses</span>
+          <h3 style="margin: 0.6rem 0 0.35rem;">Full Catalogue &amp; Series</h3>
+          <p style="margin: 0 0 1rem; color: var(--muted);">
+            Browse the main Beyond Views video archive or return to the Adventures of Ian hub overview.
+          </p>
+          <div class="input-row">
+            <a class="btn btn-primary" href="/videos/">Open Main Video Archive</a>
+            <a class="btn" href="index.html">Back to Hub Home</a>
+          </div>
+        </article>
+      </div>
+    </section>
   </main>
 
   <footer>
     <div class="container">
-      <span id="footer-creator">Creator</span> &middot; Hosted on <a href="/">Beyond Views</a> &middot; <a href="/terms/">Privacy &amp; Terms</a>
+      Adventures of Ian · Hosted on <a href="/">Beyond Views</a> · <a href="/terms/">Privacy &amp; Terms</a>
     </div>
   </footer>
 
