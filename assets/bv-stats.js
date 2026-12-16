@@ -1,5 +1,5 @@
 (function () {
-  if (!/\/stats\.html$/i.test(location.pathname) || window.__BV_STATS_LOADED__) return;
+  if (!/\/stats(\.html)?$/i.test(location.pathname) || window.__BV_STATS_LOADED__) return;
   window.__BV_STATS_LOADED__ = true;
 
   var style = document.createElement("style");
@@ -36,20 +36,22 @@
     });
   }
 
-  function renderStats() {
-    var cd = window.CHANNEL_DATA || {};
-    var vids = Array.isArray(cd.videos) ? cd.videos : (Array.isArray(window.VIDEOS) ? window.VIDEOS : []);
+  function buildDashboard(data) {
+    var vids = Array.isArray(data && data.videos) ? data.videos : [];
     if (!vids.length) return;
 
-    var totalViews = 0, topVid = vids[0];
-    var byYear = {};
+    // Clean up the offline token box wording so visitors see live channel analytics immediately
+    var oldCard = document.querySelector("main .section.card");
+    if (oldCard) oldCard.style.display = "none";
+
+    var totalViews = 0, topVid = vids[0], byYear = {};
     vids.forEach(function (v) {
       var views = Number(v.views || v.viewCount || 0) || 0;
       totalViews += views;
       if (views > (Number(topVid.views || topVid.viewCount || 0) || 0)) topVid = v;
       var rawDate = String(v.publishedAt || v.date || v.uploaded || "");
       var ym = rawDate.match(/(20\d{2})/);
-      var yr = ym ? ym[1] : "Archive";
+      var yr = ym ? ym[1] : "Indexed";
       if (!byYear[yr]) byYear[yr] = { count: 0, views: 0 };
       byYear[yr].count += 1;
       byYear[yr].views += views;
@@ -71,7 +73,7 @@
         '<div class="bv-st-kpi"><div class="bv-st-kpi-lbl">Top Performing Film</div><div class="bv-st-kpi-val">' + fmt(topVid.views || topVid.viewCount || 0) + '</div><div class="bv-st-kpi-sub">' + esc(String(topVid.title || "Featured").slice(0, 38)) + '</div></div>',
       '</div>',
       '<div class="bv-st-grid">',
-        '<div class="bv-st-panel"><h3 class="bv-st-h">Top Performing Videos</h3><p class="bv-st-sub">Most-watched films in this creator archive.</p>' +
+        '<div class="bv-st-panel"><h3 class="bv-st-h">Top Performing Videos</h3><p class="bv-st-sub">Most-watched films in ' + esc(data.name || "this") + ' archive.</p>' +
           sorted.map(function (v) {
             var vw = Number(v.views || v.viewCount || 0) || 0;
             var pct = Math.max(6, Math.round((vw / maxViews) * 100));
@@ -79,7 +81,7 @@
             return '<div class="bv-st-row"><div class="bv-st-row-top"><a class="bv-st-row-title" href="' + url + '" target="_blank" rel="noopener">' + esc(v.title || "Video") + '</a><span class="bv-st-row-num">' + fmt(vw) + ' views</span></div><div class="bv-st-bar-bg"><div class="bv-st-bar" style="width:' + pct + '%"></div></div></div>';
           }).join("") +
         '</div>',
-        '<div class="bv-st-panel"><h3 class="bv-st-h">Archive Growth by Year</h3><p class="bv-st-sub">Evergreen visibility beyond the YouTube algorithm.</p><div class="bv-st-yr-grid">' +
+        '<div class="bv-st-panel"><h3 class="bv-st-h">Archive Growth & Coverage</h3><p class="bv-st-sub">Evergreen visibility beyond the YouTube algorithm.</p><div class="bv-st-yr-grid">' +
           Object.keys(byYear).sort().reverse().map(function (y) {
             return '<div class="bv-st-yr"><div class="bv-st-yr-y">' + esc(y) + '</div><div class="bv-st-yr-c">' + fmt(byYear[y].count) + ' videos</div><div class="bv-st-yr-v">' + fmt(byYear[y].views) + ' views</div></div>';
           }).join("") +
@@ -92,6 +94,8 @@
     else document.body.appendChild(wrap);
   }
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", renderStats);
-  else setTimeout(renderStats, 60);
+  fetch("creator.json", { cache: "no-cache" })
+    .then(function (r) { return r.json(); })
+    .then(buildDashboard)
+    .catch(function () {});
 })();
