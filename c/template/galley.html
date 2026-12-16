@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gallery — __NAME__ | Beyond Views</title>
+  <link rel="stylesheet" href="/assets/css/creator-hub.css" />
+</head>
+<body>
+  <nav class="topbar">
+    <a class="brand-link" href="../../">🧭 Beyond Views</a>
+    <div class="pills">
+      <a class="pill" href="../../creators/">All Creators</a>
+      <a class="pill" href="../../">Main Hub</a>
+      <a class="pill pill-yt" id="navYt" href="__YOUTUBE_URL__" target="_blank" rel="noopener noreferrer">▶ YouTube</a>
+    </div>
+  </nav>
+
+  <div class="wrap">
+    <section class="hero">
+      <div id="cHandle" style="font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase">__HANDLE__</div>
+      <h1 id="cName">__NAME__ — Gallery</h1>
+      <p id="cTag" style="color:var(--muted);margin:0">__TAGLINE__</p>
+    </section>
+
+    <nav class="subnav" aria-label="Creator Sections">
+      <a class="tab-link" href="index.html">Home</a>
+      <a class="tab-link" href="videos.html">Videos</a>
+      <a class="tab-link active" href="gallery.html">Gallery</a>
+      <a class="tab-link" href="about.html">About</a>
+      <a class="tab-link" href="contact.html">Contact</a>
+    </nav>
+
+    <div class="grid-cards">
+      <article class="panel">
+        <h3>Beyond Views Photo Galleries</h3>
+        <p>Browse published photo collections across Beyond Views.</p>
+        <a class="btn-link" href="../../galleries/">Browse All Galleries →</a>
+      </article>
+      <article class="panel">
+        <h3>Video Archive</h3>
+        <p>Explore the full video catalogue for <span id="galInlineName">__NAME__</span>.</p>
+        <a class="btn-link" href="videos.html">Browse Videos →</a>
+      </article>
+    </div>
+
+    <footer class="footer">
+      <span id="footName">__NAME__</span> · Hosted on <a href="../../">Beyond Views</a> · <a href="../../terms/">Privacy &amp; Terms</a>
+    </footer>
+  </div>
+
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      var c = window.CREATOR_CONFIG || {};
+      var name = c.name || "__NAME__";
+      document.title = "Gallery — " + name + " | Beyond Views";
+      if (c.handle) document.getElementById("cHandle").textContent = c.handle;
+      document.getElementById("cName").textContent = name + " — Gallery";
+      if (c.tagline) document.getElementById("cTag").textContent = c.tagline;
+      document.getElementById("galInlineName").textContent = name;
+      document.getElementById("footName").textContent = name;
+      if (c.youtubeUrl) document.getElementById("navYt").href = c.youtubeUrl;
+    })();
+  </script>
+</body>
+</html>
