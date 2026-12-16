@@ -35,16 +35,7 @@
     });
   }
 
-  function extractVideos(obj) {
-    if (!obj) return [];
-    if (Array.isArray(obj)) return obj;
-    var keys = ["videos", "items", "archive", "recentVideos", "featuredVideos", "allVideos"];
-    for (var i = 0; i < keys.length; i++) {
-      if (Array.isArray(obj[keys[i]]) && obj[keys[i]].length) return obj[keys[i]];
-    }
-    return [];
-  }
-
+  var creatorName = "";
   function hideTokenBox() {
     document.querySelectorAll("main .section.card, main .card").forEach(function (el) {
       if (el.querySelector("#creator-token-input") || el.querySelector("#unlock-stats-btn") || /Private Creator Stats/i.test(el.textContent || "")) {
@@ -53,21 +44,22 @@
     });
   }
 
-  function renderDashboard(name, vids) {
-    if (!vids.length || document.querySelector(".bv-st-wrap")) return;
+  function renderIfReady() {
+    var vids = Array.isArray(window.VIDEOS) ? window.VIDEOS : (window.CHANNEL_DATA && Array.isArray(window.CHANNEL_DATA.videos) ? window.CHANNEL_DATA.videos : []);
+    if (!vids.length || document.querySelector(".bv-st-wrap")) return false;
     hideTokenBox();
 
-    var totalViews = 0, topVid = vids[0], byYear = {};
+    var totalViews = 0, topVid = vids[0], byGroup = {};
     vids.forEach(function (v) {
       var views = Number(v.views || v.viewCount || v.plays || 0) || 0;
       totalViews += views;
       if (views > (Number(topVid.views || topVid.viewCount || topVid.plays || 0) || 0)) topVid = v;
-      var rawDate = String(v.publishedAt || v.date || v.uploaded || v.year || "");
-      var ym = rawDate.match(/(20\d{2})/);
-      var yr = ym ? ym[1] : "Indexed";
-      if (!byYear[yr]) byYear[yr] = { count: 0, views: 0 };
-      byYear[yr].count += 1;
-      byYear[yr].views += views;
+      var raw = String(v.publishedAt || v.date || v.uploaded || v.published || "");
+      var ym = raw.match(/(20\d{2})/);
+      var grp = ym ? ym[1] : (v.short ? "Shorts" : "Archive");
+      if (!byGroup[grp]) byGroup[grp] = { count: 0, views: 0 };
+      byGroup[grp].count += 1;
+      byGroup[grp].views += views;
     });
 
     var avgViews = Math.round(totalViews / vids.length);
@@ -86,7 +78,7 @@
         '<div class="bv-st-kpi"><div class="bv-st-kpi-lbl">Top Performing Film</div><div class="bv-st-kpi-val">' + fmt(topVid.views || topVid.viewCount || topVid.plays || 0) + '</div><div class="bv-st-kpi-sub">' + esc(String(topVid.title || "Featured").slice(0, 38)) + '</div></div>',
       '</div>',
       '<div class="bv-st-grid">',
-        '<div class="bv-st-panel"><h3 class="bv-st-h">Top Performing Videos</h3><p class="bv-st-sub">Most-watched films in ' + esc(name || "this") + ' archive.</p>' +
+        '<div class="bv-st-panel"><h3 class="bv-st-h">Top Performing Videos</h3><p class="bv-st-sub">Most-watched films in ' + esc(creatorName || "this") + ' archive.</p>' +
           sorted.map(function (v) {
             var vw = Number(v.views || v.viewCount || v.plays || 0) || 0;
             var pct = Math.max(6, Math.round((vw / maxViews) * 100));
@@ -94,9 +86,9 @@
             return '<div class="bv-st-row"><div class="bv-st-row-top"><a class="bv-st-row-title" href="' + url + '" target="_blank" rel="noopener">' + esc(v.title || "Video") + '</a><span class="bv-st-row-num">' + fmt(vw) + ' views</span></div><div class="bv-st-bar-bg"><div class="bv-st-bar" style="width:' + pct + '%"></div></div></div>';
           }).join("") +
         '</div>',
-        '<div class="bv-st-panel"><h3 class="bv-st-h">Archive Growth & Coverage</h3><p class="bv-st-sub">Evergreen visibility beyond the YouTube algorithm.</p><div class="bv-st-yr-grid">' +
-          Object.keys(byYear).sort().reverse().map(function (y) {
-            return '<div class="bv-st-yr"><div class="bv-st-yr-y">' + esc(y) + '</div><div class="bv-st-yr-c">' + fmt(byYear[y].count) + ' videos</div><div class="bv-st-yr-v">' + fmt(byYear[y].views) + ' views</div></div>';
+        '<div class="bv-st-panel"><h3 class="bv-st-h">Archive Breakdown</h3><p class="bv-st-sub">Evergreen visibility beyond the YouTube algorithm.</p><div class="bv-st-yr-grid">' +
+          Object.keys(byGroup).sort().reverse().map(function (g) {
+            return '<div class="bv-st-yr"><div class="bv-st-yr-y">' + esc(g) + '</div><div class="bv-st-yr-c">' + fmt(byGroup[g].count) + ' videos</div><div class="bv-st-yr-v">' + fmt(byGroup[g].views) + ' views</div></div>';
           }).join("") +
         '</div></div>',
       '</div>'
@@ -105,22 +97,18 @@
     var anchor = document.querySelector("#bv-explore-creators") || document.querySelector("footer") || document.querySelector(".bv-build-stamp");
     if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(wrap, anchor);
     else document.body.appendChild(wrap);
+    return true;
   }
 
   hideTokenBox();
+  fetch("./creator.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) {
+    if (d && d.name) { creatorName = d.name; document.title = d.name + " — Channel Stats | Beyond Views"; }
+  }).catch(function () {});
 
-  fetch("./creator.json", { cache: "no-cache" })
-    .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-    .then(function (data) {
-      var vids = extractVideos(data);
-      if (vids.length) { renderDashboard(data.name, vids); return; }
-      var s = document.createElement("script");
-      s.src = "./data.js";
-      s.onload = function () {
-        var dv = extractVideos(window.CHANNEL_DATA) || extractVideos(window.VIDEOS) || [];
-        renderDashboard((data && data.name) || document.title, dv);
-      };
-      document.body.appendChild(s);
-    })
-    .catch(function () {});
+  if (!renderIfReady()) {
+    var ds = document.createElement("script");
+    ds.src = "./data.js";
+    ds.onload = renderIfReady;
+    document.head.appendChild(ds);
+  }
 })();
