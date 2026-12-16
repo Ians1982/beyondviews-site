@@ -112,3 +112,12 @@
     document.head.appendChild(ds);
   }
 })();
+(function () {
+  function fixZeroViews() {
+    document.querySelectorAll(".bv-st-yr-v").forEach(function (el) {
+      if ((el.textContent || "").trim() === "0 views") el.textContent = "Short-form clips";
+    });
+  }
+  setTimeout(fixZeroViews, 150);
+  setTimeout(fixZeroViews, 700);
+})();
