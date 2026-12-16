@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Videos — Adventures of Ian | Beyond Views</title>
+  <title>Videos — __NAME__ | Beyond Views</title>
   <link rel="stylesheet" href="/assets/css/creator-hub.css" />
 </head>
 <body>
@@ -12,16 +12,16 @@
     <div class="pills">
       <a class="pill" href="../../creators/">All Creators</a>
       <a class="pill" href="../../">Main Hub</a>
-      <a class="pill pill-yt" id="navYt" href="#" target="_blank" rel="noopener noreferrer">▶ YouTube</a>
+      <a class="pill pill-yt" id="navYt" href="__YOUTUBE_URL__" target="_blank" rel="noopener noreferrer">▶ YouTube</a>
     </div>
   </nav>
 
   <div class="wrap">
     <section class="hero">
-      <div id="cHandle" style="font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase"></div>
-      <h1 id="cName">Adventures of Ian</h1>
-      <p id="cTag" style="color:var(--muted);margin:0 0 12px"></p>
-      <a class="pill pill-yt" id="subBtn" href="#" target="_blank" rel="noopener noreferrer">+ Subscribe on YouTube</a>
+      <div id="cHandle" style="font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase">__HANDLE__</div>
+      <h1 id="cName">__NAME__</h1>
+      <p id="cTag" style="color:var(--muted);margin:0 0 12px">__TAGLINE__</p>
+      <a class="pill pill-yt" id="subBtn" href="__SUBSCRIBE_URL__" target="_blank" rel="noopener noreferrer">+ Subscribe on YouTube</a>
     </section>
 
     <nav class="subnav" aria-label="Creator Sections">
@@ -43,7 +43,7 @@
     <div class="videos" id="vids"></div>
 
     <footer class="footer">
-      Adventures of Ian · Hosted on <a href="../../">Beyond Views</a> · <a href="../../terms/">Privacy &amp; Terms</a>
+      <span id="footName">__NAME__</span> · Hosted on <a href="../../">Beyond Views</a> · <a href="../../terms/">Privacy &amp; Terms</a>
     </footer>
   </div>
 
@@ -54,20 +54,30 @@
       var c = window.CREATOR_CONFIG || {};
       var v0 = window.VIDEOS || [];
       var p0 = window.PLAYLISTS || [];
+      var name = c.name || "__NAME__";
       function isoDate(s) { return /^\d{4}-\d{2}-\d{2}/.test(String(s || "")); }
+      function parseDurationSeconds(len) {
+        var parts = String(len || "").trim().split(":").map(Number);
+        if (!parts.length || parts.some(isNaN)) return null;
+        return parts.reduce(function (acc, n) { return acc * 60 + n; }, 0);
+      }
       var v = v0.map(function (x, i) {
         var pl = x.pl || (x.playlist ? [x.playlist] : []);
-        return { id: x.id, t: x.t || x.title || "", d: x.d || x.published || "", len: x.len || "", short: x.short === true || x.type === "short", views: x.views || 0, pl: pl, url: x.url || "", _i: i };
+        var u = String(x.url || "");
+        var secs = parseDurationSeconds(x.len);
+        var isShort = x.short === true || x.type === "short" || /\/shorts\//i.test(u) || (secs !== null && secs > 0 && secs <= 60);
+        return { id: x.id, t: x.t || x.title || "", d: x.d || x.published || "", len: x.len || "", short: isShort, views: x.views || 0, pl: pl, url: x.url || "", _i: i };
       });
       var p = p0.map(function (x) { return typeof x === "string" ? { t: x } : x; });
       function cmpNew(a, b) { return isoDate(a.d) && isoDate(b.d) ? String(b.d).localeCompare(String(a.d)) : a._i - b._i; }
 
-      document.title = "Videos — " + (c.name || "Adventures of Ian") + " | Beyond Views";
+      document.title = "Videos — " + name + " | Beyond Views";
       document.getElementById("cHandle").textContent = c.handle || "";
-      document.getElementById("cName").textContent = c.name || "Adventures of Ian";
+      document.getElementById("cName").textContent = name;
       document.getElementById("cTag").textContent = c.tagline || "";
-      document.getElementById("navYt").href = c.youtubeUrl || "#";
-      document.getElementById("subBtn").href = c.subscribeUrl || c.youtubeUrl || "#";
+      document.getElementById("footName").textContent = name;
+      if (c.youtubeUrl) document.getElementById("navYt").href = c.youtubeUrl;
+      if (c.subscribeUrl || c.youtubeUrl) document.getElementById("subBtn").href = c.subscribeUrl || c.youtubeUrl;
 
       var pe = document.getElementById("pl");
       p.forEach(function (x) {
