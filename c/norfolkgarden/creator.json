@@ -1,0 +1,107 @@
+{
+  "slug": "norfolk-garden",
+  "name": "Norfolk Garden",
+  "tagline": "Seasonal garden transformations, wildflower plots, and garden wildlife cameras in Norfolk.",
+  "banner": "/logo-banner.jpg",
+  "avatar": "/assets/ian-portrait.jpg",
+  "socials": {
+    "youtube": "https://www.youtube.com/@Norfolk_Garden",
+    "secondChannel": "/c/adventures-of-ian/index.html",
+    "secondChannelLabel": "Adventures of Ian Hub"
+  },
+  "nav": [
+    { "id": "home", "label": "Home", "href": "index.html" },
+    { "id": "videos", "label": "Videos", "href": "videos.html" },
+    { "id": "gallery", "label": "Gallery", "href": "gallery.html" },
+    { "id": "about", "label": "About", "href": "about.html" },
+    { "id": "contact", "label": "Contact", "href": "contact.html" }
+  ],
+  "featuredVideo": {
+    "youtubeId": "_JjR65tcFM4",
+    "title": "Front Garden Timelapse & Bird Feeder Update",
+    "summary": "Seasonal garden growth and highlights from the dedicated bird feeder and wildlife cameras."
+  },
+  "series": [
+    {
+      "id": "garden-timelapses",
+      "title": "Seasonal Garden Timelapses",
+      "description": "Long-term progress across beds, greenhouse, and wildflower patches",
+      "videos": [
+        {
+          "youtubeId": "_JjR65tcFM4",
+          "title": "Front Garden Timelapse & Bird Feeder Cam Update",
+          "date": "2026-03",
+          "notes": "Tracking spring growth and daily bird activity in the Norfolk garden."
+        }
+      ]
+    },
+    {
+      "id": "wildlife-cams",
+      "title": "Garden Wildlife & Birdsong",
+      "description": "Daylight birdsong highlights and night wildlife visits",
+      "videos": [
+        {
+          "youtubeId": "REPLACE_WITH_WILDLIFE_ID_1",
+          "title": "Morning Birdsong & Feeder Visitors in Norfolk",
+          "date": "2026-05",
+          "notes": "Daylight garden camera highlights."
+        }
+      ]
+    }
+  ],
+  "galleries": [
+    {
+      "id": "garden-projects",
+      "title": "Garden Projects & Wildlife Stills",
+      "description": "Snapshots of planting beds, wildflower progress, and garden visitors.",
+      "photos": [
+        {
+          "src": "/logo-banner.jpg",
+          "caption": "Norfolk garden seasonal progress — replace with your garden photo path"
+        }
+      ]
+    }
+  ],
+  "about": {
+    "paragraphs": [
+      "Norfolk Garden documents hands-on garden projects, seasonal planting timelapses, and the birds and hedgehogs visiting our garden in Norfolk.",
+      "Alongside YouTube uploads, this hub groups seasonal updates and before-and-after garden photos in one easy-to-browse place."
+    ],
+    "setup": [
+      "Weatherproof outdoor cameras covering the garden and feeding areas",
+      "Time-lapse capture for multi-week plant and wildflower growth",
+      "Daylight wildlife and birdsong livestreams"
+    ],
+    "highlights": [
+      {
+        "title": "Seasonal Timelapses",
+        "detail": "Watching bare soil turn into wildflowers and productive beds."
+      },
+      {
+        "title": "Garden Wildlife",
+        "detail": "Regular garden birds and night-time wildlife visitors."
+      },
+      {
+        "title": "DIY Garden Builds",
+        "detail": "Raised beds, protective frames, and practical garden setups."
+      }
+    ]
+  },
+  "contact": {
+    "note": "Follow along with our seasonal garden updates on YouTube or explore travel videos over on Adventures of Ian.",
+    "channels": [
+      {
+        "label": "Norfolk Garden on YouTube",
+        "detail": "Watch seasonal updates and daylight wildlife highlights.",
+        "href": "https://www.youtube.com/@Norfolk_Garden",
+        "actionLabel": "Visit @Norfolk_Garden"
+      },
+      {
+        "label": "Adventures of Ian",
+        "detail": "Travel films, driving timelapses, and days out.",
+        "href": "/c/adventures-of-ian/index.html",
+        "actionLabel": "Open Adventures of Ian Hub"
+      }
+    ]
+  }
+}
