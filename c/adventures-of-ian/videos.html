@@ -1,73 +1,105 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Videos — Adventures of Ian | Beyond Views</title>
   <link rel="stylesheet" href="/assets/css/creator-hub.css" />
 </head>
-<body data-creator="adventures-of-ian" data-page="videos">
-  <div class="topbar">
-    <div class="container">
-      <a class="brand-link" href="/">← Beyond Views</a>
-      <a href="index.html">Adventures of Ian Hub</a>
-    </div>
-  </div>
-
-  <header class="hero">
-    <div class="container hero-body">
-      <img
-        class="hero-avatar"
-        src="/assets/logo-mark.svg"
-        alt="Adventures of Ian avatar"
-        onerror="this.style.display='none'"
-      />
-      <div>
-        <h1 class="hero-title">Adventures of Ian — Videos</h1>
-        <p class="hero-tagline">
-          Travel films, windscreen driving timelapses, and outdoor walks.
-        </p>
-      </div>
-    </div>
-  </header>
-
-  <nav class="hub-nav" aria-label="Creator Hub Navigation">
-    <div class="container">
-      <a href="index.html">Home</a>
-      <a class="active" href="videos.html">Videos</a>
-      <a href="gallery.html">Gallery</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
+<body>
+  <nav class="topbar">
+    <a class="brand-link" href="../../">🧭 Beyond Views</a>
+    <div class="pills">
+      <a class="pill" href="../../creators/">All Creators</a>
+      <a class="pill" href="../../">Main Hub</a>
+      <a class="pill pill-yt" id="navYt" href="#" target="_blank" rel="noopener noreferrer">▶ YouTube</a>
     </div>
   </nav>
 
-  <main class="container">
-    <section class="section">
-      <div class="section-header">
-        <h2>Videos &amp; Series</h2>
-      </div>
-      <div id="videos-container" class="grid-2">
-        <article class="card">
-          <span class="badge">Travel &amp; Timelapses</span>
-          <h3 style="margin: 0.6rem 0 0.35rem;">Full Catalogue &amp; Series</h3>
-          <p style="margin: 0 0 1rem; color: var(--muted);">
-            Browse the main Beyond Views video archive or return to the Adventures of Ian hub overview.
-          </p>
-          <div class="input-row">
-            <a class="btn btn-primary" href="/videos/">Open Main Video Archive</a>
-            <a class="btn" href="index.html">Back to Hub Home</a>
-          </div>
-        </article>
-      </div>
+  <div class="wrap">
+    <section class="hero">
+      <div id="cHandle" style="font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase"></div>
+      <h1 id="cName">Adventures of Ian</h1>
+      <p id="cTag" style="color:var(--muted);margin:0 0 12px"></p>
+      <a class="pill pill-yt" id="subBtn" href="#" target="_blank" rel="noopener noreferrer">+ Subscribe on YouTube</a>
     </section>
-  </main>
 
-  <footer>
-    <div class="container">
-      Adventures of Ian · Hosted on <a href="/">Beyond Views</a> · <a href="/terms/">Privacy &amp; Terms</a>
+    <nav class="subnav" aria-label="Creator Sections">
+      <a class="tab-link" href="index.html">Home</a>
+      <a class="tab-link active" href="videos.html">Videos</a>
+      <a class="tab-link" href="gallery.html">Gallery</a>
+      <a class="tab-link" href="about.html">About</a>
+      <a class="tab-link" href="contact.html">Contact</a>
+    </nav>
+
+    <div class="controls">
+      <label>Search<input id="q" type="search" placeholder="Search titles…"></label>
+      <label>Playlist<select id="pl"><option value="">All playlists</option></select></label>
+      <label>Type<select id="tp"><option value="">All</option><option value="video">Videos</option><option value="short">Shorts</option></select></label>
+      <label>Sort<select id="so"><option value="new">Newest</option><option value="old">Oldest</option><option value="views">Most viewed</option></select></label>
     </div>
-  </footer>
 
-  <script src="/assets/js/creator-hub.js" defer></script>
+    <div id="cnt" style="font-size:.86rem;color:var(--muted);margin-bottom:12px"></div>
+    <div class="videos" id="vids"></div>
+
+    <footer class="footer">
+      Adventures of Ian · Hosted on <a href="../../">Beyond Views</a> · <a href="../../terms/">Privacy &amp; Terms</a>
+    </footer>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="data.js"></script>
+  <script>
+    (function () {
+      var c = window.CREATOR_CONFIG || {};
+      var v0 = window.VIDEOS || [];
+      var p0 = window.PLAYLISTS || [];
+      function isoDate(s) { return /^\d{4}-\d{2}-\d{2}/.test(String(s || "")); }
+      var v = v0.map(function (x, i) {
+        var pl = x.pl || (x.playlist ? [x.playlist] : []);
+        return { id: x.id, t: x.t || x.title || "", d: x.d || x.published || "", len: x.len || "", short: x.short === true || x.type === "short", views: x.views || 0, pl: pl, url: x.url || "", _i: i };
+      });
+      var p = p0.map(function (x) { return typeof x === "string" ? { t: x } : x; });
+      function cmpNew(a, b) { return isoDate(a.d) && isoDate(b.d) ? String(b.d).localeCompare(String(a.d)) : a._i - b._i; }
+
+      document.title = "Videos — " + (c.name || "Adventures of Ian") + " | Beyond Views";
+      document.getElementById("cHandle").textContent = c.handle || "";
+      document.getElementById("cName").textContent = c.name || "Adventures of Ian";
+      document.getElementById("cTag").textContent = c.tagline || "";
+      document.getElementById("navYt").href = c.youtubeUrl || "#";
+      document.getElementById("subBtn").href = c.subscribeUrl || c.youtubeUrl || "#";
+
+      var pe = document.getElementById("pl");
+      p.forEach(function (x) {
+        var o = document.createElement("option");
+        o.value = x.t;
+        o.textContent = x.t;
+        pe.appendChild(o);
+      });
+
+      var qe = document.getElementById("q"), te = document.getElementById("tp"), se = document.getElementById("so"), ve = document.getElementById("vids"), ce = document.getElementById("cnt");
+      function e(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+      function r() {
+        var q = qe.value.trim().toLowerCase(), pl = pe.value, tp = te.value, so = se.value;
+        var l = v.filter(function (x) {
+          if (q && (x.t || "").toLowerCase().indexOf(q) === -1) return false;
+          if (pl && (!x.pl || x.pl.indexOf(pl) === -1)) return false;
+          if (tp === "short" && !x.short) return false;
+          if (tp === "video" && x.short) return false;
+          return true;
+        }).slice();
+        if (so === "new") l.sort(cmpNew);
+        if (so === "old") l.sort(function (a, b) { return cmpNew(b, a); });
+        if (so === "views") l.sort(function (a, b) { return (b.views || 0) - (a.views || 0); });
+        ce.textContent = "Showing " + l.length + " of " + v.length + " videos";
+        ve.innerHTML = l.map(function (x) {
+          var u = e(x.url || ("https://www.youtube.com/watch?v=" + x.id));
+          return '<article class="vid"><a class="thumb" href="' + u + '" target="_blank" rel="noopener noreferrer"><img src="https://i.ytimg.com/vi/' + e(x.id) + '/hqdefault.jpg" alt="' + e(x.t) + '" loading="lazy">' + (x.len ? '<span class="dur">' + e(x.len) + '</span>' : '') + '</a><div class="vbody"><a class="vtitle" href="' + u + '" target="_blank" rel="noopener noreferrer">' + e(x.t) + '</a><div class="meta"><span>' + e(x.d || "") + '</span><span>' + Number(x.views || 0).toLocaleString("en-GB") + ' views</span></div></div></article>';
+        }).join("");
+      }
+      [qe, pe, te, se].forEach(function (x) { x.addEventListener("input", r); x.addEventListener("change", r); });
+      r();
+    })();
+  </script>
 </body>
 </html>
