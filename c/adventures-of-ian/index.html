@@ -1,112 +1,103 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Adventures of Ian — Creator Hub | Beyond Views</title>
   <link rel="stylesheet" href="/assets/css/creator-hub.css" />
 </head>
-<body data-creator="adventures-of-ian" data-page="home">
-  <div class="topbar">
-    <div class="container">
-      <a class="brand-link" href="/">← Beyond Views</a>
-      <a href="/creators/">All Creators</a>
-    </div>
-  </div>
-
-  <header class="hero">
-    <div class="container hero-body">
-      <img
-        class="hero-avatar"
-        src="/assets/logo-mark.svg"
-        alt="Adventures of Ian avatar"
-        onerror="this.style.display='none'"
-      />
-      <div>
-        <h1 class="hero-title">Adventures of Ian</h1>
-        <p class="hero-tagline">
-          Scenic driving timelapses, international travel, coastal walks, and wildlife across Beyond Views.
-        </p>
-      </div>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="videos.html">Browse Videos</a>
-        <a class="btn" href="gallery.html">Photo Gallery</a>
-        <a class="btn" href="contact.html">Contact</a>
-      </div>
-    </div>
-  </header>
-
-  <nav class="hub-nav" aria-label="Creator Hub Navigation">
-    <div class="container">
-      <a class="active" href="index.html">Home</a>
-      <a href="videos.html">Videos</a>
-      <a href="gallery.html">Gallery</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
+<body>
+  <nav class="topbar">
+    <a class="brand-link" href="../../">🧭 Beyond Views</a>
+    <div class="pills">
+      <a class="pill" href="../../creators/">All Creators</a>
+      <a class="pill" href="../../">Main Hub</a>
+      <a class="pill pill-yt" id="navYt" href="#" target="_blank" rel="noopener noreferrer">▶ YouTube</a>
     </div>
   </nav>
 
-  <main class="container">
-    <section class="section">
-      <div class="section-header">
-        <h2>Featured Watch</h2>
-        <a href="videos.html">View all videos →</a>
-      </div>
-      <div class="card" id="featured-watch">
-        <span class="badge">Featured Hub</span>
-        <h3 style="margin: 0.6rem 0 0.4rem;">Adventures of Ian Channel Archive</h3>
-        <p style="margin: 0 0 1rem; color: var(--muted);">
-          Explore full series, route timelapses, and trip highlights organized across dedicated hub pages.
-        </p>
-        <div class="input-row">
-          <a class="btn btn-primary" href="videos.html">Open Video Series</a>
-          <a class="btn" href="gallery.html">Open Photo Gallery</a>
-          <a class="btn" href="about.html">About the Channel</a>
-        </div>
+  <div class="wrap">
+    <section class="hero">
+      <div id="cHandle" style="font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase"></div>
+      <h1 id="cName">Adventures of Ian</h1>
+      <p id="cTag" style="color:var(--muted);margin:0 0 12px"></p>
+      <div class="pills">
+        <a class="pill pill-yt" id="subBtn" href="#" target="_blank" rel="noopener noreferrer">+ Subscribe on YouTube</a>
+        <a class="pill" href="videos.html">Browse Full Archive</a>
+        <a class="pill" href="gallery.html">Photo Gallery</a>
       </div>
     </section>
 
-    <section class="section">
-      <div class="section-header">
-        <h2>Explore Creator Hub Sections</h2>
-      </div>
-      <div class="grid-3">
-        <article class="card">
-          <span class="badge">Videos</span>
-          <h3 style="margin: 0.6rem 0 0.35rem;">Series &amp; Films</h3>
-          <p style="margin: 0 0 1rem; color: var(--muted);">
-            Driving timelapses, travel journeys, and outdoor walks grouped by destination and series.
-          </p>
-          <a class="btn" href="videos.html">Go to Videos →</a>
-        </article>
+    <nav class="subnav" aria-label="Creator Sections">
+      <a class="tab-link active" href="index.html">Home</a>
+      <a class="tab-link" href="videos.html">Videos</a>
+      <a class="tab-link" href="gallery.html">Gallery</a>
+      <a class="tab-link" href="about.html">About</a>
+      <a class="tab-link" href="contact.html">Contact</a>
+    </nav>
 
-        <article class="card">
-          <span class="badge">Gallery</span>
-          <h3 style="margin: 0.6rem 0 0.35rem;">Trip &amp; Nature Stills</h3>
-          <p style="margin: 0 0 1rem; color: var(--muted);">
-            Still photography from road trips, coastlines, mountains, and wildlife outings.
-          </p>
-          <a class="btn" href="gallery.html">Go to Gallery →</a>
-        </article>
-
-        <article class="card">
-          <span class="badge">About &amp; Contact</span>
-          <h3 style="margin: 0.6rem 0 0.35rem;">Channel Story &amp; Links</h3>
-          <p style="margin: 0 0 1rem; color: var(--muted);">
-            Learn how films are captured and edited, or get in touch via the hub contact page.
-          </p>
-          <a class="btn" href="about.html">About Channel →</a>
-        </article>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container">
-      Adventures of Ian · Hosted on <a href="/">Beyond Views</a> · <a href="/terms/">Privacy &amp; Terms</a>
+    <div class="section-head">
+      <h2>Latest &amp; Featured Videos</h2>
+      <a href="videos.html">View all videos →</a>
     </div>
-  </footer>
+    <div class="videos" id="homeVids"></div>
 
-  <script src="/assets/js/creator-hub.js" defer></script>
+    <div class="section-head">
+      <h2>Explore Hub Pages</h2>
+    </div>
+    <div class="grid-cards">
+      <article class="panel">
+        <h3>Photo Gallery</h3>
+        <p>Browse trip stills and curated photo collections on Beyond Views.</p>
+        <a class="btn-link" href="gallery.html">Open Gallery →</a>
+      </article>
+      <article class="panel">
+        <h3>About &amp; Contact</h3>
+        <p>Read about Adventures of Ian, travel series, and channel links.</p>
+        <a class="btn-link" href="about.html">About Channel →</a>
+      </article>
+    </div>
+
+    <footer class="footer">
+      Adventures of Ian · Hosted on <a href="../../">Beyond Views</a> · <a href="../../terms/">Privacy &amp; Terms</a>
+    </footer>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="data.js"></script>
+  <script>
+    (function () {
+      var c = window.CREATOR_CONFIG || {};
+      var v = window.VIDEOS || [];
+      document.title = (c.name || "Adventures of Ian") + " — Creator Hub | Beyond Views";
+      document.getElementById("cHandle").textContent = c.handle || "@Adventures_of_Ian";
+      document.getElementById("cName").textContent = c.name || "Adventures of Ian";
+      document.getElementById("cTag").textContent = c.tagline || "";
+      document.getElementById("navYt").href = c.youtubeUrl || "https://www.youtube.com/@Adventures_of_Ian";
+      document.getElementById("subBtn").href = c.subscribeUrl || c.youtubeUrl || "https://www.youtube.com/@Adventures_of_Ian";
+
+      function esc(s) {
+        return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      var wrap = document.getElementById("homeVids");
+      wrap.innerHTML = v.slice(0, 8).map(function (x) {
+        var id = x.id || "";
+        var title = x.title || x.t || "Untitled";
+        var pub = x.published || x.d || "";
+        var views = Number(x.views || 0).toLocaleString("en-GB");
+        var url = "https://www.youtube.com/watch?v=" + encodeURIComponent(id);
+        return '<article class="vid">' +
+          '<a class="thumb" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' +
+          '<img src="https://i.ytimg.com/vi/' + esc(id) + '/hqdefault.jpg" alt="' + esc(title) + '" loading="lazy">' +
+          (x.len ? '<span class="dur">' + esc(x.len) + '</span>' : '') +
+          '</a>' +
+          '<div class="vbody">' +
+          '<a class="vtitle" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(title) + '</a>' +
+          '<div class="meta"><span>' + esc(pub) + '</span><span>' + views + ' views</span></div>' +
+          '</div></article>';
+      }).join("");
+    })();
+  </script>
 </body>
 </html>
