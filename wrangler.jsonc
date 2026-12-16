@@ -3,5 +3,11 @@
   "compatibility_date": "2026-12-08",
   "assets": {
     "directory": "."
-  }
+  },
+  "kv_namespaces": [
+    {
+      "binding": "BV_STATS",
+      "id": "fd3009e0b13040819eff6f0251230a2e"
+    }
+  ]
 }
