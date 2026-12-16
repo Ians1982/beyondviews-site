@@ -1,64 +1,109 @@
-<!doctype html>
-<html lang="en-GB">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Creator Hub | Beyond Views</title>
-  <link rel="stylesheet" href="/assets/css/creator-hub.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adventures of Ian — Creator Hub | Beyond Views</title>
+  <link rel="stylesheet" href="/assets/css/creator-hub.css" />
 </head>
-<body data-page="home">
+<body data-creator="adventures-of-ian" data-page="home">
   <div class="topbar">
     <div class="container">
-      <a class="brand-link" href="/">Beyond Views</a>
-      <span>Creator Hub</span>
+      <a class="brand-link" href="/">← Beyond Views</a>
+      <a href="/creators/">All Creators</a>
     </div>
   </div>
 
   <header class="hero">
-    <img id="hub-banner" class="hero-banner" src="" alt="">
     <div class="container hero-body">
-      <img id="hub-avatar" class="hero-avatar" src="" alt="">
+      <img
+        class="hero-avatar"
+        src="/assets/logo-mark.svg"
+        alt="Adventures of Ian avatar"
+        onerror="this.style.display='none'"
+      />
       <div>
-        <h1 id="hub-name" class="hero-title">Loading...</h1>
-        <p id="hub-tagline" class="hero-tagline"></p>
+        <h1 class="hero-title">Adventures of Ian</h1>
+        <p class="hero-tagline">
+          Scenic driving timelapses, international travel, coastal walks, and wildlife across Beyond Views.
+        </p>
       </div>
-      <div id="hub-actions" class="hero-actions"></div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="videos.html">Browse Videos</a>
+        <a class="btn" href="gallery.html">Photo Gallery</a>
+        <a class="btn" href="contact.html">Contact</a>
+      </div>
     </div>
   </header>
 
-  <nav class="hub-nav" aria-label="Creator navigation">
-    <div id="hub-nav" class="container"></div>
+  <nav class="hub-nav" aria-label="Creator Hub Navigation">
+    <div class="container">
+      <a class="active" href="index.html">Home</a>
+      <a href="videos.html">Videos</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
   </nav>
 
   <main class="container">
     <section class="section">
       <div class="section-header">
         <h2>Featured Watch</h2>
-        <a href="videos.html">View all videos</a>
+        <a href="videos.html">View all videos →</a>
       </div>
-      <div id="featured-video"></div>
+      <div class="card" id="featured-watch">
+        <span class="badge">Featured Hub</span>
+        <h3 style="margin: 0.6rem 0 0.4rem;">Adventures of Ian Channel Archive</h3>
+        <p style="margin: 0 0 1rem; color: var(--muted);">
+          Explore full series, route timelapses, and trip highlights organized across dedicated hub pages.
+        </p>
+        <div class="input-row">
+          <a class="btn btn-primary" href="videos.html">Open Video Series</a>
+          <a class="btn" href="gallery.html">Open Photo Gallery</a>
+          <a class="btn" href="about.html">About the Channel</a>
+        </div>
+      </div>
     </section>
 
     <section class="section">
       <div class="section-header">
-        <h2>Series &amp; Playlists</h2>
-        <a href="videos.html">Browse full archive</a>
+        <h2>Explore Creator Hub Sections</h2>
       </div>
-      <div id="home-series" class="grid-3"></div>
-    </section>
+      <div class="grid-3">
+        <article class="card">
+          <span class="badge">Videos</span>
+          <h3 style="margin: 0.6rem 0 0.35rem;">Series &amp; Films</h3>
+          <p style="margin: 0 0 1rem; color: var(--muted);">
+            Driving timelapses, travel journeys, and outdoor walks grouped by destination and series.
+          </p>
+          <a class="btn" href="videos.html">Go to Videos →</a>
+        </article>
 
-    <section class="section">
-      <div class="section-header">
-        <h2>Photo Highlights</h2>
-        <a href="gallery.html">Open full gallery</a>
+        <article class="card">
+          <span class="badge">Gallery</span>
+          <h3 style="margin: 0.6rem 0 0.35rem;">Trip &amp; Nature Stills</h3>
+          <p style="margin: 0 0 1rem; color: var(--muted);">
+            Still photography from road trips, coastlines, mountains, and wildlife outings.
+          </p>
+          <a class="btn" href="gallery.html">Go to Gallery →</a>
+        </article>
+
+        <article class="card">
+          <span class="badge">About &amp; Contact</span>
+          <h3 style="margin: 0.6rem 0 0.35rem;">Channel Story &amp; Links</h3>
+          <p style="margin: 0 0 1rem; color: var(--muted);">
+            Learn how films are captured and edited, or get in touch via the hub contact page.
+          </p>
+          <a class="btn" href="about.html">About Channel →</a>
+        </article>
       </div>
-      <div id="home-gallery" class="grid-3"></div>
     </section>
   </main>
 
   <footer>
     <div class="container">
-      <span id="footer-creator">Creator</span> &middot; Hosted on <a href="/">Beyond Views</a> &middot; <a href="/terms/">Privacy &amp; Terms</a>
+      Adventures of Ian · Hosted on <a href="/">Beyond Views</a> · <a href="/terms/">Privacy &amp; Terms</a>
     </div>
   </footer>
 
