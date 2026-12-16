@@ -1,36 +1,74 @@
 window.PLAYLISTS = [
-  "Uploads"
+  "Uploads",
+  "Mauritius 🇲🇺 2026",
+  "Lanzarote",
+  "2024",
+  "Fen Fest 2025",
+  "Scarborough 2025",
+  "Poland 2026",
+  "2025",
+  "2026",
+  "Mauritius 🇲🇺 2025",
+  "Turkey May 2025",
+  "LIVE STREAMED Rancho Texas Night, Lanzarote 29th November 2024. Poor signal at times but watchable",
+  "Double R UK Ska & Reggae at Dersingham Social Club  -  Nov 2024",
+  "Blackforest Trip - October 2024",
+  "Italy - Dolomites November 2014",
+  "Wild Animals",
+  "Travelling in England",
+  "Travelling in Scotland",
+  "Travelling in Lanzarote",
+  "Travelling in Poland",
+  "Garden Wildlife",
+  "Ragdoll Cats - Smartie and Mittens",
+  "Birds",
+  "Hedgehogs",
+  "Iceland 2012 - Highlights",
+  "Garden Birds LIVE Camera highlights",
+  "GO Ape Sherwood Forest - Treetop Challenge PLUS + June 2024",
+  "Food & Drink; Reviews and Suggestions",
+  "Animals - Our Cats, plus Hedgehogs and anything else that is not too camera shy.",
+  "Sand and Surf, Boats and Ships - anything to do with the Seaside",
+  "Lanzarote - May 2024",
+  "Sun, Moon and Stars Timelapse Photography, Star Trails, Sunrises and Sunsets.",
+  "Tulips for Tapping 2024 Videos - Edited and unedited Content"
 ];
 window.VIDEOS = [
   {
     "id": "-O_skLtphQA",
     "title": "Driving to Vallée d'Osterlog Endemic Garden in Mauritius 🇲🇺 | Hidden Gem (Part 1)",
     "published": "3 days ago",
-    "views": 571,
-    "playlist": "Uploads",
+    "views": 569,
+    "playlist": "Mauritius 🇲🇺 2026",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Mauritius 🇲🇺 2026"
+    ]
   },
   {
     "id": "OyPZyYy5a1c",
     "title": "Mauritius Grand Tour by Road: 127 km from Grand Baie to Bras d'Eau & Back | 5.3K Driving Timelapse",
     "published": "12 days ago",
     "views": 131,
-    "playlist": "Uploads",
+    "playlist": "Mauritius 🇲🇺 2026",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Mauritius 🇲🇺 2026"
+    ]
   },
   {
     "id": "TSFQ5Go3jmE",
     "title": "Red-Whiskered Bulbul Enjoying Noni Fruit & Breadcrumbs in Mauritius | GoPro Wildlife #mauritiusbirds",
     "published": "2 wk ago",
     "views": 43,
-    "playlist": "Uploads",
+    "playlist": "Mauritius 🇲🇺 2026",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Mauritius 🇲🇺 2026"
+    ]
   },
   {
     "id": "bkvv7Gu7G9Y",
@@ -57,10 +95,12 @@ window.VIDEOS = [
     "title": "Incredible Green Sea Turtle Encounter | Snorkelling off Pereybere Beach, Mauritius 🇲🇺",
     "published": "3 wk ago",
     "views": 111,
-    "playlist": "Uploads",
+    "playlist": "Mauritius 🇲🇺 2026",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Mauritius 🇲🇺 2026"
+    ]
   },
   {
     "id": "Xcg6pcvymPA",
@@ -117,20 +157,24 @@ window.VIDEOS = [
     "title": "4K Scenic Drive: The Beautiful B1225 \"High Street\" | Scarborough to the Lincolnshire Wolds #driving",
     "published": "8 mo ago",
     "views": 73,
-    "playlist": "Uploads",
+    "playlist": "Scarborough 2025",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Scarborough 2025"
+    ]
   },
   {
     "id": "oOTYrJKLAHk",
     "title": "Zakopane’s Hidden Gem: Hiking Kościeliska Valley Start to Finish: in stunning 4K. Tatra Mountains",
     "published": "8 mo ago",
     "views": 160,
-    "playlist": "Uploads",
+    "playlist": "Poland 2026",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Poland 2026"
+    ]
   },
   {
     "id": "AQugYsGZqaU",
@@ -147,130 +191,167 @@ window.VIDEOS = [
     "title": "Driving through Zakopane, Poland | Centre to U Karpieli | 4K Car POV is good",
     "published": "9 mo ago",
     "views": 75,
-    "playlist": "Uploads",
+    "playlist": "Poland 2026",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Poland 2026",
+      "2026"
+    ]
   },
   {
     "id": "LUJ-C8uyMBg",
     "title": "SNOWY SLEIGH RIDE: Zakopane Horse & Sleigh Journey (4K Ultra HD)",
     "published": "9 mo ago",
-    "views": 927,
-    "playlist": "Uploads",
+    "views": 925,
+    "playlist": "Poland 2026",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Poland 2026",
+      "2026"
+    ]
   },
   {
     "id": "Vplb4cuvTp8",
     "title": "Driving Poland: Zakopane to Krakow | 100km Time-Lapse & Music",
     "published": "9 mo ago",
     "views": 262,
-    "playlist": "Uploads",
+    "playlist": "Poland 2026",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Poland 2026",
+      "2026"
+    ]
   },
   {
     "id": "Xamy9848AVA",
     "title": "Full Flight: Katowice (KTW) to London Stansted (STN) | Takeoff, Cruise & Landing",
     "published": "10 mo ago",
     "views": 65,
-    "playlist": "Uploads",
+    "playlist": "Poland 2026",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Poland 2026",
+      "2026"
+    ]
   },
   {
     "id": "uDplUBSnNmQ",
     "title": "​Midnight Drive to Zakopane 🇵🇱 | 4K (1440p) Night Lapse (Kiry - Zakopane) | GoPro 11 Mini Nightlapse",
     "published": "10 mo ago",
     "views": 53,
-    "playlist": "Uploads",
+    "playlist": "Poland 2026",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Poland 2026",
+      "2026"
+    ]
   },
   {
     "id": "ZH6quUyXSVU",
     "title": "Exploring the Abandoned Lighthouse Island Mauritius 🇲🇺 (Dec 2025) Full 4K Walkthrough (Île au Phare)",
     "published": "10 mo ago",
     "views": 77,
-    "playlist": "Uploads",
+    "playlist": "2025",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "2025"
+    ]
   },
   {
     "id": "Q5z6_EuckmQ",
     "title": "Smartie Leads the Way, but will Mittens take the Leap! (First Snow) #Ragdolls",
     "published": "11 mo ago",
     "views": 53,
-    "playlist": "Uploads",
+    "playlist": "2026",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "2026",
+      "Ragdoll Cats - Smartie and Mittens"
+    ]
   },
   {
     "id": "RDqUPOIX2po",
     "title": "Ragdoll vs. Snow: Mittens’ First Winter Adventure! ❄️ (He’s so confused!)",
     "published": "11 mo ago",
     "views": 95,
-    "playlist": "Uploads",
+    "playlist": "2026",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "2026",
+      "Ragdoll Cats - Smartie and Mittens"
+    ]
   },
   {
     "id": "akrN-P2fPDk",
     "title": "Mauritius 🇲🇺 4K Virtual Drive: 20 Mins of Turquoise Lagoons & Coastal Roads with Relaxation Music",
     "published": "11 mo ago",
     "views": 165,
-    "playlist": "Uploads",
+    "playlist": "2025",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "2025",
+      "Mauritius 🇲🇺 2025"
+    ]
   },
   {
     "id": "5vfC3FTmJyE",
     "title": "Golden Hour at Pereybere Beach, Mauritius 🇲🇺  | December 2025 Sunset Timelapse 🌅🌴",
     "published": "11 mo ago",
     "views": 30,
-    "playlist": "Uploads",
+    "playlist": "2025",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "2025",
+      "Mauritius 🇲🇺 2025"
+    ]
   },
   {
     "id": "daIHdkgS4rA",
     "title": "MAURITIUS FROM ABOVE 🇲🇺 British Airways Cross-Island Approach & Landing ✈️ SSR Airport MRU 1080p HD",
     "published": "11 mo ago",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "2025",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "2025",
+      "Turkey May 2025"
+    ]
   },
   {
     "id": "3QDKTujFx1Y",
     "title": "A wet then dry timewarp journey from #Scarborough #Sea front to Harwood Dale #journey #travel #drive",
     "published": "1 yr ago",
     "views": 170,
-    "playlist": "Uploads",
+    "playlist": "2025",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "2025"
+    ]
   },
   {
     "id": "KQw9tl5hOQc",
     "title": "Fen Fest 2025. Tommy Philpott performing Ed Sheeran's 'Perfect'. #livemusic #EdSheeran #fenfest2025",
     "published": "1 yr ago",
     "views": 69,
-    "playlist": "Uploads",
+    "playlist": "Fen Fest 2025",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Fen Fest 2025",
+      "2025"
+    ]
   },
   {
     "id": "ZJ5AJn-5anc",
@@ -287,90 +368,117 @@ window.VIDEOS = [
     "title": "Incredible, Beautiful Canaanite & Hittite Hand Made Pottery Shop in Selcuk, Turkey. #pottery #travel",
     "published": "1 yr ago",
     "views": 208,
-    "playlist": "Uploads",
+    "playlist": "2025",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "2025",
+      "Turkey May 2025"
+    ]
   },
   {
     "id": "r4ri5CxdeAQ",
     "title": "The Turkish Night Sky (May 2025). Time-lapse night watching the #stars in #Göcek #Turkey #nightsky",
     "published": "1 yr ago",
     "views": 24,
-    "playlist": "Uploads",
+    "playlist": "2025",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "2025",
+      "Turkey May 2025"
+    ]
   },
   {
     "id": "a252D54bFkw",
     "title": "Ephesus (Selçuk) to Göcek, Turkey drive. 3h35m drive in 10 minutes. #Ephesus #Turkey #roadtrip #fun",
     "published": "1 year ago",
     "views": 339,
-    "playlist": "Uploads",
+    "playlist": "2025",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "2025",
+      "Turkey May 2025"
+    ]
   },
   {
     "id": "qbt9QU6RUUc",
     "title": "Take 90 seconds to look out to sea from Fethiye Market area #Beautiful #Fethiye #travel #sea #Turkey",
     "published": "1 year ago",
     "views": 33,
-    "playlist": "Uploads",
+    "playlist": "2025",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "2025",
+      "Turkey May 2025"
+    ]
   },
   {
     "id": "9VzPF2V6AiE",
     "title": "Swimming in a Geothermal River near Dalaman, Turkey, & having a mud bath. #river #swimming #travel",
     "published": "1 year ago",
     "views": 78,
-    "playlist": "Uploads",
+    "playlist": "2025",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "2025",
+      "Turkey May 2025"
+    ]
   },
   {
     "id": "3Mn7ArLb7sw",
     "title": "Driving to the Geothermally heated river in Dalaman to swim; with a bad road choice #dalaman #turkey",
     "published": "1 year ago",
     "views": 77,
-    "playlist": "Uploads",
+    "playlist": "2025",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "2025",
+      "Turkey May 2025"
+    ]
   },
   {
     "id": "B2Y0B44XHME",
     "title": "Flock of goats being herded, outside the Dalaman Thermal River #goats #Turkey #travel #Fethiye",
     "published": "1 year ago",
     "views": 60,
-    "playlist": "Uploads",
+    "playlist": "2025",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "2025",
+      "Turkey May 2025"
+    ]
   },
   {
     "id": "t19yvCMLXwc",
     "title": "The Fascinating Menu of Chez La Vie Coffee & Eatery, Fethiye #fethiye #restaurant #travel #lunch",
     "published": "1 year ago",
     "views": 39,
-    "playlist": "Uploads",
+    "playlist": "2025",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "2025",
+      "Turkey May 2025"
+    ]
   },
   {
     "id": "Tt2s5blVoow",
     "title": "Exploring Göcek Fethiye & Çaliş by car during wet day in Turkey #timelapse #roadtrip #turkey #travel",
     "published": "1 year ago",
     "views": 191,
-    "playlist": "Uploads",
+    "playlist": "2025",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "2025",
+      "Turkey May 2025"
+    ]
   },
   {
     "id": "jX95VS32Xd8",
@@ -397,10 +505,12 @@ window.VIDEOS = [
     "title": "Aurora Borealis timelapse above Grimston, UK 16/04/2025 21:30-22:20 #aurora #nightlapse #rare #Night",
     "published": "1 year ago",
     "views": 45,
-    "playlist": "Uploads",
+    "playlist": "Sun, Moon and Stars Timelapse Photography, Star Trails, Sunrises and Sunsets.",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Sun, Moon and Stars Timelapse Photography, Star Trails, Sunrises and Sunsets."
+    ]
   },
   {
     "id": "P2aODl2LKMU",
@@ -417,20 +527,24 @@ window.VIDEOS = [
     "title": "Garden Birds from Bedroom Window - Highlights 12th March 2025. #Birds #Garden #birdfeeder #camera",
     "published": "1 year ago",
     "views": 18,
-    "playlist": "Uploads",
+    "playlist": "Birds",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Birds"
+    ]
   },
   {
     "id": "RMHcpJs8r-Y",
     "title": "Garden Birds from Bedroom Window - Highlights 10-11 March 2025. #birds #garden #birdfeeder #camera",
     "published": "1 year ago",
     "views": 33,
-    "playlist": "Uploads",
+    "playlist": "Birds",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Birds"
+    ]
   },
   {
     "id": "4g21Sq-x14E",
@@ -447,20 +561,28 @@ window.VIDEOS = [
     "title": "Starling Murmuration draws shapes in the sky. Was that a fish? Multiple group landings #murmuration",
     "published": "1 year ago",
     "views": 52,
-    "playlist": "Uploads",
+    "playlist": "Birds",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Birds"
+    ]
   },
   {
     "id": "_n_ZBq_2lIk",
     "title": "Watching Eurasian Blue Tits from the window - Highlights 5-12 January 2025. And a special visitor",
     "published": "1 year ago",
     "views": 22,
-    "playlist": "Uploads",
+    "playlist": "Travelling in Poland",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Travelling in Poland",
+      "Birds",
+      "Iceland 2012 - Highlights",
+      "Food & Drink; Reviews and Suggestions",
+      "Tulips for Tapping 2024 Videos - Edited and unedited Content"
+    ]
   },
   {
     "id": "y6G5_O7Y8i4",
@@ -477,40 +599,50 @@ window.VIDEOS = [
     "title": "Day 5 - Sunset from our Airbnb just outside Weilburg - night of 29th October 2024",
     "published": "2 years ago",
     "views": 20,
-    "playlist": "Uploads",
+    "playlist": "Blackforest Trip - October 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Blackforest Trip - October 2024"
+    ]
   },
   {
     "id": "2IGE8ttM3ZQ",
     "title": "80 Seconds of Wave watching at La Santa harbour, Lanzarote. #sea #waves #Lanzarote #travel #holiday",
     "published": "2 years ago",
     "views": 1300,
-    "playlist": "Uploads",
+    "playlist": "Lanzarote",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Lanzarote",
+      "2024",
+      "Lanzarote - May 2024"
+    ]
   },
   {
     "id": "SJlJwB5q-fw",
     "title": "A whole (nearly) day / sunset flight from Lanzarote to London Gatwick from just behind the wing.",
     "published": "2 years ago",
     "views": 130,
-    "playlist": "Uploads",
+    "playlist": "Lanzarote",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Lanzarote"
+    ]
   },
   {
     "id": "ottUvts2BFE",
     "title": "Saying goodbye to a beautiful wild cat is difficult #catvideo #goodbye #petting #stroking #Lanzarote",
     "published": "2 years ago",
     "views": 1200,
-    "playlist": "Uploads",
+    "playlist": "Lanzarote",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Lanzarote"
+    ]
   },
   {
     "id": "3g7MrlFu5II",
@@ -527,10 +659,12 @@ window.VIDEOS = [
     "title": "Putting my GoPro on the Sea Bed again to see what fish will arrive. #underwater #Lanzarote #fish",
     "published": "2 years ago",
     "views": 92,
-    "playlist": "Uploads",
+    "playlist": "Lanzarote",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Lanzarote"
+    ]
   },
   {
     "id": "tkpglaWZgF4",
@@ -547,70 +681,84 @@ window.VIDEOS = [
     "title": "Watching the BBQ burn itself out (timelapse). #Lanzarote #BBQ #Fire",
     "published": "2 years ago",
     "views": 37,
-    "playlist": "Uploads",
+    "playlist": "Lanzarote",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Lanzarote"
+    ]
   },
   {
     "id": "CW7iW5DWE98",
     "title": "Lanzarote drive. Puerto Calero to La Vegueta, just after sun set. A dark drive #lanzarote #driving",
     "published": "2 years ago",
     "views": 20,
-    "playlist": "Uploads",
+    "playlist": "Lanzarote",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Lanzarote"
+    ]
   },
   {
     "id": "PbbaDqIeSR8",
     "title": "Lanzarote Driving - Arrieta to San Bartolomé at 4x speed into early evening sun. #travel #Lanzarote",
     "published": "2 years ago",
     "views": 47,
-    "playlist": "Uploads",
+    "playlist": "Lanzarote",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Lanzarote"
+    ]
   },
   {
     "id": "QaCsFV1Hztc",
     "title": "Driving from Tenesar to Puerto del Carmen, Lanzarote. Narrow back roads. #Lanzarote #Driving #travel",
     "published": "2 years ago",
     "views": 52,
-    "playlist": "Uploads",
+    "playlist": "Lanzarote",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Lanzarote"
+    ]
   },
   {
     "id": "neq4rBRKS8A",
     "title": "Massive waves at La Santa and Tenesar, Lanzarote- November 2024 #Lanzarote #Sea #waves #travel",
     "published": "2 years ago",
     "views": 36,
-    "playlist": "Uploads",
+    "playlist": "Lanzarote",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Lanzarote"
+    ]
   },
   {
     "id": "GamQ4Jq7WIw",
     "title": "Driving from La Santa to Tenesar, Lanzarote's abandoned village. A beautiful drive #lanzarote #drive",
     "published": "2 years ago",
     "views": 42,
-    "playlist": "Uploads",
+    "playlist": "Lanzarote",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Lanzarote"
+    ]
   },
   {
     "id": "Dqn5-I2VhBY",
     "title": "Driving from Uga to La Santa, Lanzarote, via the LZ-56 Timanfaya National Park. #lanzarote #drive",
     "published": "2 years ago",
     "views": 180,
-    "playlist": "Uploads",
+    "playlist": "Lanzarote",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Lanzarote"
+    ]
   },
   {
     "id": "aqZHVLw6Qg8",
@@ -627,40 +775,48 @@ window.VIDEOS = [
     "title": "Day 12 - Back in England. Driving off the Channel Tunnel train and 40 minutes real time Driving home",
     "published": "2 years ago",
     "views": 66,
-    "playlist": "Uploads",
+    "playlist": "Blackforest Trip - October 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Blackforest Trip - October 2024"
+    ]
   },
   {
     "id": "CD3tmfhYzYs",
     "title": "Trying a new place to swim. (it was not good). Lanzarote Nov 2024 #sea #swimming #waves #Lanzarote",
     "published": "2 years ago",
     "views": 13,
-    "playlist": "Uploads",
+    "playlist": "Lanzarote",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Lanzarote"
+    ]
   },
   {
     "id": "nLxTQaKdiFk",
     "title": "A flight from Gatwick to Lanzarote - November 2024 #travel #holiday #lanzarote",
     "published": "2 years ago",
     "views": 49,
-    "playlist": "Uploads",
+    "playlist": "Lanzarote",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Lanzarote"
+    ]
   },
   {
     "id": "UxWC1bvq4wk",
     "title": "Double R UK Ska & Reggae Perform Red Red Wine by UB40 at Dersingham Social Club - 22nd November 2024",
     "published": "2 years ago",
     "views": 178,
-    "playlist": "Uploads",
+    "playlist": "Double R UK Ska & Reggae at Dersingham Social Club  -  Nov 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Double R UK Ska & Reggae at Dersingham Social Club  -  Nov 2024"
+    ]
   },
   {
     "id": "ZQl3PfNBsDw",
@@ -717,90 +873,108 @@ window.VIDEOS = [
     "title": "Full 4K Journey down the Schauinsland, Germany's longest Single Loop Cable Car. Full 20minute ride.",
     "published": "2 years ago",
     "views": 75,
-    "playlist": "Uploads",
+    "playlist": "Blackforest Trip - October 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Blackforest Trip - October 2024"
+    ]
   },
   {
     "id": "wjp44euiqqQ",
     "title": "Night time train to Titisee, Germany - really weird reflections you will love or hate #train #travel",
     "published": "2 years ago",
     "views": 23,
-    "playlist": "Uploads",
+    "playlist": "Blackforest Trip - October 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Blackforest Trip - October 2024"
+    ]
   },
   {
     "id": "HDy3DKFrEbQ",
     "title": "Day 2 PM. Driving from Geleen, Netherlands to Weilburg, Germany - 242km (150 miles) in 7 minutes.",
     "published": "2 years ago",
     "views": 272,
-    "playlist": "Uploads",
+    "playlist": "Blackforest Trip - October 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Blackforest Trip - October 2024"
+    ]
   },
   {
     "id": "75-BRU3FcT0",
     "title": "Day 3 - Drive from our Weilburg Airbnb to Selters Bethel",
     "published": "2 years ago",
     "views": 137,
-    "playlist": "Uploads",
+    "playlist": "Blackforest Trip - October 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Blackforest Trip - October 2024"
+    ]
   },
   {
     "id": "ZqoydUEh1Ws",
     "title": "Day 1 AM - King's Lynn to Folkestone Service Station",
     "published": "2 years ago",
     "views": 92,
-    "playlist": "Uploads",
+    "playlist": "Blackforest Trip - October 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Blackforest Trip - October 2024"
+    ]
   },
   {
     "id": "6-6Iwdxq9jQ",
     "title": "Day 4 - Journey into Weilburg, surrounding area and back to our Airbnb.",
     "published": "2 years ago",
     "views": 89,
-    "playlist": "Uploads",
+    "playlist": "Blackforest Trip - October 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Blackforest Trip - October 2024"
+    ]
   },
   {
     "id": "_ye3dI14Oa8",
     "title": "Day 4 - GoPro Highlights of Weilburg and surrounding area.",
     "published": "2 years ago",
     "views": 25,
-    "playlist": "Uploads",
+    "playlist": "Blackforest Trip - October 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Blackforest Trip - October 2024"
+    ]
   },
   {
     "id": "YlTAe7QOskU",
     "title": "Day 5 AM - Driving from Weilburg, Germany to Bruchsal Service Station, Germany",
     "published": "2 years ago",
     "views": 338,
-    "playlist": "Uploads",
+    "playlist": "Blackforest Trip - October 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Blackforest Trip - October 2024"
+    ]
   },
   {
     "id": "1VNxfIM7u8s",
     "title": "Day 5 PM - Driving from Bruchsal Service Station, Germany to Titisee, Germany",
     "published": "2 years ago",
     "views": 108,
-    "playlist": "Uploads",
+    "playlist": "Blackforest Trip - October 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Blackforest Trip - October 2024"
+    ]
   },
   {
     "id": "sowayiuulVw",
@@ -817,130 +991,159 @@ window.VIDEOS = [
     "title": "Day 8 AM - 700miles from home & the car BREAKS DOWN while driving from Titisee to the Swiss border",
     "published": "2 years ago",
     "views": 30,
-    "playlist": "Uploads",
+    "playlist": "Blackforest Trip - October 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Blackforest Trip - October 2024"
+    ]
   },
   {
     "id": "YflMm6Z8xMI",
     "title": "Day 9 AM - Driving from Titisee to Schauinslandbahn for the longest and highest cable car in Germany",
     "published": "2 years ago",
     "views": 93,
-    "playlist": "Uploads",
+    "playlist": "Blackforest Trip - October 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Blackforest Trip - October 2024"
+    ]
   },
   {
     "id": "hlCjp7ZgRsA",
     "title": "Day 9 PM - Driving from the Schauinslandbahn cable car back to Titisee, Germany",
     "published": "2 years ago",
     "views": 71,
-    "playlist": "Uploads",
+    "playlist": "Blackforest Trip - October 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Blackforest Trip - October 2024"
+    ]
   },
   {
     "id": "BE0aRY5vQW0",
     "title": "Full Journey up the Schauinsland, Germany's longest Single Loop Cable Car. Full 20minute ride in 4K.",
     "published": "2 years ago",
     "views": 58,
-    "playlist": "Uploads",
+    "playlist": "Blackforest Trip - October 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Blackforest Trip - October 2024"
+    ]
   },
   {
     "id": "VKDEjRHB4Lw",
     "title": "Day 4 - Sunset from our Airbnb just outside Weilburg - night of 25th October 2024",
     "published": "2 years ago",
     "views": 19,
-    "playlist": "Uploads",
+    "playlist": "Blackforest Trip - October 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Blackforest Trip - October 2024"
+    ]
   },
   {
     "id": "MWA6SH8IZAI",
     "title": "Night 4 - Star Trail Time-lapse from our Airbnb near Weilburg, into the morning of 26th October 2024",
     "published": "2 years ago",
     "views": 84,
-    "playlist": "Uploads",
+    "playlist": "Blackforest Trip - October 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Blackforest Trip - October 2024"
+    ]
   },
   {
     "id": "qZcjrvBUObs",
     "title": "#Beautiful #Ragdoll #Cat Smartie playing and running about, outside in our Garden.",
     "published": "2 years ago",
     "views": 95,
-    "playlist": "Uploads",
+    "playlist": "Ragdoll Cats - Smartie and Mittens",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Ragdoll Cats - Smartie and Mittens",
+      "Animals - Our Cats, plus Hedgehogs and anything else that is not too camera shy."
+    ]
   },
   {
     "id": "FXze1CHn8_Y",
     "title": "Day 1 AM - Boarding the 11:16am Channel Tunnel train",
     "published": "2 years ago",
     "views": 69,
-    "playlist": "Uploads",
+    "playlist": "Blackforest Trip - October 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Blackforest Trip - October 2024"
+    ]
   },
   {
     "id": "585XZCxHTt0",
     "title": "GoPro highlights of Days 2&3 - Lokeren, BE going to Weilburg, DE via Geleen, ND, & then Selters, DE.",
     "published": "2 years ago",
     "views": 46,
-    "playlist": "Uploads",
+    "playlist": "Blackforest Trip - October 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Blackforest Trip - October 2024"
+    ]
   },
   {
     "id": "V8dGCEdgie8",
     "title": "Day 1 PM - Calais Channel Tunnel to near Lokeren, Belgium",
     "published": "2 years ago",
     "views": 701,
-    "playlist": "Uploads",
+    "playlist": "Blackforest Trip - October 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Blackforest Trip - October 2024"
+    ]
   },
   {
     "id": "NY9fWa9slVY",
     "title": "Smartie - the Ragdoll Cat-a-Bolt 100-meter sprint champion. #Ragdoll #Cat",
     "published": "2 years ago",
     "views": 69,
-    "playlist": "Uploads",
+    "playlist": "Ragdoll Cats - Smartie and Mittens",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Ragdoll Cats - Smartie and Mittens",
+      "Animals - Our Cats, plus Hedgehogs and anything else that is not too camera shy."
+    ]
   },
   {
     "id": "5RoGRi_NJ04",
     "title": "Day 2 AM. Driving from Lokeren, Belguim to Geleen, Netherlands - 150km (93 miles) in 6 ⅔ minutes.",
     "published": "2 years ago",
     "views": 275,
-    "playlist": "Uploads",
+    "playlist": "Blackforest Trip - October 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Blackforest Trip - October 2024"
+    ]
   },
   {
     "id": "Hy6Ge3YvFSo",
     "title": "Sunrise Time Lapse - 9th May 2024 - Through the Secret Garden's Window - Lanzarote May 2024",
     "published": "2 years ago",
     "views": 16,
-    "playlist": "Uploads",
+    "playlist": "Lanzarote",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Lanzarote",
+      "Lanzarote - May 2024"
+    ]
   },
   {
     "id": "YKFs5Sjb5r4",
@@ -967,30 +1170,39 @@ window.VIDEOS = [
     "title": "Lanzarote May 2024 -  Jameos del Agua, looking straight through the cave and water.",
     "published": "2 years ago",
     "views": 17,
-    "playlist": "Uploads",
+    "playlist": "Lanzarote",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Lanzarote",
+      "Lanzarote - May 2024"
+    ]
   },
   {
     "id": "8n7iEp6epeA",
     "title": "Lanzarote May 2024 - Driving to the entrance to Tenesar - the abandoned village.",
     "published": "2 years ago",
     "views": 16,
-    "playlist": "Uploads",
+    "playlist": "Lanzarote",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Lanzarote",
+      "Lanzarote - May 2024"
+    ]
   },
   {
     "id": "J1DTSQxozZ4",
     "title": "Lanzarote May 2024 - Driving along the Timanfaya LZ-67 road, also known as the Taro de Entrada (2).",
     "published": "2 years ago",
     "views": 12,
-    "playlist": "Uploads",
+    "playlist": "Lanzarote",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Lanzarote",
+      "Lanzarote - May 2024"
+    ]
   },
   {
     "id": "UM2SPII9BMY",
@@ -1007,30 +1219,39 @@ window.VIDEOS = [
     "title": "Lanzarote May 2024 - Driving along the Timanfaya LZ-67 road, also known as the Taro de Entrada. (3)",
     "published": "2 years ago",
     "views": 19,
-    "playlist": "Uploads",
+    "playlist": "Lanzarote",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Lanzarote",
+      "Lanzarote - May 2024"
+    ]
   },
   {
     "id": "PIaVXEtIN9Q",
     "title": "Lanzarote May 2024 - Watching the sea at the North Beach, Orzola",
     "published": "2 years ago",
     "views": 15,
-    "playlist": "Uploads",
+    "playlist": "Lanzarote",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Lanzarote",
+      "Lanzarote - May 2024"
+    ]
   },
   {
     "id": "DuC-QuC7fIo",
     "title": "Lanzarote May 2024 - Driving into La Santa, from the top road down.",
     "published": "2 years ago",
     "views": 6,
-    "playlist": "Uploads",
+    "playlist": "Lanzarote",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Lanzarote",
+      "Lanzarote - May 2024"
+    ]
   },
   {
     "id": "ATT8tExTga4",
@@ -1047,10 +1268,13 @@ window.VIDEOS = [
     "title": "Lanzarote May 2024 - Driving along the Timanfaya LZ-67 road, also known as the Taro de Entrada.",
     "published": "2 years ago",
     "views": 69,
-    "playlist": "Uploads",
+    "playlist": "Lanzarote",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Lanzarote",
+      "Lanzarote - May 2024"
+    ]
   },
   {
     "id": "xErClbD9fqE",
@@ -1157,50 +1381,65 @@ window.VIDEOS = [
     "title": "Lanzarote May 2024 - Moderate sea at Tenessar",
     "published": "2 years ago",
     "views": 11,
-    "playlist": "Uploads",
+    "playlist": "Lanzarote",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Lanzarote",
+      "Lanzarote - May 2024"
+    ]
   },
   {
     "id": "dGvaCukuenM",
     "title": "Lanzarote May 2024 - Gentle Sea near beach in Puerto del Carmen",
     "published": "2 years ago",
     "views": 45,
-    "playlist": "Uploads",
+    "playlist": "Lanzarote",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Lanzarote",
+      "Lanzarote - May 2024"
+    ]
   },
   {
     "id": "bOqCTwAR2N8",
     "title": "Lanzarote May 2024 - Looking out to sea at Tenessar",
     "published": "2 years ago",
     "views": 14,
-    "playlist": "Uploads",
+    "playlist": "Lanzarote",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Lanzarote",
+      "Lanzarote - May 2024"
+    ]
   },
   {
     "id": "HjoTOKRVPws",
     "title": "Lanzarote May 2024 - Approaching Sunset at Tenessar, looking out to sea",
     "published": "2 years ago",
     "views": 7,
-    "playlist": "Uploads",
+    "playlist": "Lanzarote",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Lanzarote",
+      "Lanzarote - May 2024"
+    ]
   },
   {
     "id": "RnqNhzarxTk",
     "title": "Texas Night - Lanzarote - Fire Show Finale. 10th May 2024",
     "published": "2 years ago",
     "views": 43,
-    "playlist": "Uploads",
+    "playlist": "Lanzarote",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Lanzarote",
+      "Lanzarote - May 2024"
+    ]
   },
   {
     "id": "U5hNi8JqvCg",
@@ -1257,230 +1496,287 @@ window.VIDEOS = [
     "title": "Hedgehogs in our garden series - night 3 - 23/24 August 2024 (2.7k 2160p trail camera)",
     "published": "2 years ago",
     "views": 5,
-    "playlist": "Uploads",
+    "playlist": "Hedgehogs",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Hedgehogs"
+    ]
   },
   {
     "id": "PW6EWPCEqCA",
     "title": "3km drive to the Mountain Residence Montana Hotel, South Tyrol, Italian Dolomites - November 2014",
     "published": "2 years ago",
     "views": 51,
-    "playlist": "Uploads",
+    "playlist": "Italy - Dolomites November 2014",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Italy - Dolomites November 2014"
+    ]
   },
   {
     "id": "Q2O2on6CkLo",
     "title": "Hedgehogs in our garden series - night of 22/23 August 2024. 2.7k (2160p) camera. (Video 2)",
     "published": "2 years ago",
     "views": 7,
-    "playlist": "Uploads",
+    "playlist": "Hedgehogs",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Hedgehogs"
+    ]
   },
   {
     "id": "d5BYPp5WLxU",
     "title": "Hedgehogs in our garden visiting the food box - 21-22 August 2024. 2.7k (2160p) camera. (Video 1)",
     "published": "2 years ago",
     "views": 29,
-    "playlist": "Uploads",
+    "playlist": "Hedgehogs",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Hedgehogs",
+      "Animals - Our Cats, plus Hedgehogs and anything else that is not too camera shy."
+    ]
   },
   {
     "id": "emSaaCX9D0g",
     "title": "Nesting Bluetit returning to its nest in our wall recess - May 2020",
     "published": "2 years ago",
     "views": 11,
-    "playlist": "Uploads",
+    "playlist": "Garden Birds LIVE Camera highlights",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Garden Birds LIVE Camera highlights"
+    ]
   },
   {
     "id": "UAIXLgHQcoE",
     "title": "All night beautiful and bright Full Moon (almost), through dawn and morning - 20/21 August 2024",
     "published": "2 years ago",
     "views": 13,
-    "playlist": "Uploads",
+    "playlist": "Sun, Moon and Stars Timelapse Photography, Star Trails, Sunrises and Sunsets.",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Sun, Moon and Stars Timelapse Photography, Star Trails, Sunrises and Sunsets."
+    ]
   },
   {
     "id": "lO1_pnXF3kA",
     "title": "Large Starling Murmeration forming - how big will it get? February 2024",
     "published": "2 years ago",
     "views": 30,
-    "playlist": "Uploads",
+    "playlist": "Travelling in England",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Travelling in England",
+      "Animals - Our Cats, plus Hedgehogs and anything else that is not too camera shy."
+    ]
   },
   {
     "id": "uINqKcwI7iw",
     "title": "Mittens our Blue Mitted Ragdoll Cat, exploring our garden",
     "published": "2 years ago",
     "views": 24,
-    "playlist": "Uploads",
+    "playlist": "Ragdoll Cats - Smartie and Mittens",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Ragdoll Cats - Smartie and Mittens",
+      "Animals - Our Cats, plus Hedgehogs and anything else that is not too camera shy."
+    ]
   },
   {
     "id": "tyy0WpJ0ZFc",
     "title": "Campfire and BBQ in Zabnica Mountains - Poland September 2023",
     "published": "2 years ago",
     "views": 10,
-    "playlist": "Uploads",
+    "playlist": "Travelling in Poland",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Travelling in Poland"
+    ]
   },
   {
     "id": "t29gjwwzhFo",
     "title": "Smartie, our Blue Colourpoint Ragdoll Cat loving the snow - February 2021",
     "published": "2 years ago",
     "views": 18,
-    "playlist": "Uploads",
+    "playlist": "Ragdoll Cats - Smartie and Mittens",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Ragdoll Cats - Smartie and Mittens",
+      "Animals - Our Cats, plus Hedgehogs and anything else that is not too camera shy."
+    ]
   },
   {
     "id": "qHikYgpX7A0",
     "title": "I spent the night waiting for the August 2024 Supermoon - did I get to see it?",
     "published": "2 years ago",
     "views": 24,
-    "playlist": "Uploads",
+    "playlist": "Sun, Moon and Stars Timelapse Photography, Star Trails, Sunrises and Sunsets.",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Sun, Moon and Stars Timelapse Photography, Star Trails, Sunrises and Sunsets."
+    ]
   },
   {
     "id": "CmX13utYjAM",
     "title": "Large Grasshopper trying to Sunbathe in our garden.",
     "published": "2 years ago",
     "views": 8,
-    "playlist": "Uploads",
+    "playlist": "Garden Wildlife",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Garden Wildlife",
+      "Animals - Our Cats, plus Hedgehogs and anything else that is not too camera shy."
+    ]
   },
   {
     "id": "XSGrlbV2qMg",
     "title": "Smartie is So Cool 😎 (our 5 year old Bluepoint Ragdoll Cat) 🐈",
     "published": "2 years ago",
     "views": 51,
-    "playlist": "Uploads",
+    "playlist": "Ragdoll Cats - Smartie and Mittens",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Ragdoll Cats - Smartie and Mittens",
+      "Animals - Our Cats, plus Hedgehogs and anything else that is not too camera shy."
+    ]
   },
   {
     "id": "KXcLvevyo4M",
     "title": "Perseid Meteor Shower Time Lapse (Star Trail), from King's Lynn, England",
     "published": "2 years ago",
     "views": 67,
-    "playlist": "Uploads",
+    "playlist": "Sun, Moon and Stars Timelapse Photography, Star Trails, Sunrises and Sunsets.",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Sun, Moon and Stars Timelapse Photography, Star Trails, Sunrises and Sunsets."
+    ]
   },
   {
     "id": "4WcL7oh6r_k",
     "title": "17 Minutes of Storm Winds at Tenesar, Lanzarote with increasingly MASSIVE Waves. Lanzarote Nov 2022",
     "published": "2 years ago",
     "views": 147,
-    "playlist": "Uploads",
+    "playlist": "Lanzarote",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Lanzarote",
+      "Travelling in Lanzarote"
+    ]
   },
   {
     "id": "s_huQfdM_uM",
     "title": "Elvis & Rock\"n\"Roll night at the California Bar, Puerto del Carmen, Lanzarote. Lanzarote May 2024",
     "published": "2 years ago",
     "views": 744,
-    "playlist": "Uploads",
+    "playlist": "Lanzarote",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Lanzarote",
+      "Lanzarote - May 2024"
+    ]
   },
   {
     "id": "gA3z7BCxGZg",
     "title": "Garden Birds Fighting for the last of the food. Who will get the last of the seeds? 8K filming.",
     "published": "2 years ago",
     "views": 33,
-    "playlist": "Uploads",
+    "playlist": "Birds",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Birds",
+      "Garden Birds LIVE Camera highlights"
+    ]
   },
   {
     "id": "2UzT9gWPLMM",
     "title": "Hedgehog Rescue. Hoglet found out in the full hot sun. Happy safe release ending.",
     "published": "2 years ago",
     "views": 91,
-    "playlist": "Uploads",
+    "playlist": "Hedgehogs",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Hedgehogs",
+      "Animals - Our Cats, plus Hedgehogs and anything else that is not too camera shy."
+    ]
   },
   {
     "id": "bhIghVB3o14",
     "title": "Go Ape Sherwood Forest. Completing the swinging platforms.",
     "published": "2 years ago",
     "views": 45,
-    "playlist": "Uploads",
+    "playlist": "Travelling in England",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Travelling in England",
+      "Iceland 2012 - Highlights"
+    ]
   },
   {
     "id": "QnIAmcjG7rQ",
     "title": "Geysir's Geyser in Iceland doing what it does best; large eruption - Iceland 2012",
     "published": "2 years ago",
     "views": 15,
-    "playlist": "Uploads",
+    "playlist": "Iceland 2012 - Highlights",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Iceland 2012 - Highlights"
+    ]
   },
   {
     "id": "9l5uFqVZ70w",
     "title": "Strokkur Geyser in Geysir, boiling violently - Iceland 2012",
     "published": "2 years ago",
     "views": 44,
-    "playlist": "Uploads",
+    "playlist": "Iceland 2012 - Highlights",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Iceland 2012 - Highlights"
+    ]
   },
   {
     "id": "U3Jb6LWyWEA",
     "title": "The final mile to Gullfoss Falls, Iceland. Iceland 2012",
     "published": "2 years ago",
     "views": 11,
-    "playlist": "Uploads",
+    "playlist": "Iceland 2012 - Highlights",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Iceland 2012 - Highlights"
+    ]
   },
   {
     "id": "mJ7PuhJjo04",
     "title": "Geysir; the stunning steamy pathway up to Geyser in Iceland - Iceland 2012",
     "published": "2 years ago",
     "views": 12,
-    "playlist": "Uploads",
+    "playlist": "Iceland 2012 - Highlights",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Iceland 2012 - Highlights"
+    ]
   },
   {
     "id": "Sr9ufKplmFQ",
@@ -1497,110 +1793,136 @@ window.VIDEOS = [
     "title": "Gullfoss Falls, massive Waterfall in Iceland - Iceland 2012",
     "published": "2 years ago",
     "views": 51,
-    "playlist": "Uploads",
+    "playlist": "Iceland 2012 - Highlights",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Iceland 2012 - Highlights"
+    ]
   },
   {
     "id": "_oBHgrjOIWU",
     "title": "Skógafoss Waterfall in Iceland and getting as close as I can - Iceland 2012",
     "published": "2 years ago",
     "views": 7,
-    "playlist": "Uploads",
+    "playlist": "Iceland 2012 - Highlights",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Iceland 2012 - Highlights"
+    ]
   },
   {
     "id": "dLkG787fR78",
     "title": "Skógafoss; Powerful, Large windfall in Iceland - Iceland 2012",
     "published": "2 years ago",
     "views": 12,
-    "playlist": "Uploads",
+    "playlist": "Iceland 2012 - Highlights",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Iceland 2012 - Highlights"
+    ]
   },
   {
     "id": "-Gd4SdA3Hdc",
     "title": "Very cute White Arctic Foxes at Reykjavik Zoo - Iceland 2012",
     "published": "2 years ago",
     "views": 93,
-    "playlist": "Uploads",
+    "playlist": "Wild Animals",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Wild Animals",
+      "Iceland 2012 - Highlights"
+    ]
   },
   {
     "id": "jdSz2j0elsI",
     "title": "1 day old Piglets at Reykjavik Zoo (we were the 1st tourists to see them) - Iceland 2012",
     "published": "2 years ago",
     "views": 12,
-    "playlist": "Uploads",
+    "playlist": "Iceland 2012 - Highlights",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Iceland 2012 - Highlights"
+    ]
   },
   {
     "id": "hetMU-YxYtk",
     "title": "Peregrine falcon taking flight at Reykjavik Zoo - Iceland 2012",
     "published": "2 years ago",
     "views": 49,
-    "playlist": "Uploads",
+    "playlist": "Iceland 2012 - Highlights",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Iceland 2012 - Highlights"
+    ]
   },
   {
     "id": "L5Ee6v-E3jI",
     "title": "Spotted Seals in Reykjavik Zoo - Iceland 2012",
     "published": "2 years ago",
     "views": 130,
-    "playlist": "Uploads",
+    "playlist": "Iceland 2012 - Highlights",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Iceland 2012 - Highlights"
+    ]
   },
   {
     "id": "WvfaBWRMqMM",
     "title": "Bluetit returning to birdhouse and flying off again",
     "published": "2 years ago",
     "views": 5,
-    "playlist": "Uploads",
+    "playlist": "Birds",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Birds",
+      "Garden Birds LIVE Camera highlights"
+    ]
   },
   {
     "id": "dlUW1wTUrZ4",
     "title": "Cat Cafe King's Lynn - Photo and Video highlights of our 29th February 2024 visit. Worth a visit...",
     "published": "2 years ago",
     "views": 67,
-    "playlist": "Uploads",
+    "playlist": "Food & Drink; Reviews and Suggestions",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Food & Drink; Reviews and Suggestions",
+      "Animals - Our Cats, plus Hedgehogs and anything else that is not too camera shy."
+    ]
   },
   {
     "id": "KQR9ZwBmT0k",
     "title": "GO APE Sherwood Forest - Tree Top Challenge PLUS +. Traversing the 4 punch bags obstacle challenge.",
     "published": "2 years ago",
     "views": 665,
-    "playlist": "Uploads",
+    "playlist": "GO Ape Sherwood Forest - Treetop Challenge PLUS + June 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "GO Ape Sherwood Forest - Treetop Challenge PLUS + June 2024"
+    ]
   },
   {
     "id": "ZMrkiWmcUxQ",
     "title": "GO APE Sherwood forest - Treetop Challenge PLUS +. 140 meter zip line, from 9 meter high base.",
     "published": "2 years ago",
     "views": 2300,
-    "playlist": "Uploads",
+    "playlist": "2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "2024",
+      "GO Ape Sherwood Forest - Treetop Challenge PLUS + June 2024"
+    ]
   },
   {
     "id": "_LdIsKmdgOw",
@@ -1617,60 +1939,81 @@ window.VIDEOS = [
     "title": "Family of Blue Tit's nesting in our wall - from  May 2020",
     "published": "2 years ago",
     "views": 7,
-    "playlist": "Uploads",
+    "playlist": "Garden Birds LIVE Camera highlights",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Garden Birds LIVE Camera highlights"
+    ]
   },
   {
     "id": "0NEhPa-zEgc",
     "title": "Lanzarote Snorkeling Adventure: Filming Fish & Discovering Arrieta's Doll's House History",
     "published": "2 years ago",
     "views": 74,
-    "playlist": "Uploads",
+    "playlist": "Lanzarote",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Lanzarote",
+      "Travelling in Lanzarote",
+      "Lanzarote - May 2024"
+    ]
   },
   {
     "id": "iuErUzV5RHQ",
     "title": "A table for 2? Spanish Sparrows finish off someone's muffin at Jameous del Agua, Lanzarote",
     "published": "2 years ago",
     "views": 20,
-    "playlist": "Uploads",
+    "playlist": "Lanzarote",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Lanzarote",
+      "Travelling in Lanzarote",
+      "Lanzarote - May 2024"
+    ]
   },
   {
     "id": "e_P6j6qHXwU",
     "title": "Exploring Tenessar, the Abandoned Village, in Lanzarote, and getting soaked by a monster wave 🌊",
     "published": "2 years ago",
     "views": 130,
-    "playlist": "Uploads",
+    "playlist": "Lanzarote",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Lanzarote",
+      "Travelling in Lanzarote",
+      "Lanzarote - May 2024"
+    ]
   },
   {
     "id": "ZTws_YlVYE8",
     "title": "Super Rare. NORTHERN LIGHTS (Aurora Borealis) in Mala, Lanzarote. All night Star Trail Photography.",
     "published": "2 years ago",
     "views": 1200,
-    "playlist": "Uploads",
+    "playlist": "Lanzarote",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Lanzarote",
+      "Travelling in Lanzarote",
+      "Lanzarote - May 2024",
+      "Sun, Moon and Stars Timelapse Photography, Star Trails, Sunrises and Sunsets."
+    ]
   },
   {
     "id": "GjMlW1Zv-fg",
     "title": "A review of Marshlandcider.com. Their 5 ciders... which one for us was the No. 1?",
     "published": "2 years ago",
     "views": 34,
-    "playlist": "Uploads",
+    "playlist": "Food & Drink; Reviews and Suggestions",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Food & Drink; Reviews and Suggestions"
+    ]
   },
   {
     "id": "5ZDUOLrGol0",
@@ -1687,130 +2030,156 @@ window.VIDEOS = [
     "title": "Afternoon out in the Tulips for Tapping Field 2024. 6.3 million bright Tulips #TulipsforTapping2024",
     "published": "2 years ago",
     "views": 142,
-    "playlist": "Uploads",
+    "playlist": "Tulips for Tapping 2024 Videos - Edited and unedited Content",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Tulips for Tapping 2024 Videos - Edited and unedited Content"
+    ]
   },
   {
     "id": "Tgsnlk1PXIM",
     "title": "Tulips for Tapping House - unedited video 4",
     "published": "2 years ago",
     "views": 21,
-    "playlist": "Uploads",
+    "playlist": "Tulips for Tapping 2024 Videos - Edited and unedited Content",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Tulips for Tapping 2024 Videos - Edited and unedited Content"
+    ]
   },
   {
     "id": "5AhoGZaQSwg",
     "title": "Tulips for Tapping House - unedited video 3",
     "published": "2 years ago",
     "views": 22,
-    "playlist": "Uploads",
+    "playlist": "Tulips for Tapping 2024 Videos - Edited and unedited Content",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Tulips for Tapping 2024 Videos - Edited and unedited Content"
+    ]
   },
   {
     "id": "QiKFMFRO7Xs",
     "title": "Tulips for Tapping House - unedited video 2",
     "published": "2 years ago",
     "views": 11,
-    "playlist": "Uploads",
+    "playlist": "Tulips for Tapping 2024 Videos - Edited and unedited Content",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Tulips for Tapping 2024 Videos - Edited and unedited Content"
+    ]
   },
   {
     "id": "YFQGEBM50qk",
     "title": "Tulips for Tapping House - unedited video 6",
     "published": "2 years ago",
     "views": 8,
-    "playlist": "Uploads",
+    "playlist": "Tulips for Tapping 2024 Videos - Edited and unedited Content",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Tulips for Tapping 2024 Videos - Edited and unedited Content"
+    ]
   },
   {
     "id": "FYM1TE4z_YY",
     "title": "Tulips for Tapping House - unedited video 1",
     "published": "2 years ago",
     "views": 17,
-    "playlist": "Uploads",
+    "playlist": "Tulips for Tapping 2024 Videos - Edited and unedited Content",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Tulips for Tapping 2024 Videos - Edited and unedited Content"
+    ]
   },
   {
     "id": "eS-wrm16JRU",
     "title": "Tulips for Tapping House - unedited video 7",
     "published": "2 years ago",
     "views": 9,
-    "playlist": "Uploads",
+    "playlist": "Tulips for Tapping 2024 Videos - Edited and unedited Content",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Tulips for Tapping 2024 Videos - Edited and unedited Content"
+    ]
   },
   {
     "id": "Q9NIw4Nnm9w",
     "title": "Tulips for Tapping House - unedited video 5",
     "published": "2 years ago",
     "views": 9,
-    "playlist": "Uploads",
+    "playlist": "Tulips for Tapping 2024 Videos - Edited and unedited Content",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Tulips for Tapping 2024 Videos - Edited and unedited Content"
+    ]
   },
   {
     "id": "pwjrrV4_ZFo",
     "title": "The Jacobite Steam Train; Fort William to Malliag rtn, via Glenfinnan Viaduct. A very relaxing watch",
     "published": "2 years ago",
     "views": 141,
-    "playlist": "Uploads",
+    "playlist": "Travelling in Scotland",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Travelling in Scotland"
+    ]
   },
   {
     "id": "fuzo0zUD5GI",
     "title": "RNLI Hunstanton Lifeboat Training & Hovercraft Walkaround",
     "published": "2 years ago",
     "views": 140,
-    "playlist": "Uploads",
+    "playlist": "Sand and Surf, Boats and Ships - anything to do with the Seaside",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Sand and Surf, Boats and Ships - anything to do with the Seaside"
+    ]
   },
   {
     "id": "Fzb6bdl8s1E",
     "title": "Full Moon of Sunday 24th March 2024 - Full Edit",
     "published": "2 years ago",
     "views": 33,
-    "playlist": "Uploads",
+    "playlist": "Sun, Moon and Stars Timelapse Photography, Star Trails, Sunrises and Sunsets.",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Sun, Moon and Stars Timelapse Photography, Star Trails, Sunrises and Sunsets."
+    ]
   },
   {
     "id": "pFt3Iax1Npg",
     "title": "9pm - 12:15am 24th March Full Moon (Part 2)",
     "published": "2 years ago",
     "views": 15,
-    "playlist": "Uploads",
+    "playlist": "Sun, Moon and Stars Timelapse Photography, Star Trails, Sunrises and Sunsets.",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Sun, Moon and Stars Timelapse Photography, Star Trails, Sunrises and Sunsets."
+    ]
   },
   {
     "id": "ryTboux6YEY",
     "title": "8pm - 9pm Full Moon 24th March (part 1)",
     "published": "2 years ago",
     "views": 25,
-    "playlist": "Uploads",
+    "playlist": "Sun, Moon and Stars Timelapse Photography, Star Trails, Sunrises and Sunsets.",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Sun, Moon and Stars Timelapse Photography, Star Trails, Sunrises and Sunsets."
+    ]
   },
   {
     "id": "Ch0084q6PkE",
@@ -1827,20 +2196,24 @@ window.VIDEOS = [
     "title": "Monday 18th March 2024 - Sunset time-lapse",
     "published": "2 years ago",
     "views": 24,
-    "playlist": "Uploads",
+    "playlist": "Sun, Moon and Stars Timelapse Photography, Star Trails, Sunrises and Sunsets.",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Sun, Moon and Stars Timelapse Photography, Star Trails, Sunrises and Sunsets."
+    ]
   },
   {
     "id": "keJ3VJGe-Cc",
     "title": "Garden Timelapse - as the Sun turns to dark Rain clouds",
     "published": "2 years ago",
     "views": 27,
-    "playlist": "Uploads",
+    "playlist": "Sun, Moon and Stars Timelapse Photography, Star Trails, Sunrises and Sunsets.",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Sun, Moon and Stars Timelapse Photography, Star Trails, Sunrises and Sunsets."
+    ]
   },
   {
     "id": "WkENJsPS6lw",
@@ -1857,10 +2230,12 @@ window.VIDEOS = [
     "title": "Rainy Morning Drive to Grand Baie, Mauritius 🌧️🌺 (Real-Time 4K), 192 views – play Short",
     "published": "",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "Mauritius 🇲🇺 2026",
     "type": "short",
     "short": true,
-    "playlists": []
+    "playlists": [
+      "Mauritius 🇲🇺 2026"
+    ]
   },
   {
     "id": "Lhs_D3bAIVg",
@@ -1877,10 +2252,12 @@ window.VIDEOS = [
     "title": "The Great Chicken Heist (Gone Wrong) 🍗🚫 Ragdoll cats stunned., 249 views – play Short",
     "published": "",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "Ragdoll Cats - Smartie and Mittens",
     "type": "short",
     "short": true,
-    "playlists": []
+    "playlists": [
+      "Ragdoll Cats - Smartie and Mittens"
+    ]
   },
   {
     "id": "xnjuVawwWQ4",
@@ -1907,130 +2284,159 @@ window.VIDEOS = [
     "title": "⚓️ Inside the Abandoned Lighthouse Tower! (Mauritius 4K) #Shorts #Mauritius, 242 views – play Short",
     "published": "",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "2025",
     "type": "short",
     "short": true,
-    "playlists": []
+    "playlists": [
+      "2025",
+      "Mauritius 🇲🇺 2025"
+    ]
   },
   {
     "id": "KUrVY8CcU20",
     "title": "​Island Life: Sharing my Chicken with a Street Cat in Mauritius 🇲🇺, 1.5 thousand views – play Short",
     "published": "",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "2025",
     "type": "short",
     "short": true,
-    "playlists": []
+    "playlists": [
+      "2025"
+    ]
   },
   {
     "id": "wJI48n2iZDc",
     "title": "Welcome to Sunny 🌞 Mauritius 🇲🇺 & Welcome to Wet ⛈️ Mauritius (Part 2), 861 views – play Short",
     "published": "",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "2025",
     "type": "short",
     "short": true,
-    "playlists": []
+    "playlists": [
+      "2025"
+    ]
   },
   {
     "id": "ZJBRDfu8qjk",
     "title": "Welcome to Sunny 🌞 Mauritius 🇲🇺 & Welcome to Wet ⛈️ Mauritius (Part 1), 1.6 thousand views – play Short",
     "published": "",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "2025",
     "type": "short",
     "short": true,
-    "playlists": []
+    "playlists": [
+      "2025"
+    ]
   },
   {
     "id": "zn0e7eLMzK8",
     "title": "A relaxing walk listening to birds, at Sir Seewoosagur Ramgoolam Botanical Garden, Mauritius 🇲🇺, 296 views – play Short",
     "published": "",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "2025",
     "type": "short",
     "short": true,
-    "playlists": []
+    "playlists": [
+      "2025"
+    ]
   },
   {
     "id": "1DV57xLxQ64",
     "title": "Opening and drinking a Fresh Coconut at Pereybere Beach 🌴☀️ Mauritius 🇲🇺 December 2025, 240 views – play Short",
     "published": "",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "2025",
     "type": "short",
     "short": true,
-    "playlists": []
+    "playlists": [
+      "2025",
+      "Mauritius 🇲🇺 2025"
+    ]
   },
   {
     "id": "9PnkDnyVIxk",
     "title": "0° Latitude! 🌍 Crossing the Equator on my way to #Mauritius 🇲🇺 on  BA 2065, 1.2 thousand views – play Short",
     "published": "",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "2025",
     "type": "short",
     "short": true,
-    "playlists": []
+    "playlists": [
+      "2025",
+      "Mauritius 🇲🇺 2025"
+    ]
   },
   {
     "id": "FXtCCMe08g8",
     "title": "Humboldt (Donkey) #penguin #feeding time at #Scarborough #SEALIFE centre from #Underwater #tourism, 166 views – play Short",
     "published": "",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "2025",
     "type": "short",
     "short": true,
-    "playlists": []
+    "playlists": [
+      "2025"
+    ]
   },
   {
     "id": "SN4khgi6mLI",
     "title": "Scarborough's Cliff #Tram (Central Tramway Company). #holiday #fun #tourism, 1.2 thousand views – play Short",
     "published": "",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "2025",
     "type": "short",
     "short": true,
-    "playlists": []
+    "playlists": [
+      "2025"
+    ]
   },
   {
     "id": "7xTEcUqCPD0",
     "title": "Samsung #S25 Ultra Power Saving BUG? App's not saving. #s25ultra #Samsung #bug #help #error #android, 2.2 thousand views – play Short",
     "published": "",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "2025",
     "type": "short",
     "short": true,
-    "playlists": []
+    "playlists": [
+      "2025"
+    ]
   },
   {
     "id": "NxNeR1z_MJA",
     "title": "Big Blue Mitted #Ragdoll #Cat (Mittens) chasing a lazer pen. #fun #cute #play, 1.5 thousand views – play Short",
     "published": "",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "2025",
     "type": "short",
     "short": true,
-    "playlists": []
+    "playlists": [
+      "2025"
+    ]
   },
   {
     "id": "oBQariXilv0",
     "title": "First #climbing session in 20 yrs @ #Fenrock Wisbech. Can I still do this? #rockclimbing #bouldering, 745 views – play Short",
     "published": "",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "2025",
     "type": "short",
     "short": true,
-    "playlists": []
+    "playlists": [
+      "2025"
+    ]
   },
   {
     "id": "e_u_3hP7Q_M",
     "title": "A walk in a #beautiful #poppy field. #Roydoncommon, 329 views – play Short",
     "published": "",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "2025",
     "type": "short",
     "short": true,
-    "playlists": []
+    "playlists": [
+      "2025"
+    ]
   },
   {
     "id": "NAeqfhs29Sg",
@@ -2057,120 +2463,144 @@ window.VIDEOS = [
     "title": "A quick look at a Turkish Delight Factory, in #Selçuk, #Turkey #food #sweet #Factory #yummy #travel, 408 views – play Short",
     "published": "",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "Turkey May 2025",
     "type": "short",
     "short": true,
-    "playlists": []
+    "playlists": [
+      "Turkey May 2025"
+    ]
   },
   {
     "id": "2rt1SYWpx10",
     "title": "The last goodbye, to our beautiful Turkish Kitten. #kitten #cat #cute #love., 987 views – play Short",
     "published": "",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "Turkey May 2025",
     "type": "short",
     "short": true,
-    "playlists": []
+    "playlists": [
+      "Turkey May 2025"
+    ]
   },
   {
     "id": "17vjp7S0ANE",
     "title": "2 #kittens #grooming & watching each other & 1 #puppy have a standoff. #cute #cat #dog #pets #animal, 283 views – play Short",
     "published": "",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "Turkey May 2025",
     "type": "short",
     "short": true,
-    "playlists": []
+    "playlists": [
+      "Turkey May 2025"
+    ]
   },
   {
     "id": "jQCBtudr0W4",
     "title": "After 20 years back on the European #Diving Center #boat. Preview short #Turkey #snorkeling #Fethiye, 656 views – play Short",
     "published": "",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "Turkey May 2025",
     "type": "short",
     "short": true,
-    "playlists": []
+    "playlists": [
+      "Turkey May 2025"
+    ]
   },
   {
     "id": "4Mn2Wvr6qZs",
     "title": "Trying to feed a #puppy and #kitten at the same time. #cute #cat #dog #travel, 938 views – play Short",
     "published": "",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "Turkey May 2025",
     "type": "short",
     "short": true,
-    "playlists": []
+    "playlists": [
+      "Turkey May 2025"
+    ]
   },
   {
     "id": "9L6eW07FVF4",
     "title": "Funny fail - 'Perfect' parking in Ephesus, Turkey. Park on top of bollard #fail #car #funny #parking, 1.2 thousand views – play Short",
     "published": "",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "Turkey May 2025",
     "type": "short",
     "short": true,
-    "playlists": []
+    "playlists": [
+      "Turkey May 2025"
+    ]
   },
   {
     "id": "DFWssYraZ4s",
     "title": "Making a farmyard cat work hard for some treats. Open this bag! #cat #kitten #Fethiye #Göcek #travel, 229 views – play Short",
     "published": "",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "Turkey May 2025",
     "type": "short",
     "short": true,
-    "playlists": []
+    "playlists": [
+      "Turkey May 2025"
+    ]
   },
   {
     "id": "RDp2QsB7hDk",
     "title": "A puppy and a cat tries to steal their treats bag. #puppy #dog #cat #dog, 1.1 thousand views – play Short",
     "published": "",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "Turkey May 2025",
     "type": "short",
     "short": true,
-    "playlists": []
+    "playlists": [
+      "Turkey May 2025"
+    ]
   },
   {
     "id": "fd_2zdcD_gc",
     "title": "Will EasyJet let me take this puppy home? Beautiful puppy welcomes us back. #puppy #dogs #travelling, 875 views – play Short",
     "published": "",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "Turkey May 2025",
     "type": "short",
     "short": true,
-    "playlists": []
+    "playlists": [
+      "Turkey May 2025"
+    ]
   },
   {
     "id": "iQccDWLPVqc",
     "title": "Hello from our accommodation; Kekik Vadisi Cafe Kahvaltı Konaklama. #Turkey #travel #Göcek #Fethiye, 556 views – play Short",
     "published": "",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "Turkey May 2025",
     "type": "short",
     "short": true,
-    "playlists": []
+    "playlists": [
+      "Turkey May 2025"
+    ]
   },
   {
     "id": "Mj4ZTwRDwFY",
     "title": "Trying to treat a farmyard kitten while keeping puppies away #cats #kittens #puppies #Fethiye #gocek, 4.4 thousand views – play Short",
     "published": "",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "Turkey May 2025",
     "type": "short",
     "short": true,
-    "playlists": []
+    "playlists": [
+      "Turkey May 2025"
+    ]
   },
   {
     "id": "6lLKNiU8ZSk",
     "title": "HELP - Being held hostage... by 5 Puppies. (But don't try to rescue me). #puppy #dogs #puppies, 1.7 thousand views – play Short",
     "published": "",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "Turkey May 2025",
     "type": "short",
     "short": true,
-    "playlists": []
+    "playlists": [
+      "Turkey May 2025"
+    ]
   },
   {
     "id": "1TqDbJvC0-g",
@@ -2447,20 +2877,24 @@ window.VIDEOS = [
     "title": "Double R UK Ska & Reggae Perform Good Thing Going / Sugar Minott @Dersingham Social Club 22 Nov 2024, 392 views - play Short",
     "published": "",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "Double R UK Ska & Reggae at Dersingham Social Club  -  Nov 2024",
     "type": "short",
     "short": true,
-    "playlists": []
+    "playlists": [
+      "Double R UK Ska & Reggae at Dersingham Social Club  -  Nov 2024"
+    ]
   },
   {
     "id": "eEVjVigW0r0",
     "title": "Double R UK Ska & Reggae Perform Kingston Town by UB40 at Dersingham Social Club - 22 November 2024, 522 views - play Short",
     "published": "",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "Double R UK Ska & Reggae at Dersingham Social Club  -  Nov 2024",
     "type": "short",
     "short": true,
-    "playlists": []
+    "playlists": [
+      "Double R UK Ska & Reggae at Dersingham Social Club  -  Nov 2024"
+    ]
   },
   {
     "id": "x8ndoLDTSbE",
@@ -2557,40 +2991,48 @@ window.VIDEOS = [
     "title": "Going UNDER the beautiful Menzenschwander Waterfall, Germany 🇩🇪, 430 views - play Short",
     "published": "",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "Blackforest Trip - October 2024",
     "type": "short",
     "short": true,
-    "playlists": []
+    "playlists": [
+      "Blackforest Trip - October 2024"
+    ]
   },
   {
     "id": "cmp7ElYWIKc",
     "title": "Menzenschwander Waterfall, Germany. This is the top part, look out for the amazing bottom part., 671 views - play Short",
     "published": "",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "Blackforest Trip - October 2024",
     "type": "short",
     "short": true,
-    "playlists": []
+    "playlists": [
+      "Blackforest Trip - October 2024"
+    ]
   },
   {
     "id": "RYWpKIgB_NY",
     "title": "1 minute above the trees; the Schauinsland cable car (more to come). #cablecar #mountains #beautiful, 138 views - play Short",
     "published": "",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "Blackforest Trip - October 2024",
     "type": "short",
     "short": true,
-    "playlists": []
+    "playlists": [
+      "Blackforest Trip - October 2024"
+    ]
   },
   {
     "id": "U3tfCM2jULg",
     "title": "Schauinslandbahn - Bergstation Germanys highest & longest cable car 473m to 1219m, 223 views - play Short",
     "published": "",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "Blackforest Trip - October 2024",
     "type": "short",
     "short": true,
-    "playlists": []
+    "playlists": [
+      "Blackforest Trip - October 2024"
+    ]
   },
   {
     "id": "7OhgCHY18hs",
@@ -2617,30 +3059,36 @@ window.VIDEOS = [
     "title": "The large Drubba Cuckoo Clock in Titisee, Germany signals 6pm.#Cuckoo #clock #titisee, 321 views - play Short",
     "published": "",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "Blackforest Trip - October 2024",
     "type": "short",
     "short": true,
-    "playlists": []
+    "playlists": [
+      "Blackforest Trip - October 2024"
+    ]
   },
   {
     "id": "CeulvYlwjUY",
     "title": "Boarding the Channel Tunnel train from Folkestone to Calais #automobile #eurotunnel #travel #train, 531 views - play Short",
     "published": "",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "Blackforest Trip - October 2024",
     "type": "short",
     "short": true,
-    "playlists": []
+    "playlists": [
+      "Blackforest Trip - October 2024"
+    ]
   },
   {
     "id": "idd8XhlFtaY",
     "title": "Cute fluffy cat eating from our hands at the Purrr Cafe King's Lynn, 434 views - play Short",
     "published": "",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "Animals - Our Cats, plus Hedgehogs and anything else that is not too camera shy.",
     "type": "short",
     "short": true,
-    "playlists": []
+    "playlists": [
+      "Animals - Our Cats, plus Hedgehogs and anything else that is not too camera shy."
+    ]
   },
   {
     "id": "oACkUI6F1Ow",
@@ -2707,120 +3155,150 @@ window.VIDEOS = [
     "title": "Hedgehog feeding station with regular 'hog'dates for subscribers. (2.7k 2160p night cameras), 549 views - play Short",
     "published": "",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "Hedgehogs",
     "type": "short",
     "short": true,
-    "playlists": []
+    "playlists": [
+      "Hedgehogs"
+    ]
   },
   {
     "id": "oBCvgpA3ris",
     "title": "Gallotia galloti, aka Gallot's lizard & Tenerife lizard. At Lanzarote Cactus Garden - May 2023, 568 views - play Short",
     "published": "",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "Travelling in Lanzarote",
     "type": "short",
     "short": true,
-    "playlists": []
+    "playlists": [
+      "Travelling in Lanzarote",
+      "Animals - Our Cats, plus Hedgehogs and anything else that is not too camera shy."
+    ]
   },
   {
     "id": "c-6ZjGS50ys",
     "title": "Bluetit attacking trail camera before returning to its nest (in our wall) - May 2020, 508 views - play Short",
     "published": "",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "Garden Birds LIVE Camera highlights",
     "type": "short",
     "short": true,
-    "playlists": []
+    "playlists": [
+      "Garden Birds LIVE Camera highlights"
+    ]
   },
   {
     "id": "l8j5jMGHyPk",
     "title": "GO APE Sherwood Forest - Treetop Challenge PLUS +. The swinging tree trunks section. - June 2024, 993 views - play Short",
     "published": "",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "Travelling in England",
     "type": "short",
     "short": true,
-    "playlists": []
+    "playlists": [
+      "Travelling in England",
+      "GO Ape Sherwood Forest - Treetop Challenge PLUS + June 2024"
+    ]
   },
   {
     "id": "IsV1pB3bgTI",
     "title": "Smartie our Blue Colourpoint Ragdoll Cat becoming a Polar Explorer, 309 views - play Short",
     "published": "",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "Ragdoll Cats - Smartie and Mittens",
     "type": "short",
     "short": true,
-    "playlists": []
+    "playlists": [
+      "Ragdoll Cats - Smartie and Mittens",
+      "Animals - Our Cats, plus Hedgehogs and anything else that is not too camera shy."
+    ]
   },
   {
     "id": "-WpugnuYc7Q",
     "title": "Large Grasshopper climbing down. #nature #insects, 25 views - play Short",
     "published": "",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "Garden Wildlife",
     "type": "short",
     "short": true,
-    "playlists": []
+    "playlists": [
+      "Garden Wildlife",
+      "Animals - Our Cats, plus Hedgehogs and anything else that is not too camera shy."
+    ]
   },
   {
     "id": "Khs0_tgmqpg",
     "title": "Buff tailed bumble bee visits our southern blue globethistle, 430 views - play Short",
     "published": "",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "Garden Wildlife",
     "type": "short",
     "short": true,
-    "playlists": []
+    "playlists": [
+      "Garden Wildlife"
+    ]
   },
   {
     "id": "-gvhBqtHWxY",
     "title": "Bluepoint Ragdoll Smartie training for the Paris Cat Olympics (Highjump), 146 views - play Short",
     "published": "",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "Ragdoll Cats - Smartie and Mittens",
     "type": "short",
     "short": true,
-    "playlists": []
+    "playlists": [
+      "Ragdoll Cats - Smartie and Mittens",
+      "Animals - Our Cats, plus Hedgehogs and anything else that is not too camera shy."
+    ]
   },
   {
     "id": "lQK0mVXlJt8",
     "title": "Garden Birds fighting for the last of the food. Who will get the last seed? Filmed in 8K quality., 424 views - play Short",
     "published": "",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "Birds",
     "type": "short",
     "short": true,
-    "playlists": []
+    "playlists": [
+      "Birds"
+    ]
   },
   {
     "id": "-3GTq0buYHY",
     "title": "A table for 2? Spanish Sparrows eat lunch together. #birds #nature, 94 views - play Short",
     "published": "",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "Birds",
     "type": "short",
     "short": true,
-    "playlists": []
+    "playlists": [
+      "Birds"
+    ]
   },
   {
     "id": "dgiJarAKjBY",
     "title": "Cute baby hedgehog (hoglet) in our garden., 522 views - play Short",
     "published": "",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "Hedgehogs",
     "type": "short",
     "short": true,
-    "playlists": []
+    "playlists": [
+      "Hedgehogs",
+      "Animals - Our Cats, plus Hedgehogs and anything else that is not too camera shy."
+    ]
   },
   {
     "id": "ctxAKhuLsbk",
     "title": "ULTRA RARE - Aurora Borealis in Lanzarote. #auroraborealis #startrail #nightsky #timelapse, 156 views - play Short",
     "published": "",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "Travelling in Lanzarote",
     "type": "short",
     "short": true,
-    "playlists": []
+    "playlists": [
+      "Travelling in Lanzarote"
+    ]
   },
   {
     "id": "w4zogumBOEk",
@@ -2837,9 +3315,11 @@ window.VIDEOS = [
     "title": "Glenfinnan Viaduct on the Jacobite Steam Train, 160 views - play Short",
     "published": "",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "Travelling in Scotland",
     "type": "short",
     "short": true,
-    "playlists": []
+    "playlists": [
+      "Travelling in Scotland"
+    ]
   }
 ];

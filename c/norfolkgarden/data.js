@@ -1,5 +1,7 @@
 window.PLAYLISTS = [
-  "Uploads"
+  "Uploads",
+  "Norfolk Garden Tours",
+  "Front Garden in a minute or 2"
 ];
 window.VIDEOS = [
   {
@@ -37,10 +39,12 @@ window.VIDEOS = [
     "title": "🌿 NORFOLK GARDEN | Front Garden in a Minute or 2 | 6th March 2026 🌿 (Day 6)",
     "published": "9 mo ago",
     "views": 28,
-    "playlist": "Uploads",
+    "playlist": "Front Garden in a minute or 2",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Front Garden in a minute or 2"
+    ]
   },
   {
     "id": "BBmyjFvqKMg",
@@ -57,10 +61,12 @@ window.VIDEOS = [
     "title": "🌿 NORFOLK GARDEN | Front Garden in a Minute or 2 | 5th March 2026 🌿 (Day 5)",
     "published": "9 mo ago",
     "views": 29,
-    "playlist": "Uploads",
+    "playlist": "Front Garden in a minute or 2",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Front Garden in a minute or 2"
+    ]
   },
   {
     "id": "t5rc0Nd08TE",
@@ -77,50 +83,60 @@ window.VIDEOS = [
     "title": "🌿 NORFOLK GARDEN | Front Garden in a Minute or 2 | 4th March 2026 🌿 (Day 4)",
     "published": "9 mo ago",
     "views": 12,
-    "playlist": "Uploads",
+    "playlist": "Front Garden in a minute or 2",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Front Garden in a minute or 2"
+    ]
   },
   {
     "id": "E2lLIS2cDm0",
     "title": "🌿 NORFOLK GARDEN | Front Garden in a Minute or 2 | 3rd March 2026 🌿 (Day 3)",
     "published": "9 mo ago",
     "views": 32,
-    "playlist": "Uploads",
+    "playlist": "Front Garden in a minute or 2",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Front Garden in a minute or 2"
+    ]
   },
   {
     "id": "_JjR65tcFM4",
     "title": "🌿 NORFOLK GARDEN | Front Garden in a Minute or 2 | 2nd March 2026 (Day 2)",
     "published": "9 mo ago",
     "views": 56,
-    "playlist": "Uploads",
+    "playlist": "Front Garden in a minute or 2",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Front Garden in a minute or 2"
+    ]
   },
   {
     "id": "UL3K6BaSQTY",
     "title": "Norfolk Garden Walkthrough: My Vision for 2026 (Ponds, Roses & Wildlife)",
     "published": "9 mo ago",
     "views": 154,
-    "playlist": "Uploads",
+    "playlist": "Norfolk Garden Tours",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Norfolk Garden Tours"
+    ]
   },
   {
     "id": "fKiy9lUzypI",
     "title": "🌿 NORFOLK GARDEN | Front Garden in a Minute or 2 | 1st March 2026 🌿 (Day 1)",
     "published": "9 mo ago",
     "views": 31,
-    "playlist": "Uploads",
+    "playlist": "Front Garden in a minute or 2",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Front Garden in a minute or 2"
+    ]
   },
   {
     "id": "bZXbEDtsc10",
@@ -207,10 +223,12 @@ window.VIDEOS = [
     "title": "NORFOLK GARDEN March 6th. Find the full day Front Garden in a minute or 2 playlist. #norfolkgarden, 337 views – play Short",
     "published": "",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "Front Garden in a minute or 2",
     "type": "short",
     "short": true,
-    "playlists": []
+    "playlists": [
+      "Front Garden in a minute or 2"
+    ]
   },
   {
     "id": "u3jFLPl-pD4",
@@ -227,10 +245,12 @@ window.VIDEOS = [
     "title": "NORFOLK GARDEN March 5th. Find the full day Front Garden in a minute or 2 playlist. #norfolkgarden, 491 views – play Short",
     "published": "",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "Front Garden in a minute or 2",
     "type": "short",
     "short": true,
-    "playlists": []
+    "playlists": [
+      "Front Garden in a minute or 2"
+    ]
   },
   {
     "id": "rfYl4Hd0NBU",
@@ -247,20 +267,24 @@ window.VIDEOS = [
     "title": "NORFOLK GARDEN March 2nd. Find the full daily Front Garden in a minute or 2 playlist. #norfolkgarden, 1.7 thousand views – play Short",
     "published": "",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "Front Garden in a minute or 2",
     "type": "short",
     "short": true,
-    "playlists": []
+    "playlists": [
+      "Front Garden in a minute or 2"
+    ]
   },
   {
     "id": "vgnOaljsnyc",
     "title": "NORFOLK GARDEN March 3rd. Find the Front Garden in a minute or 2 to see it in full #norfolkgarden, 2.5 thousand views – play Short",
     "published": "",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "Front Garden in a minute or 2",
     "type": "short",
     "short": true,
-    "playlists": []
+    "playlists": [
+      "Front Garden in a minute or 2"
+    ]
   },
   {
     "id": "odlC0Vlyvik",
