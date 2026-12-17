@@ -57,23 +57,39 @@ input,select,textarea{font-size:16px!important}
 /* BV-MOBILE-INPUTS-END */
 @media(min-width:960px){body.bv-has-rail .topbar,body.bv-has-rail .skip-link{margin-left:208px}}
 
-/* Polished Beta Sign-Up Modal & Form */
-#appModal .mbox{max-width:560px;width:min(94vw,560px);border-radius:18px;background:linear-gradient(180deg,#111827 0%,#0b1120 100%);border:1px solid rgba(148,163,184,.24);box-shadow:0 24px 60px rgba(0,0,0,.65);padding:20px 22px}
-#appModal .mhead{padding-bottom:10px;border-bottom:1px solid rgba(148,163,184,.14)}
-#appForm{display:grid;gap:12px}
-#appForm .lbl{display:flex;flex-direction:column;gap:6px;font-size:.82rem;font-weight:600;color:#e2e8f0}
-#appForm input[type="text"],#appForm input[type="email"],#appForm select,#appForm textarea{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid rgba(148,163,184,.25);background:rgba(15,23,42,.9);color:#f8fafc;font-size:.88rem;transition:border-color .15s ease,box-shadow .15s ease}
-#appForm input:focus,#appForm select:focus,#appForm textarea:focus{outline:none;border-color:#38bdf8;box-shadow:0 0 0 3px rgba(56,189,248,.18)}
-#appForm .perkbox,#appForm .yt-preview,#appForm .subbox{border-radius:12px;padding:10px 12px;background:rgba(30,41,59,.55);border:1px solid rgba(148,163,184,.16)}
-#appForm .chk{display:flex;align-items:flex-start;gap:9px;padding:8px 10px;border-radius:10px;background:rgba(15,23,42,.55);border:1px solid rgba(148,163,184,.12);font-size:.82rem;color:#cbd5e1;cursor:pointer}
-#appForm .chk input[type="checkbox"]{margin-top:2px;accent-color:#38bdf8}
-#appForm .slug-box{display:flex;align-items:center;border-radius:10px;overflow:hidden;border:1px solid rgba(148,163,184,.25);background:rgba(15,23,42,.9)}
-#appForm .slug-prefix{padding:10px 11px;font-size:.8rem;color:#94a3b8;background:rgba(30,41,59,.75);border-right:1px solid rgba(148,163,184,.18);white-space:nowrap}
-#appForm .slug-box input{border:none !important;box-shadow:none !important;border-radius:0 !important;background:transparent !important}
-#appForm .slug-preview{font-size:.75rem;color:#38bdf8;font-weight:500}
-#appForm button[type="submit"]{margin-top:4px;padding:11px 16px;border-radius:11px;border:none;font-weight:700;font-size:.9rem;cursor:pointer;background:linear-gradient(135deg,#38bdf8 0%,#0284c7 100%);color:#04101c;box-shadow:0 8px 20px rgba(2,132,199,.32)}
-#appForm button[type="submit"]:hover{filter:brightness(1.06)}
 
+/* Welcoming Creator Beta Onboarding Modal */
+#appModal .mbox{max-width:620px;width:min(95vw,620px);border-radius:20px;background:radial-gradient(circle at top right,rgba(56,189,248,.14),transparent 45%),linear-gradient(180deg,#131c31 0%,#0b1220 100%);border:1px solid rgba(125,211,252,.22);box-shadow:0 28px 70px rgba(0,0,0,.72);padding:22px 24px}
+#appModal .mhead{padding-bottom:14px;border-bottom:1px solid rgba(148,163,184,.15)}
+.bv-live-hub-card{margin:14px 0 16px;padding:13px 15px;border-radius:14px;background:linear-gradient(135deg,rgba(14,165,233,.14),rgba(16,185,129,.08));border:1px solid rgba(125,211,252,.28)}
+.bv-live-hub-badge{font-size:.68rem;font-weight:700;letter-spacing:.06em;color:#7dd3fc;margin-bottom:4px}
+.bv-live-hub-title{font-size:1.02rem;font-weight:700;color:#f8fafc}
+.bv-live-hub-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;font-size:.78rem;color:#cbd5e1}
+#appForm{display:grid;grid-template-columns:1fr;gap:13px}
+@media (min-width:560px){
+  #appForm{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #appForm > label:has(#fTier),
+  #appForm > .perkbox,
+  #appForm > .yt-preview,
+  #appForm > label:has(#inpEmail),
+  #appForm > label:has(#inpSlug),
+  #appForm > label.chk,
+  #appForm > .subbox,
+  #appForm > button[type="submit"]{grid-column:1 / -1}
+}
+#appForm .lbl{display:flex;flex-direction:column;gap:6px;font-size:.82rem;font-weight:600;color:#e2e8f0}
+#appForm input[type="text"],#appForm input[type="email"],#appForm select,#appForm textarea{width:100%;box-sizing:border-box;padding:11px 13px;border-radius:11px;border:1px solid rgba(148,163,184,.24);background:rgba(15,23,42,.85);color:#f8fafc;font-size:.9rem;transition:border-color .16s ease,box-shadow .16s ease,background .16s ease}
+#appForm input:focus,#appForm select:focus,#appForm textarea:focus{outline:none;border-color:#38bdf8;background:rgba(15,23,42,.98);box-shadow:0 0 0 3px rgba(56,189,248,.2)}
+#appForm .perkbox,#appForm .yt-preview,#appForm .subbox{border-radius:13px;padding:12px 14px;background:rgba(30,41,59,.5);border:1px solid rgba(148,163,184,.16)}
+#appForm .chk{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:11px;background:rgba(15,23,42,.6);border:1px solid rgba(148,163,184,.14);font-size:.83rem;color:#e2e8f0;cursor:pointer;transition:border-color .15s ease,background .15s ease}
+#appForm .chk:hover{border-color:rgba(56,189,248,.38);background:rgba(30,41,59,.55)}
+#appForm .chk input[type="checkbox"]{margin-top:2px;accent-color:#38bdf8}
+#appForm .slug-box{display:flex;align-items:center;border-radius:11px;overflow:hidden;border:1px solid rgba(148,163,184,.24);background:rgba(15,23,42,.85)}
+#appForm .slug-prefix{padding:11px 12px;font-size:.8rem;color:#94a3b8;background:rgba(30,41,59,.8);border-right:1px solid rgba(148,163,184,.16);white-space:nowrap}
+#appForm .slug-box input{border:none !important;box-shadow:none !important;border-radius:0 !important;background:transparent !important}
+#appForm .slug-preview{font-size:.76rem;color:#7dd3fc;font-weight:500}
+#appForm button[type="submit"]{margin-top:6px;padding:13px 18px;border-radius:12px;border:none;font-weight:700;font-size:.95rem;cursor:pointer;background:linear-gradient(135deg,#38bdf8 0%,#34d399 100%);color:#04101c;box-shadow:0 10px 24px rgba(16,185,129,.25);transition:transform .15s ease,filter .15s ease}
+#appForm button[type="submit"]:hover{filter:brightness(1.06);transform:translateY(-1px)}
 </style>
 <!-- BV-SEO-START -->
 <link rel="canonical" href="https://beyondviews.co.uk/creators/">
@@ -148,21 +164,23 @@ input,select,textarea{font-size:16px!important}
 </div>
 
 <div class="modal" id="appModal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="mbox">
-  <div class="mhead">
-    <strong id="mTitle" style="font-size:1.05rem">Apply for a Beyond Views Hub</strong>
-    <div style="display:flex;gap:6px;align-items:center">
-      <button type="button" class="pill" id="mClose" aria-label="Close modal">✕ Close</button>
+  <div class="mhead" style="align-items:flex-start;gap:12px">
+    <div>
+      <div style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:.72rem;font-weight:700;letter-spacing:.04em;background:rgba(52,211,153,.14);color:#6ee7b7;border:1px solid rgba(52,211,153,.32);margin-bottom:8px">FREE 1-MONTH BETA • NO PAYMENT TODAY</div>
+      <strong id="mTitle" style="display:block;font-size:1.25rem;line-height:1.25;color:#f8fafc">Welcome — Let’s Build Your Creator Hub</strong>
+      <p style="font-size:.84rem;line-height:1.5;color:#cbd5e1;margin:6px 0 0">Give your videos, Shorts, playlists, and photo galleries a clean home of their own. Test it free for <strong style="color:#f8fafc">1 month</strong>—we only check in afterward to see if you’d like paid membership later.</p>
     </div>
+    <button type="button" class="pill" id="mClose" aria-label="Close modal">✕ Close</button>
   </div>
-  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 6px">
-    <span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:.75rem;font-weight:700;letter-spacing:.02em;background:rgba(56,189,248,.16);color:#7dd3fc;border:1px solid rgba(56,189,248,.35)">FREE BETA • 1-MONTH TRIAL</span>
-    <span style="font-size:.78rem;color:#94a3b8">No payment, deposit, or card required</span>
-  </div>
-  <p style="font-size:.84rem;line-height:1.5;color:#cbd5e1;margin:0 0 12px">Claim your hub link now and test it free for <strong style="color:#f8fafc">1 month</strong>. After the trial, we will simply ask if you want to stay on as a paid member once paid plans launch—no obligation during beta.</p>
-  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 14px;padding:10px;border-radius:12px;background:rgba(15,23,42,.75);border:1px solid rgba(148,163,184,.18);font-size:.75rem;color:#cbd5e1">
-    <div><strong style="display:block;color:#f8fafc;margin-bottom:2px">1. Claim Slug</strong>Reserve your hub URL free.</div>
-    <div><strong style="display:block;color:#f8fafc;margin-bottom:2px">2. 1-Month Beta</strong>See your videos &amp; hub live.</div>
-    <div><strong style="display:block;color:#f8fafc;margin-bottom:2px">3. Later Check-In</strong>Opt into paid only if desired.</div>
+
+  <div class="bv-live-hub-card" id="bvLiveHubPreview" aria-live="polite">
+    <div class="bv-live-hub-badge">YOUR FUTURE HUB</div>
+    <div class="bv-live-hub-title" id="bvPreviewTitle">Your Channel Name</div>
+    <div class="bv-live-hub-meta">
+      <span id="bvPreviewHandle">@yourhandle</span>
+      <span>•</span>
+      <span id="bvPreviewUrl">beyondviews.co.uk/c/your-name/</span>
+    </div>
   </div>
   <form class="fg" id="appForm">
     <label for="fTier" class="lbl">Selected Plan<select name="tier" id="fTier"><option>Creator Archive (£19/yr)</option><option>Creator + R2 Gallery (£35/yr)</option><option>Studio / Multi-Hub (£59/yr)</option></select></label>
@@ -449,7 +467,7 @@ input,select,textarea{font-size:16px!important}
     .finally(function(){subBtn.disabled=false;subBtn.textContent="Submit Application →";syncGate()});
   });
 })();
-</script><!-- BV-BUILD-STAMP: Updated: 2026-12-17 14:32:31 UTC (2026-12-17 14:32:31 GMT) --><!-- Updated: 2026-12-17 13:29:57 UTC (2026-12-17 13:29:57 GMT) --><!-- /BV-BUILD-STAMP -->
+</script><!-- BV-BUILD-STAMP: Updated: 2026-12-17 14:35:29 UTC (2026-12-17 14:35:29 GMT) --><!-- Updated: 2026-12-17 13:29:57 UTC (2026-12-17 13:29:57 GMT) --><!-- /BV-BUILD-STAMP -->
 <script>
 (function () {
   function enhanceCreatorCards() {
@@ -501,6 +519,6 @@ input,select,textarea{font-size:16px!important}
   </nav>
   <div>Beyond Views — Independent creator hubs &amp; archives.</div>
 
-  <div class="bv-build-stamp" style="margin-top:6px;font-size:.75rem;opacity:.72;">Updated: 2026-12-17 14:32:31 UTC (2026-12-17 14:32:31 GMT)</div>
+  <div class="bv-build-stamp" style="margin-top:6px;font-size:.75rem;opacity:.72;">Updated: 2026-12-17 14:35:29 UTC (2026-12-17 14:35:29 GMT)</div>
 </footer>
 </html>
