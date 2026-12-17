@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>Beyond Views — Ops Control Hub</title>
+  <style>
+    :root{
+      --bg:#090d16;--surface:#111827;--surface2:#0f172a;--text:#f1f5f9;
+      --muted:#94a3b8;--line:rgba(148,163,184,.16);--accent:#38bdf8;
+      --ok:#10b981;--danger:#ef4444
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.5;min-height:100vh}
+    a{color:inherit}
+    .topbar{
+      position:sticky;top:0;z-index:30;background:rgba(10,15,26,.94);
+      backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+      padding:10px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px
+    }
+    .brand{display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;font-size:.98rem}
+    .pills{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+    .pill{
+      text-decoration:none;font-size:.82rem;font-weight:600;padding:7px 12px;border-radius:999px;
+      background:rgba(255,255,255,.06);border:1px solid var(--line);color:inherit;cursor:pointer;
+      min-height:36px;display:inline-flex;align-items:center;gap:6px
+    }
+    .pill:hover{border-color:var(--accent);color:var(--accent)}
+    .pill-danger{color:#fecaca;border-color:rgba(239,68,68,.35);background:rgba(127,29,29,.25)}
+    .wrap{max-width:1080px;margin:0 auto;padding:24px 16px 60px}
+    .gate{
+      max-width:440px;margin:60px auto;background:var(--surface);border:1px solid var(--line);
+      border-radius:18px;padding:26px;text-align:center
+    }
+    .gate input{
+      width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);
+      background:var(--surface2);color:#fff;font-size:16px;margin-bottom:12px
+    }
+    .btn{
+      padding:10px 16px;border-radius:999px;border:0;background:var(--accent);color:#06131f;
+      font-weight:800;cursor:pointer;text-decoration:none;font-size:.86rem;display:inline-flex;
+      align-items:center;justify-content:center;gap:6px;min-height:42px
+    }
+    .btn-block{width:100%}.btn-sec{background:#1e293b;color:#f1f5f9;border:1px solid var(--line)}
+    .btn-sm{padding:6px 12px;font-size:.78rem;min-height:34px}
+    .head-row{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-bottom:24px}
+    .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
+    .card h3{margin:0;font-size:1.05rem;display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .card p{margin:0;color:var(--muted);font-size:.86rem}
+    .tag{font-size:.68rem;font-weight:800;padding:3px 8px;border-radius:999px;background:#1e293b;color:var(--accent);text-transform:uppercase}
+    .tag-ok{background:rgba(16,185,129,.15);color:#6ee7b7}
+    .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+    .section-title{font-size:1.1rem;margin:26px 0 12px;color:#e2e8f0}
+    .cmd-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+    .cmd-row code{font-family:ui-monospace,monospace;font-size:.82rem;color:#bae6fd;word-break:break-all}
+    .status-msg{font-size:.82rem;color:var(--ok);margin-top:8px;min-height:18px}
+    .hidden{display:none!important}
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <a class="brand" href="../">Beyond Views <span class="tag">OPS</span></a>
+    <div class="pills">
+      <a class="pill" href="../">Public Site</a>
+      <a class="pill" href="../creators/admin.html">Creators Admin</a>
+      <a class="pill" href="../admin.html">Root Admin</a>
+      <a class="pill" href="../c/adventures-of-ian/stats.html">Stats: Ian</a>
+      <button type="button" class="pill pill-danger hidden" id="logoutBtn">Lock</button>
+    </div>
+  </nav>
+  <main class="wrap">
+    <section class="gate" id="loginGate">
+      <h1>Ops Control Hub</h1>
+      <p>Enter your admin token to unlock your back-end hub and pre-fill it for this tab.</p>
+      <form id="loginForm">
+        <input id="tokInput" type="password" placeholder="Admin token" autocomplete="current-password" required>
+        <button class="btn btn-block" type="submit">Unlock Ops Hub</button>
+      </form>
+      <div class="status-msg" id="loginHint"></div>
+    </section>
+    <section id="dashboard" class="hidden">
+      <div class="head-row">
+        <div><h1>Back-End Control Hub</h1><p>Admin pages, creator stats, live hubs, and NAS commands.</p></div>
+        <span class="tag tag-ok">Session active</span>
+      </div>
+      <h2 class="section-title">Admin &amp; Edge</h2>
+      <div class="grid">
+        <div class="card"><h3>Creator Applications <span class="tag">Primary</span></h3><p>Manage incoming creator applications.</p><div class="actions"><a class="btn btn-sm" href="../creators/admin.html">Creators Admin</a></div></div>
+        <div class="card"><h3>Root Admin <span class="tag">Legacy</span></h3><p>Direct link to root admin page.</p><div class="actions"><a class="btn btn-sec btn-sm" href="../admin.html">Root Admin</a></div></div>
+        <div class="card"><h3>Cloudflare <span class="tag">Edge</span></h3><p>Cache Rules, DNS, and Access.</p><div class="actions"><a class="btn btn-sec btn-sm" href="https://dash.cloudflare.com/" target="_blank" rel="noopener">Cloudflare</a></div></div>
+      </div>
+      <h2 class="section-title">Creator Stats &amp; Hubs</h2>
+      <div class="grid">
+        <div class="card"><h3>Adventures of Ian <span class="tag tag-ok">Flagship</span></h3><p>Stats, hub home, and video archive.</p><div class="actions"><a class="btn btn-sm" href="../c/adventures-of-ian/stats.html">Stats</a><a class="btn btn-sec btn-sm" href="../c/adventures-of-ian/">Hub</a><a class="btn btn-sec btn-sm" href="../c/adventures-of-ian/videos.html">Videos</a></div></div>
+        <div class="card"><h3>Norfolk Garden <span class="tag tag-ok">Live</span></h3><p>Stats, hub home, and video archive.</p><div class="actions"><a class="btn btn-sm" href="../c/norfolkgarden/stats.html">Stats</a><a class="btn btn-sec btn-sm" href="../c/norfolkgarden/">Hub</a><a class="btn btn-sec btn-sm" href="../c/norfolkgarden/videos.html">Videos</a></div></div>
+        <div class="card"><h3>Woodsy's Woodshop <span class="tag tag-ok">Live</span></h3><p>Stats, hub home, and video archive.</p><div class="actions"><a class="btn btn-sm" href="../c/woodsyswoodshop/stats.html">Stats</a><a class="btn btn-sec btn-sm" href="../c/woodsyswoodshop/">Hub</a><a class="btn btn-sec btn-sm" href="../c/woodsyswoodshop/videos.html">Videos</a></div></div>
+      </div>
+      <h2 class="section-title">NAS Commands</h2>
+      <div class="cmd-row"><code>/volume1/scripts/sync-all-hubs.sh</code><button class="btn btn-sec btn-sm copy-btn" data-cmd="/volume1/scripts/sync-all-hubs.sh">Copy</button></div>
+      <div class="cmd-row"><code>/volume1/scripts/stamp-html.sh /volume1/git/beyondviews-site</code><button class="btn btn-sec btn-sm copy-btn" data-cmd="/volume1/scripts/stamp-html.sh /volume1/git/beyondviews-site">Copy</button></div>
+      <div class="status-msg" id="copyStatus"></div>
+    </section>
+  </main>
+  <script>
+    (function(){
+      var KEY="bv_admin_tok",gate=document.getElementById("loginGate"),dash=document.getElementById("dashboard"),
+          logoutBtn=document.getElementById("logoutBtn"),form=document.getElementById("loginForm"),
+          tokInput=document.getElementById("tokInput"),copyStatus=document.getElementById("copyStatus");
+      function unlock(){gate.classList.add("hidden");dash.classList.remove("hidden");logoutBtn.classList.remove("hidden")}
+      function lock(){dash.classList.add("hidden");logoutBtn.classList.add("hidden");gate.classList.remove("hidden");tokInput.value=""}
+      sessionStorage.getItem(KEY)?unlock():lock();
+      form.addEventListener("submit",function(e){e.preventDefault();var v=tokInput.value.trim();if(v){sessionStorage.setItem(KEY,v);unlock()}});
+      logoutBtn.addEventListener("click",function(){sessionStorage.removeItem(KEY);lock()});
+      document.querySelectorAll(".copy-btn").forEach(function(b){b.addEventListener("click",function(){
+        var c=b.getAttribute("data-cmd");navigator.clipboard.writeText(c).then(function(){copyStatus.textContent="Copied: "+c});
+      })});
+    })();
+  </script>
+<!-- BV-BUILD-STAMP --><div class="bv-build-stamp" style="text-align:center;font-size:11px;line-height:1.4;color:rgba(148,163,184,.55);padding:10px 12px;user-select:none;">Updated: 2026-12-17 08:42:34 UTC (2026-12-17 08:42:34 GMT)</div><!-- /BV-BUILD-STAMP -->
+</body>
+</html>
