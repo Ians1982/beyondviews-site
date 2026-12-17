@@ -107,8 +107,8 @@ input,select,textarea{font-size:16px!important}
 
   <h2>Indexed Creators</h2>
   <div class="dir-controls">
-    <label class="lbl">Search creators<input id="dirSearch" type="search" placeholder="Search by name, handle, or bio…"></label>
-    <label class="lbl">Status<select id="dirStatus"><option value="active">Active hubs</option><option value="all">All listed</option></select></label>
+    <label for="dirSearch" class="lbl">Search creators<input id="dirSearch" type="search" placeholder="Search by name, handle, or bio…"></label>
+    <label for="dirStatus" class="lbl">Status<select id="dirStatus"><option value="active">Active hubs</option><option value="all">All listed</option></select></label>
   </div>
   <div class="dir-count" id="dirCount"></div>
   <div class="grid" id="creatorsGrid"></div>
@@ -150,10 +150,10 @@ input,select,textarea{font-size:16px!important}
   </div>
   <p style="font-size:.82rem;color:var(--muted);margin:6px 0 0">Submit your channel details now—you can pay the setup deposit on Ko-fi now or after submitting (we will send a reminder if unpaid). Remaining balance is requested once your hub goes live.</p>
   <form class="fg" id="appForm">
-    <label class="lbl">Selected Plan<select name="tier" id="fTier"><option>Creator Archive (£19/yr)</option><option>Creator + R2 Gallery (£35/yr)</option><option>Studio / Multi-Hub (£59/yr)</option></select></label>
+    <label for="fTier" class="lbl">Selected Plan<select name="tier" id="fTier"><option>Creator Archive (£19/yr)</option><option>Creator + R2 Gallery (£35/yr)</option><option>Studio / Multi-Hub (£59/yr)</option></select></label>
     <div class="perkbox" id="perkBox"></div>
-    <label class="lbl">Channel Name *<input type="text" name="channelName" id="inpChannelName" required placeholder="e.g. Adventures of Ian"></label>
-    <label class="lbl">YouTube @handle or Channel URL *<input type="text" name="handle" id="inpHandle" required placeholder="e.g. @Adventures_of_Ian"></label>
+    <label for="inpChannelName" class="lbl">Channel Name *<input type="text" name="channelName" id="inpChannelName" required placeholder="e.g. Adventures of Ian"></label>
+    <label for="inpHandle" class="lbl">YouTube @handle or Channel URL *<input type="text" name="handle" id="inpHandle" autocomplete="url" required placeholder="e.g. @Adventures_of_Ian"></label>
     <div class="yt-preview" id="ytPreview">
       <div class="yt-preview-meta">
         <span class="yt-preview-url" id="ytPreviewUrl"></span>
@@ -161,28 +161,28 @@ input,select,textarea{font-size:16px!important}
       </div>
       <a class="yt-test-link" id="ytPreviewLink" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">Open YouTube ↗</a>
     </div>
-    <label class="lbl">Your Contact Email *<input type="email" name="email" required placeholder="you@example.com"></label>
-    <label class="lbl">Preferred URL Slug
+    <label for="inpEmail" class="lbl">Your Contact Email *<input type="email" name="email" id="inpEmail" autocomplete="email" inputmode="email" required placeholder="you@example.com"></label>
+    <label for="inpSlug" class="lbl">Preferred URL Slug
       <span class="slug-box">
         <span class="slug-prefix">beyondviews.co.uk/c/</span>
         <input type="text" name="slug" id="inpSlug" placeholder="your-name" autocomplete="off">
       </span>
       <span class="slug-preview" id="slugPreview">Exact link: https://beyondviews.co.uk/c/your-name/</span>
     </label>
-    <label class="chk"><input type="checkbox" name="optExtraNotify" id="chkNotify"><span>Also notify me via WhatsApp / Telegram / Discord when my hub goes live</span></label>
-    <div class="subbox" id="boxNotify"><label class="lbl">WhatsApp Number (with country code) or Telegram / Discord ID *<input type="text" name="extraContact" id="inpNotify" placeholder="e.g. +44 7700 900077 or @telegram_handle"></label></div>
-    <label class="chk"><input type="checkbox" name="optDrive" id="chkDrive"><span>I have shared Google Drive photo folder link(s) for an R2 gallery</span></label>
-    <div class="subbox" id="boxDrive"><label class="lbl">Shared Google Drive Folder Link(s) *<textarea name="driveLinks" id="inpDrive" rows="2" placeholder="https://drive.google.com/drive/folders/... (set sharing to Anyone with the link)"></textarea></label></div>
-    <label class="chk"><input type="checkbox" name="optMulti" id="chkMulti"><span>I want multiple YouTube channels combined</span></label>
-    <div class="subbox" id="boxMulti"><label class="lbl">Additional YouTube @handles or Channel URLs *<textarea name="extraChannels" id="inpMulti" rows="2" placeholder="List extra @handles or channel URLs"></textarea></label></div>
-    <label class="lbl">Notes (optional)<textarea name="notes" id="inpNotes" rows="2" placeholder="Anything else about your channel or playlists…"></textarea></label>
+    <label for="chkNotify" class="chk"><input type="checkbox" name="optExtraNotify" id="chkNotify"><span>Also notify me via WhatsApp / Telegram / Discord when my hub goes live</span></label>
+    <div class="subbox" id="boxNotify"><label for="inpNotify" class="lbl">WhatsApp Number (with country code) or Telegram / Discord ID *<input type="text" name="extraContact" id="inpNotify" autocomplete="tel" inputmode="tel" placeholder="e.g. +44 7700 900077 or @telegram_handle"></label></div>
+    <label for="chkDrive" class="chk"><input type="checkbox" name="optDrive" id="chkDrive"><span>I have shared Google Drive photo folder link(s) for an R2 gallery</span></label>
+    <div class="subbox" id="boxDrive"><label for="inpDrive" class="lbl">Shared Google Drive Folder Link(s) *<textarea name="driveLinks" id="inpDrive" rows="2" placeholder="https://drive.google.com/drive/folders/... (set sharing to Anyone with the link)"></textarea></label></div>
+    <label for="chkMulti" class="chk"><input type="checkbox" name="optMulti" id="chkMulti"><span>I want multiple YouTube channels combined</span></label>
+    <div class="subbox" id="boxMulti"><label for="inpMulti" class="lbl">Additional YouTube @handles or Channel URLs *<textarea name="extraChannels" id="inpMulti" rows="2" placeholder="List extra @handles or channel URLs"></textarea></label></div>
+    <label for="inpNotes" class="lbl">Notes (optional)<textarea name="notes" id="inpNotes" rows="2" placeholder="Anything else about your channel or playlists…"></textarea></label>
     <div class="gatebox" id="depositGate">
       <div id="gateInfo" style="font-size:.82rem;color:#e2e8f0"></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
         <a class="btn btn-sec" id="payDepositBtn" href="https://ko-fi.com/beyondviews" target="_blank" rel="noopener noreferrer">Pay £5 Deposit on Ko-fi ↗</a>
       </div>
-      <label class="lbl">Ko-fi Receipt ID (if you've already paid)
-        <input type="text" name="depositRef" id="inpDepositRef" placeholder="Ko-fi receipt ID (if you've paid) or Ko-fi receipt ID">
+      <label for="inpDepositRef" class="lbl">Ko-fi Receipt ID (if you've already paid)
+        <input type="text" name="depositRef" id="inpDepositRef" placeholder="e.g. KFI-123456">
       </label>
     </div>
     <div id="fMsg" style="font-size:.84rem;display:none"></div>
@@ -434,7 +434,7 @@ input,select,textarea{font-size:16px!important}
     .finally(function(){subBtn.disabled=false;subBtn.textContent="Submit Application →";syncGate()});
   });
 })();
-</script><!-- BV-BUILD-STAMP --><!-- Updated: 2026-12-17 13:22:24 UTC (2026-12-17 13:22:24 GMT) --><!-- /BV-BUILD-STAMP -->
+</script><!-- BV-BUILD-STAMP --><!-- Updated: 2026-12-17 13:24:46 UTC (2026-12-17 13:24:46 GMT) --><!-- /BV-BUILD-STAMP -->
 <script>
 (function () {
   function enhanceCreatorCards() {

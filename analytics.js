@@ -68,3 +68,5 @@
   else if(c!=="no") showBanner();
   window.bvAnalyticsSettings=function(){ setConsent(""); stopAndForget(); showBanner(); };
 })();
+
+(function(){function s(){if(!document.querySelector(".mobile-cta"))return;document.querySelectorAll("[id*=consent i],[class*=consent i],[id*=cookie i],[class*=cookie i]").forEach(function(e){if(getComputedStyle(e).position==="fixed")e.style.bottom="calc(84px + env(safe-area-inset-bottom))";});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",s,{once:true});else s();window.addEventListener("load",s,{once:true});})();
