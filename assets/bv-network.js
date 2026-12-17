@@ -258,11 +258,11 @@
       '<div style="font-size:1rem;font-weight:700;color:#f8fafc;margin-bottom:4px">Not ready for a hub yet? Join the launch list.</div>',
       '<div style="font-size:.82rem;color:#94a3b8">Own your audience beyond the algorithm. Get founding creator updates and early invites. <a href="/terms/#uk-gdpr-privacy" style="color:#7dd3fc;text-decoration:underline">Privacy &amp; unsubscribe anytime</a>.</div>',
     '</div>',
-    '<form id="bv-launch-form" action="https://buttondown.com/api/emails/embed-subscribe/beyondviews" method="post" target="_blank" style="display:flex;flex-wrap:wrap;gap:8px;flex:1;min-width:280px;max-width:470px">',
-      '<input type="text" name="metadata__name" placeholder="Name or channel" style="flex:1;min-width:130px;padding:10px 12px;border-radius:10px;border:1px solid rgba(148,163,184,.3);background:#090d16;color:#f8fafc;font-size:.86rem">',
-      '<input id="bv-launch-email" type="email" name="email" required placeholder="you@channel.com" style="flex:1.2;min-width:165px;padding:10px 12px;border-radius:10px;border:1px solid rgba(148,163,184,.3);background:#090d16;color:#f8fafc;font-size:.86rem">',
+    '<form id="bv-launch-form" action="https://buttondown.com/api/emails/embed-subscribe/beyondviews" method="post" style="display:flex;flex-wrap:wrap;gap:8px;flex:1;min-width:0;width:100%;max-width:470px">',
+      '<input type="text" name="metadata__name" placeholder="Name or channel" style="flex:1;min-width:130px;padding:10px 12px;border-radius:10px;border:1px solid rgba(148,163,184,.3);background:#090d16;color:#f8fafc;font-size:16px">',
+      '<input id="bv-launch-email" type="email" name="email" required placeholder="you@channel.com" style="flex:1.2;min-width:165px;padding:10px 12px;border-radius:10px;border:1px solid rgba(148,163,184,.3);background:#090d16;color:#f8fafc;font-size:16px">',
       '<input type="hidden" name="embed" value="1">',
-      '<button type="submit" style="padding:10px 16px;border-radius:10px;border:0;background:#38bdf8;color:#082f49;font-weight:700;font-size:.86rem;cursor:pointer">Join List</button>',
+      '<button type="submit" style="padding:10px 16px;border-radius:10px;border:0;background:#38bdf8;color:#082f49;font-weight:700;font-size:16px;cursor:pointer">Join List</button>',
     '</form>'
   ].join("");
 
