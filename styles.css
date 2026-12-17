@@ -337,3 +337,35 @@ body.collection-mode #archive { display: none !important; }
 body.collection-mode #destinations { padding-top: 14px; min-height: 75vh; }
 body.collection-mode #hubDrawer { display: block !important; margin-top: 0; animation: bvFadeIn .2s ease; }
 @keyframes bvFadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+/* BV-MOBILE-P0-START */
+@media (max-width:759px){
+  .bv-multipage-nav,.topbar-stats{display:none!important}
+  .topbar-inner{flex-wrap:nowrap;padding:8px 12px;gap:8px}
+  .topbar .pill-btn:not(.pill-yt){display:none}
+  .brand small{display:none}
+
+  .menu-toggle,.pill-btn{min-height:44px;padding:10px 14px}
+  .btn-primary,.btn-ghost{min-height:48px;padding:12px 18px;font-size:.92rem}
+  .sidenav a,.sidenav button.rail-item{padding:13px 12px;font-size:.95rem;min-height:44px}
+  .qbtn{min-height:44px;padding:10px 16px}
+  .save-btn,.watch-btn{min-height:44px;padding:10px 12px;font-size:.8rem}
+  .pl-filter{min-height:44px;padding:9px 8px 9px 12px}
+  .pl-ext{min-height:44px;display:inline-flex;align-items:center;padding:0 12px 0 6px}
+
+  input,select,textarea{font-size:16px}
+}
+
+@media (min-width:760px){
+  input,select,textarea{font-size:.88rem}
+}
+
+@media (max-width:619px){
+  .videos,.creators-grid,.hubs,.featured-grid,.galleries{grid-template-columns:repeat(2,1fr);gap:10px}
+  .vid-body{padding:9px 10px 10px;gap:4px}
+  .vid-title{font-size:.82rem;-webkit-line-clamp:2}
+  .meta{font-size:.72rem}
+  .pl-links{display:none}
+  .creator-body,.hub-body{padding:10px}
+  .creator-bio,.hub-sub{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+}
+/* BV-MOBILE-P0-END */
