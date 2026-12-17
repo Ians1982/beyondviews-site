@@ -17,6 +17,22 @@ export default {
       }
       return new Response("Method Not Allowed", { status: 405 });
     }
-    return env.ASSETS.fetch(request);
+
+    const res = await env.ASSETS.fetch(request);
+    if (res.status === 404) {
+      const notFoundReq = new Request(new URL("/404.html", url.origin).toString(), {
+        method: "GET",
+        headers: request.headers
+      });
+      const notFoundRes = await env.ASSETS.fetch(notFoundReq);
+      const headers = new Headers(notFoundRes.headers);
+      headers.set("cache-control", "no-store");
+      return new Response(notFoundRes.body, {
+        status: 404,
+        statusText: "Not Found",
+        headers
+      });
+    }
+    return res;
   }
 };
