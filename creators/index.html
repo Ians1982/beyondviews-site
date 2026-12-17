@@ -58,7 +58,7 @@ input,select,textarea{font-size:16px!important}
 </style>
 <!-- BV-SEO-START -->
 <link rel="canonical" href="https://beyondviews.co.uk/creators/">
-<meta name="description" content="Searchable creator video archives, photo galleries, and permanent creator hubs beyond the algorithm.">
+<meta name="description" content="Get a searchable archive hub for your YouTube back catalogue from £19/year. Refundable deposit, live within 24 hours, built by a creator.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Beyond Views">
 <meta property="og:title" content="Beyond Views — Creator Video Archives, Galleries &amp; Hubs">
@@ -86,7 +86,8 @@ input,select,textarea{font-size:16px!important}
 <!-- BV-SEO-END -->
 <meta name="theme-color" content="#0b1120">
 </head><body>
-  <a class="skip-link" href="#main">Skip to main content</a>
+<main id="main-content">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 <nav class="topbar"><a href="../" style="text-decoration:none;font-weight:700">🧭 Beyond Views</a><div class="pills"><a class="pill" href="../">Home</a><a class="pill" href="../videos/">Videos</a><a class="pill" href="../shorts/">Last 10</a><a class="pill" href="../galleries/">Galleries</a><a class="pill active" href="./">Creators</a><a class="pill" href="#faq">Q&amp;A</a></div></nav>
 <div class="wrap">
   <section class="hero">
@@ -131,7 +132,7 @@ input,select,textarea{font-size:16px!important}
     </details>
     <details class="faq">
       <summary>What happens if a hub isn't paid or I want to change details later?</summary>
-      <p>Unpaid hubs are removed after 48 hours once the launch notice goes out. Once active, new public uploads sync automatically, and you can reach out if you need to adjust your slug, channels, or gallery links.</p>
+      <p>We hold your slug for 48 hours while your deposit is sorted once the launch notice goes out. Once active, new public uploads sync automatically, and you can reach out if you need to adjust your slug, channels, or gallery links.</p>
     </details>
     <details class="faq">
       <summary>Do I need to know how to code or manage servers?</summary>
@@ -180,7 +181,7 @@ input,select,textarea{font-size:16px!important}
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
         <a class="btn btn-sec" id="payDepositBtn" href="https://ko-fi.com/beyondviews" target="_blank" rel="noopener noreferrer">Pay £5 Deposit on Ko-fi ↗</a>
       </div>
-      <label class="lbl">Ko-fi Reference or Test Code (if you've already paid)
+      <label class="lbl">Ko-fi Receipt ID (if you've already paid)
         <input type="text" name="depositRef" id="inpDepositRef" placeholder="Ko-fi receipt ID (if you've paid) or Ko-fi receipt ID">
       </label>
     </div>
@@ -370,7 +371,7 @@ input,select,textarea{font-size:16px!important}
     var cfg=DEPOSIT_TIERS[fTier.value]||DEPOSIT_TIERS["Creator Archive (£19/yr)"];
     payBtn.href=cfg.url;
     payBtn.textContent="Pay "+cfg.deposit+" Deposit on Ko-fi ↗";
-    gateInfo.innerHTML="<strong>Setup deposit: "+cfg.deposit+"</strong> (remaining <strong>"+cfg.balance+"</strong> balance due once live). Enter a Ko-fi reference or <code>TEST-KOFI-0002</code>, or leave blank to submit as unpaid/pending.";
+    gateInfo.innerHTML="<strong>Setup deposit: "+cfg.deposit+"</strong> (remaining <strong>"+cfg.balance+"</strong> balance due once live). Enter your Ko-fi receipt ID, or leave blank to submit as unpaid/pending — we'll send you the deposit details.";
     subBtn.disabled=false;
   }
   function syncPlan(){
@@ -433,7 +434,7 @@ input,select,textarea{font-size:16px!important}
     .finally(function(){subBtn.disabled=false;subBtn.textContent="Submit Application →";syncGate()});
   });
 })();
-</script><!-- BV-BUILD-STAMP --><!-- Updated: 2026-12-17 13:04:38 UTC (2026-12-17 13:04:38 GMT) --><!-- /BV-BUILD-STAMP -->
+</script><!-- BV-BUILD-STAMP --><!-- Updated: 2026-12-17 13:20:14 UTC (2026-12-17 13:20:14 GMT) --><!-- /BV-BUILD-STAMP -->
 <script>
 (function () {
   function enhanceCreatorCards() {
@@ -470,4 +471,5 @@ input,select,textarea{font-size:16px!important}
 </script>
 <script defer src="/assets/bv-shell.js"></script>
 <script src="/assets/bv-network.js" defer></script>
+</main>
 </body></html>

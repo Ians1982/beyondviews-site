@@ -6,3 +6,4 @@ Disallow: /c/template/
 Disallow: /ops/
 
 Sitemap: https://beyondviews.co.uk/sitemap.xml
+Disallow: /creators/admin
