@@ -56,6 +56,24 @@ input,select,textarea{font-size:16px!important}
 }
 /* BV-MOBILE-INPUTS-END */
 @media(min-width:960px){body.bv-has-rail .topbar,body.bv-has-rail .skip-link{margin-left:208px}}
+
+/* Polished Beta Sign-Up Modal & Form */
+#appModal .mbox{max-width:560px;width:min(94vw,560px);border-radius:18px;background:linear-gradient(180deg,#111827 0%,#0b1120 100%);border:1px solid rgba(148,163,184,.24);box-shadow:0 24px 60px rgba(0,0,0,.65);padding:20px 22px}
+#appModal .mhead{padding-bottom:10px;border-bottom:1px solid rgba(148,163,184,.14)}
+#appForm{display:grid;gap:12px}
+#appForm .lbl{display:flex;flex-direction:column;gap:6px;font-size:.82rem;font-weight:600;color:#e2e8f0}
+#appForm input[type="text"],#appForm input[type="email"],#appForm select,#appForm textarea{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid rgba(148,163,184,.25);background:rgba(15,23,42,.9);color:#f8fafc;font-size:.88rem;transition:border-color .15s ease,box-shadow .15s ease}
+#appForm input:focus,#appForm select:focus,#appForm textarea:focus{outline:none;border-color:#38bdf8;box-shadow:0 0 0 3px rgba(56,189,248,.18)}
+#appForm .perkbox,#appForm .yt-preview,#appForm .subbox{border-radius:12px;padding:10px 12px;background:rgba(30,41,59,.55);border:1px solid rgba(148,163,184,.16)}
+#appForm .chk{display:flex;align-items:flex-start;gap:9px;padding:8px 10px;border-radius:10px;background:rgba(15,23,42,.55);border:1px solid rgba(148,163,184,.12);font-size:.82rem;color:#cbd5e1;cursor:pointer}
+#appForm .chk input[type="checkbox"]{margin-top:2px;accent-color:#38bdf8}
+#appForm .slug-box{display:flex;align-items:center;border-radius:10px;overflow:hidden;border:1px solid rgba(148,163,184,.25);background:rgba(15,23,42,.9)}
+#appForm .slug-prefix{padding:10px 11px;font-size:.8rem;color:#94a3b8;background:rgba(30,41,59,.75);border-right:1px solid rgba(148,163,184,.18);white-space:nowrap}
+#appForm .slug-box input{border:none !important;box-shadow:none !important;border-radius:0 !important;background:transparent !important}
+#appForm .slug-preview{font-size:.75rem;color:#38bdf8;font-weight:500}
+#appForm button[type="submit"]{margin-top:4px;padding:11px 16px;border-radius:11px;border:none;font-weight:700;font-size:.9rem;cursor:pointer;background:linear-gradient(135deg,#38bdf8 0%,#0284c7 100%);color:#04101c;box-shadow:0 8px 20px rgba(2,132,199,.32)}
+#appForm button[type="submit"]:hover{filter:brightness(1.06)}
+
 </style>
 <!-- BV-SEO-START -->
 <link rel="canonical" href="https://beyondviews.co.uk/creators/">
@@ -136,7 +154,16 @@ input,select,textarea{font-size:16px!important}
       <button type="button" class="pill" id="mClose" aria-label="Close modal">✕ Close</button>
     </div>
   </div>
-  <p style="font-size:.82rem;color:var(--muted);margin:6px 0 0">Submit your channel details now—you can pay the setup deposit on Ko-fi now or after submitting (we will send a reminder if unpaid). Remaining balance is requested once your hub goes live.</p>
+  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 6px">
+    <span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:.75rem;font-weight:700;letter-spacing:.02em;background:rgba(56,189,248,.16);color:#7dd3fc;border:1px solid rgba(56,189,248,.35)">FREE BETA • 1-MONTH TRIAL</span>
+    <span style="font-size:.78rem;color:#94a3b8">No payment, deposit, or card required</span>
+  </div>
+  <p style="font-size:.84rem;line-height:1.5;color:#cbd5e1;margin:0 0 12px">Claim your hub link now and test it free for <strong style="color:#f8fafc">1 month</strong>. After the trial, we will simply ask if you want to stay on as a paid member once paid plans launch—no obligation during beta.</p>
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 14px;padding:10px;border-radius:12px;background:rgba(15,23,42,.75);border:1px solid rgba(148,163,184,.18);font-size:.75rem;color:#cbd5e1">
+    <div><strong style="display:block;color:#f8fafc;margin-bottom:2px">1. Claim Slug</strong>Reserve your hub URL free.</div>
+    <div><strong style="display:block;color:#f8fafc;margin-bottom:2px">2. 1-Month Beta</strong>See your videos &amp; hub live.</div>
+    <div><strong style="display:block;color:#f8fafc;margin-bottom:2px">3. Later Check-In</strong>Opt into paid only if desired.</div>
+  </div>
   <form class="fg" id="appForm">
     <label for="fTier" class="lbl">Selected Plan<select name="tier" id="fTier"><option>Creator Archive (£19/yr)</option><option>Creator + R2 Gallery (£35/yr)</option><option>Studio / Multi-Hub (£59/yr)</option></select></label>
     <div class="perkbox" id="perkBox"></div>
@@ -422,7 +449,7 @@ input,select,textarea{font-size:16px!important}
     .finally(function(){subBtn.disabled=false;subBtn.textContent="Submit Application →";syncGate()});
   });
 })();
-</script><!-- BV-BUILD-STAMP: Updated: 2026-12-17 14:19:07 UTC (2026-12-17 14:19:07 GMT) --><!-- Updated: 2026-12-17 13:29:57 UTC (2026-12-17 13:29:57 GMT) --><!-- /BV-BUILD-STAMP -->
+</script><!-- BV-BUILD-STAMP: Updated: 2026-12-17 14:24:47 UTC (2026-12-17 14:24:47 GMT) --><!-- Updated: 2026-12-17 13:29:57 UTC (2026-12-17 13:29:57 GMT) --><!-- /BV-BUILD-STAMP -->
 <script>
 (function () {
   function enhanceCreatorCards() {
@@ -474,6 +501,6 @@ input,select,textarea{font-size:16px!important}
   </nav>
   <div>Beyond Views — Independent creator hubs &amp; archives.</div>
 
-  <div class="bv-build-stamp" style="margin-top:6px;font-size:.75rem;opacity:.72;">Updated: 2026-12-17 14:19:07 UTC (2026-12-17 14:19:07 GMT)</div>
+  <div class="bv-build-stamp" style="margin-top:6px;font-size:.75rem;opacity:.72;">Updated: 2026-12-17 14:24:47 UTC (2026-12-17 14:24:47 GMT)</div>
 </footer>
 </html>
