@@ -237,7 +237,7 @@ input,select,textarea{font-size:16px!important}
   </form>
 </div></div>
 
-<script src="./creators.js"></script>
+<script src="../creators.js"></script>
 <script>
 (function(){
   var FALLBACK_COVER = "data:image/svg+xml;utf8," + encodeURIComponent(
@@ -270,7 +270,7 @@ input,select,textarea{font-size:16px!important}
     var isIan=slug==="adventures-of-ian"||/^adventures of ian/i.test(String(c.name||"").trim());
     var name=isIan?"Adventures of Ian":String(c.name||slug||"Creator").trim();
     var handle=String(c.handle||"").trim();
-    var hubUrl=isIan?"./c/adventures-of-ian/":(c.url||("./c/"+encodeURIComponent(slug)+"/"));
+    var hubUrl=isIan?"../c/adventures-of-ian/":(c.url||("../c/"+encodeURIComponent(slug)+"/"));
     var bio=String(c.bio||"").trim();
     if(/Non-refundable deposit:|Balance due when live:/i.test(bio)){
       bio="YouTube creator archive hub for "+name+(handle?" ("+handle+")":"")+".";
@@ -475,7 +475,7 @@ input,select,textarea{font-size:16px!important}
     .finally(function(){subBtn.disabled=false;subBtn.textContent="Start Free 1-Month Trial →";syncGate()});
   });
 })();
-</script><!-- BV-BUILD-STAMP: Updated: 2026-12-17 15:38:49 UTC (2026-12-17 15:38:49 GMT) --><!-- Updated: 2026-12-17 13:29:57 UTC (2026-12-17 13:29:57 GMT) --><!-- /BV-BUILD-STAMP -->
+</script><!-- BV-BUILD-STAMP: Updated: 2026-12-17 15:42:06 UTC (2026-12-17 15:42:06 GMT) --><!-- Updated: 2026-12-17 13:29:57 UTC (2026-12-17 13:29:57 GMT) --><!-- /BV-BUILD-STAMP -->
 <script>
 (function () {
   function enhanceCreatorCards() {
@@ -527,6 +527,6 @@ input,select,textarea{font-size:16px!important}
   </nav>
   <div>Beyond Views — Independent creator hubs &amp; archives.</div>
 
-  <div class="bv-build-stamp" style="margin-top:6px;font-size:.75rem;opacity:.72;">Updated: 2026-12-17 15:38:49 UTC (2026-12-17 15:38:49 GMT)</div>
+  <div class="bv-build-stamp" style="margin-top:6px;font-size:.75rem;opacity:.72;">Updated: 2026-12-17 15:42:06 UTC (2026-12-17 15:42:06 GMT)</div>
 </footer>
 </html>
