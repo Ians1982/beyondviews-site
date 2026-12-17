@@ -224,9 +224,24 @@
       if (e.key === "ArrowLeft" && lbIdx > 0) openLightbox(lbIdx - 1);
       if (e.key === "ArrowRight"){
         const len = (list[activeIdx]?.photos || []).length;
-        if (lbIdx < len
+        if (lbIdx < len - 1) openLightbox(lbIdx + 1);
+      }
+    });
 
-<!-- BV-BUILD-STAMP --><div class="bv-build-stamp" style="text-align:center;font-size:11px;line-height:1.4;color:rgba(148,163,184,.55);padding:10px 12px;user-select:none;">Updated: 2026-12-17 09:10:57 UTC (2026-12-17 09:10:57 GMT)</div><!-- /BV-BUILD-STAMP -->
+    function renderAll(){
+      renderCollections();
+      renderViewer();
+    }
+
+    const hashId = location.hash.replace(/^#/, "");
+    if (hashId){
+      const hi = list.findIndex(g => g.id === hashId);
+      if (hi >= 0) activeIdx = hi;
+    }
+    renderAll();
+  })();
+  </script>
 <script defer src="/assets/bv-shell.js"></script>
+<!-- BV-BUILD-STAMP --><div class="bv-build-stamp" style="text-align:center;font-size:11px;line-height:1.4;color:rgba(148,163,184,.55);padding:10px 12px;user-select:none;">Updated: 2026-12-17 09:15:31 UTC (2026-12-17 09:15:31 GMT)</div><!-- /BV-BUILD-STAMP -->
 </body>
 </html>
