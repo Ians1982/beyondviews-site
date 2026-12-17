@@ -1,5 +1,28 @@
 window.PLAYLISTS = [
-  "Uploads"
+  "Uploads",
+  "Supercuts",
+  "TV Stand",
+  "Oak Console Table",
+  "Making a Hank Chair",
+  "Oak end tables",
+  "Walnut Epoxt Pour",
+  "Oak Bedside Table",
+  "Mystery Project 2024",
+  "Coffee Table",
+  "Tools",
+  "Sofa Table",
+  "Jim's Garage",
+  "Live Edge Walnut Patio Table",
+  "Likes",
+  "Pallets",
+  "Milking Stool",
+  "Folding Saw Horse",
+  "Desk",
+  "Shoe Rack",
+  "Boot Rack",
+  "Three Legged Stool",
+  "Rustic Boards",
+  "Dovetail Box"
 ];
 window.VIDEOS = [
   {
@@ -7,410 +30,492 @@ window.VIDEOS = [
     "title": "English Oak Coffee Table - Complete Build",
     "published": "3 wk ago",
     "views": 501,
-    "playlist": "Uploads",
+    "playlist": "Supercuts",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Supercuts"
+    ]
   },
   {
     "id": "pK9-k6N-2k8",
     "title": "Dewalt Mitre Saw DWS773 Unboxing and Initial Review",
     "published": "1 mo ago",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "Tools",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Tools"
+    ]
   },
   {
     "id": "YZ0LscIV_Rk",
     "title": "TV Stand Ep 4 - Completion",
     "published": "1 mo ago",
     "views": 388,
-    "playlist": "Uploads",
+    "playlist": "TV Stand",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "TV Stand"
+    ]
   },
   {
     "id": "Pnq9ilDW8U8",
     "title": "TV Stand Ep 3",
     "published": "1 mo ago",
     "views": 340,
-    "playlist": "Uploads",
+    "playlist": "TV Stand",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "TV Stand"
+    ]
   },
   {
     "id": "TSCROn_RoZY",
     "title": "TV Stand Ep 2 - The glue up!",
     "published": "2 mo ago",
     "views": 175,
-    "playlist": "Uploads",
+    "playlist": "TV Stand",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "TV Stand"
+    ]
   },
   {
     "id": "jHLUP0OW_GQ",
     "title": "Vacmaster Workshop Dust Extraction - Review",
     "published": "3 mo ago",
     "views": 586,
-    "playlist": "Uploads",
+    "playlist": "Tools",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Tools"
+    ]
   },
   {
     "id": "hf0Q6Z0tnbU",
     "title": "English Oak TV Stand Ep1 - Cutting the boards",
     "published": "3 mo ago",
     "views": 296,
-    "playlist": "Uploads",
+    "playlist": "TV Stand",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "TV Stand"
+    ]
   },
   {
     "id": "4KxlGHSkiHY",
     "title": "Building a Solid Oak Console Table | The Finished Build",
     "published": "7 mo ago",
     "views": 195,
-    "playlist": "Uploads",
+    "playlist": "Oak Console Table",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Oak Console Table"
+    ]
   },
   {
     "id": "yIvYj3Jxbfc",
     "title": "Oak Console Table - Making the Drawer & Top (Part 6)",
     "published": "7 mo ago",
     "views": 138,
-    "playlist": "Uploads",
+    "playlist": "Oak Console Table",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Oak Console Table"
+    ]
   },
   {
     "id": "ibypGpsjroc",
     "title": "Oak Console Table Ep 5 - Cutting the Drawer Front",
     "published": "9 mo ago",
     "views": 93,
-    "playlist": "Uploads",
+    "playlist": "Oak Console Table",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Oak Console Table"
+    ]
   },
   {
     "id": "q-3rr9E2LHM",
     "title": "Oak Console Table - Making Table Legs from Scrap Oak | Ep 4",
     "published": "9 mo ago",
     "views": 123,
-    "playlist": "Uploads",
+    "playlist": "Oak Console Table",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Oak Console Table"
+    ]
   },
   {
     "id": "nIayuEINvjg",
     "title": "Oak Console Table - Apron Joinery | Episode 3",
     "published": "11 mo ago",
     "views": 188,
-    "playlist": "Uploads",
+    "playlist": "Oak Console Table",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Oak Console Table"
+    ]
   },
   {
     "id": "BD3TBI5E4uc",
     "title": "Oak Console Table - Prepping the table top | Episode 2",
     "published": "1 yr ago",
     "views": 169,
-    "playlist": "Uploads",
+    "playlist": "Oak Console Table",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Oak Console Table"
+    ]
   },
   {
     "id": "N3C_i8CEQyQ",
     "title": "Oak Console Table - Planning and Designing | Episode 1",
     "published": "1 yr ago",
     "views": 250,
-    "playlist": "Uploads",
+    "playlist": "Oak Console Table",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Oak Console Table"
+    ]
   },
   {
     "id": "FPmzUnUmVpg",
     "title": "Making a Hank Chair episode 8 - completion",
     "published": "1 yr ago",
     "views": 942,
-    "playlist": "Uploads",
+    "playlist": "Making a Hank Chair",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Making a Hank Chair"
+    ]
   },
   {
     "id": "QG-z29psy-A",
     "title": "Making a Hank Chair episode 7 - nearly there",
     "published": "1 yr ago",
     "views": 301,
-    "playlist": "Uploads",
+    "playlist": "Making a Hank Chair",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Making a Hank Chair"
+    ]
   },
   {
     "id": "cp4cLP71sLc",
     "title": "Making a Hank Chair episode 6 Clamping and cutting and sanding and #deathmetal",
     "published": "1 yr ago",
     "views": 195,
-    "playlist": "Uploads",
+    "playlist": "Making a Hank Chair",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Making a Hank Chair"
+    ]
   },
   {
     "id": "qRlGUiYb-1w",
     "title": "Making a Hank Chair episode 5",
     "published": "1 yr ago",
     "views": 502,
-    "playlist": "Uploads",
+    "playlist": "Making a Hank Chair",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Making a Hank Chair"
+    ]
   },
   {
     "id": "kmSdqu-bkWU",
     "title": "Making a Hank Chair episode 4",
     "published": "1 yr ago",
     "views": 443,
-    "playlist": "Uploads",
+    "playlist": "Making a Hank Chair",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Making a Hank Chair"
+    ]
   },
   {
     "id": "NcN296YQz0U",
     "title": "Making a Hank Chair episode 3",
     "published": "1 yr ago",
     "views": 589,
-    "playlist": "Uploads",
+    "playlist": "Making a Hank Chair",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Making a Hank Chair"
+    ]
   },
   {
     "id": "gX6-r0cqHZc",
     "title": "Making a Hank Chair episode 2",
     "published": "1 yr ago",
     "views": 705,
-    "playlist": "Uploads",
+    "playlist": "Making a Hank Chair",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Making a Hank Chair"
+    ]
   },
   {
     "id": "K_AfFQziya0",
     "title": "Making a Hank Chair episode 1",
     "published": "1 yr ago",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "Making a Hank Chair",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Making a Hank Chair"
+    ]
   },
   {
     "id": "4Hl8UM9YOVM",
     "title": "End tables part 5 - the finale",
     "published": "1 yr ago",
     "views": 219,
-    "playlist": "Uploads",
+    "playlist": "Oak end tables",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Oak end tables"
+    ]
   },
   {
     "id": "7HkGfx8YUm8",
     "title": "End tables part 4",
     "published": "1 yr ago",
     "views": 230,
-    "playlist": "Uploads",
+    "playlist": "Oak end tables",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Oak end tables"
+    ]
   },
   {
     "id": "Oecg2o2bPIs",
     "title": "End Tables part 3",
     "published": "1 yr ago",
     "views": 333,
-    "playlist": "Uploads",
+    "playlist": "Oak end tables",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Oak end tables"
+    ]
   },
   {
     "id": "xgHq1UjnoDM",
     "title": "End Tables part 2",
     "published": "1 yr ago",
     "views": 264,
-    "playlist": "Uploads",
+    "playlist": "Oak end tables",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Oak end tables"
+    ]
   },
   {
     "id": "iXCdhuowBME",
     "title": "English Oak End Tables Part 1",
     "published": "1 yr ago",
     "views": 261,
-    "playlist": "Uploads",
+    "playlist": "Oak end tables",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Oak end tables"
+    ]
   },
   {
     "id": "6XIS2CklhuE",
     "title": "Walnut Epoxy Experiment 5",
     "published": "1 yr ago",
     "views": 168,
-    "playlist": "Uploads",
+    "playlist": "Walnut Epoxt Pour",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Walnut Epoxt Pour"
+    ]
   },
   {
     "id": "eT5yMiIfRpU",
     "title": "Walnut Epoxy Experiment 4",
     "published": "1 yr ago",
     "views": 74,
-    "playlist": "Uploads",
+    "playlist": "Walnut Epoxt Pour",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Walnut Epoxt Pour"
+    ]
   },
   {
     "id": "DMo8FkhYg60",
     "title": "Walnut Epoxy Experiment 3 - It's Jim!",
     "published": "1 yr ago",
     "views": 188,
-    "playlist": "Uploads",
+    "playlist": "Walnut Epoxt Pour",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Walnut Epoxt Pour"
+    ]
   },
   {
     "id": "nfsBC8nvtNA",
     "title": "Walnut Epoxy Experiment 2",
     "published": "1 year ago",
     "views": 186,
-    "playlist": "Uploads",
+    "playlist": "Walnut Epoxt Pour",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Walnut Epoxt Pour"
+    ]
   },
   {
     "id": "gJravHHFHO8",
     "title": "Walnut Epoxy Experiment 1",
     "published": "1 year ago",
     "views": 292,
-    "playlist": "Uploads",
+    "playlist": "Walnut Epoxt Pour",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Walnut Epoxt Pour"
+    ]
   },
   {
     "id": "h2jnxUq4l7M",
     "title": "Oak Bedside Table Ep. 9 - project end",
     "published": "1 year ago",
     "views": 197,
-    "playlist": "Uploads",
+    "playlist": "Oak Bedside Table",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Oak Bedside Table"
+    ]
   },
   {
     "id": "Uihj9ig7fHg",
     "title": "Simple Oak Bedside Table Ep. 8",
     "published": "2 years ago",
     "views": 300,
-    "playlist": "Uploads",
+    "playlist": "Oak Bedside Table",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Oak Bedside Table"
+    ]
   },
   {
     "id": "8eCqwCSMYPs",
     "title": "Simple Oak Bedside Table Ep. 7",
     "published": "2 years ago",
     "views": 325,
-    "playlist": "Uploads",
+    "playlist": "Oak Bedside Table",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Oak Bedside Table"
+    ]
   },
   {
     "id": "YpMyL5lBYLs",
     "title": "Simple Oak Bedside Table Ep. 6",
     "published": "2 years ago",
     "views": 261,
-    "playlist": "Uploads",
+    "playlist": "Oak Bedside Table",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Oak Bedside Table"
+    ]
   },
   {
     "id": "KxuzCqNF8po",
     "title": "Simple Oak Bedside Table Ep. 5",
     "published": "2 years ago",
     "views": 249,
-    "playlist": "Uploads",
+    "playlist": "Oak Bedside Table",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Oak Bedside Table"
+    ]
   },
   {
     "id": "nN0VCsyEke0",
     "title": "Simple Oak Bedside Table Ep. 4",
     "published": "2 years ago",
     "views": 200,
-    "playlist": "Uploads",
+    "playlist": "Oak Bedside Table",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Oak Bedside Table"
+    ]
   },
   {
     "id": "lIdWSVrsInY",
     "title": "Simple Oak Bedside Table Ep. 3",
     "published": "2 years ago",
     "views": 220,
-    "playlist": "Uploads",
+    "playlist": "Oak Bedside Table",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Oak Bedside Table"
+    ]
   },
   {
     "id": "uQ8gA1cjb8I",
     "title": "Simple Oak Bedside Table Ep. 2",
     "published": "2 years ago",
     "views": 307,
-    "playlist": "Uploads",
+    "playlist": "Oak Bedside Table",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Oak Bedside Table"
+    ]
   },
   {
     "id": "MzxjvRMY2F8",
     "title": "Simple Oak Bedside Table Ep. 1",
     "published": "2 years ago",
     "views": 563,
-    "playlist": "Uploads",
+    "playlist": "Oak Bedside Table",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Oak Bedside Table"
+    ]
   },
   {
     "id": "EtU_60zngUU",
@@ -427,390 +532,468 @@ window.VIDEOS = [
     "title": "Mystery Project 21 - The Cot is finished!",
     "published": "2 years ago",
     "views": 124,
-    "playlist": "Uploads",
+    "playlist": "Mystery Project 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Mystery Project 2024"
+    ]
   },
   {
     "id": "WPjuB9Qsp9Y",
     "title": "Mystery Project 20 - Disasters!!",
     "published": "2 years ago",
     "views": 127,
-    "playlist": "Uploads",
+    "playlist": "Mystery Project 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Mystery Project 2024"
+    ]
   },
   {
     "id": "3zE22KQdJRw",
     "title": "Mystery Project 19 - nearly there!",
     "published": "2 years ago",
     "views": 103,
-    "playlist": "Uploads",
+    "playlist": "Mystery Project 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Mystery Project 2024"
+    ]
   },
   {
     "id": "iexba3JV8MQ",
     "title": "Draper 240v Oscillating Belt and Spindle Sander unboxing, first review and early impressions.",
     "published": "2 years ago",
     "views": 1300,
-    "playlist": "Uploads",
+    "playlist": "Tools",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Tools"
+    ]
   },
   {
     "id": "9wT7LwMvZiM",
     "title": "Mystery Project 18 - OK! It's a cot!",
     "published": "2 years ago",
     "views": 115,
-    "playlist": "Uploads",
+    "playlist": "Mystery Project 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Mystery Project 2024"
+    ]
   },
   {
     "id": "rUgZ78PgA8o",
     "title": "Mystery Project 17 - Legs",
     "published": "2 years ago",
     "views": 78,
-    "playlist": "Uploads",
+    "playlist": "Mystery Project 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Mystery Project 2024"
+    ]
   },
   {
     "id": "g1ndSaMdQcQ",
     "title": "Mystery Project 16 - More wood",
     "published": "2 years ago",
     "views": 127,
-    "playlist": "Uploads",
+    "playlist": "Mystery Project 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Mystery Project 2024"
+    ]
   },
   {
     "id": "n5wBuigdYvg",
     "title": "Mystery Project 15 - another cock up",
     "published": "2 years ago",
     "views": 73,
-    "playlist": "Uploads",
+    "playlist": "Mystery Project 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Mystery Project 2024"
+    ]
   },
   {
     "id": "E5BrtdPOj-I",
     "title": "Mystery Project 14 - dowel jig",
     "published": "2 years ago",
     "views": 87,
-    "playlist": "Uploads",
+    "playlist": "Mystery Project 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Mystery Project 2024"
+    ]
   },
   {
     "id": "Jq39lBwxfwA",
     "title": "Mystery Project 13 - assembling sides",
     "published": "2 years ago",
     "views": 101,
-    "playlist": "Uploads",
+    "playlist": "Mystery Project 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Mystery Project 2024"
+    ]
   },
   {
     "id": "nWx8r-BljaI",
     "title": "Mystery Project 12 - #dowel jig fun.",
     "published": "2 years ago",
     "views": 69,
-    "playlist": "Uploads",
+    "playlist": "Mystery Project 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Mystery Project 2024"
+    ]
   },
   {
     "id": "4JEmtQ5AYio",
     "title": "Mystery Project 11 - #epoxyresin fun!",
     "published": "2 years ago",
     "views": 162,
-    "playlist": "Uploads",
+    "playlist": "Mystery Project 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Mystery Project 2024"
+    ]
   },
   {
     "id": "rWNOWMoaQaE",
     "title": "Mystery Project 10 - What's in the Box?",
     "published": "2 years ago",
     "views": 145,
-    "playlist": "Uploads",
+    "playlist": "Mystery Project 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Mystery Project 2024"
+    ]
   },
   {
     "id": "ewXEvTL2cJU",
     "title": "Mystery Project 9 - planing, planing, planing",
     "published": "2 years ago",
     "views": 176,
-    "playlist": "Uploads",
+    "playlist": "Mystery Project 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Mystery Project 2024"
+    ]
   },
   {
     "id": "YxcafPmokXQ",
     "title": "Mystery Project 8",
     "published": "2 years ago",
     "views": 97,
-    "playlist": "Uploads",
+    "playlist": "Mystery Project 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Mystery Project 2024"
+    ]
   },
   {
     "id": "0MUrU7GXYOg",
     "title": "Mystery Project 7",
     "published": "2 years ago",
     "views": 200,
-    "playlist": "Uploads",
+    "playlist": "Mystery Project 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Mystery Project 2024"
+    ]
   },
   {
     "id": "kce6wDbk1Hk",
     "title": "Mystery Project 6",
     "published": "2 years ago",
     "views": 278,
-    "playlist": "Uploads",
+    "playlist": "Mystery Project 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Mystery Project 2024"
+    ]
   },
   {
     "id": "JoxTl6yNrBI",
     "title": "Mystery Project 5",
     "published": "2 years ago",
     "views": 202,
-    "playlist": "Uploads",
+    "playlist": "Mystery Project 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Mystery Project 2024"
+    ]
   },
   {
     "id": "zwXPr7CMS7c",
     "title": "Einhell TC-SB 200/1 benchtop bandsaw - blade change and review",
     "published": "2 years ago",
     "views": 5500,
-    "playlist": "Uploads",
+    "playlist": "Tools",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Tools"
+    ]
   },
   {
     "id": "t-q_jHo5I2Y",
     "title": "Mystery Project 4",
     "published": "2 years ago",
     "views": 257,
-    "playlist": "Uploads",
+    "playlist": "Mystery Project 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Mystery Project 2024"
+    ]
   },
   {
     "id": "fhuy3H_gZg8",
     "title": "Mystery Project 3 - Danger and a huge mistake!",
     "published": "2 years ago",
     "views": 403,
-    "playlist": "Uploads",
+    "playlist": "Mystery Project 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Mystery Project 2024"
+    ]
   },
   {
     "id": "afFOjabuKDg",
     "title": "Mystery Project 2 - Einhell Band Saw Problems",
     "published": "2 years ago",
     "views": 1400,
-    "playlist": "Uploads",
+    "playlist": "Mystery Project 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Mystery Project 2024"
+    ]
   },
   {
     "id": "REAo8zY5f4A",
     "title": "The BIg Mystery Project 1",
     "published": "2 years ago",
     "views": 218,
-    "playlist": "Uploads",
+    "playlist": "Mystery Project 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Mystery Project 2024"
+    ]
   },
   {
     "id": "-Gnzy8Srm-M",
     "title": "Building a Coffee Table ep 15 - the end",
     "published": "2 years ago",
     "views": 246,
-    "playlist": "Uploads",
+    "playlist": "Coffee Table",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Coffee Table"
+    ]
   },
   {
     "id": "Nxrh2oK7__Y",
     "title": "Building a Coffee Table Ep 14",
     "published": "2 years ago",
     "views": 196,
-    "playlist": "Uploads",
+    "playlist": "Coffee Table",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Coffee Table"
+    ]
   },
   {
     "id": "TYoXcZp1sx4",
     "title": "Building a Coffee Table Ep 13",
     "published": "2 years ago",
     "views": 208,
-    "playlist": "Uploads",
+    "playlist": "Coffee Table",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Coffee Table"
+    ]
   },
   {
     "id": "ZZF8VBjpbho",
     "title": "Building a Coffee Table Ep 12",
     "published": "2 years ago",
     "views": 167,
-    "playlist": "Uploads",
+    "playlist": "Coffee Table",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Coffee Table"
+    ]
   },
   {
     "id": "HCDfpo0vHUU",
     "title": "Jim's Garage part 3",
     "published": "2 years ago",
     "views": 128,
-    "playlist": "Uploads",
+    "playlist": "Jim's Garage",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Jim's Garage"
+    ]
   },
   {
     "id": "dQSMCA3EfOc",
     "title": "Building a Coffee Table Ep 11",
     "published": "2 years ago",
     "views": 175,
-    "playlist": "Uploads",
+    "playlist": "Coffee Table",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Coffee Table"
+    ]
   },
   {
     "id": "mmxS3_-sL90",
     "title": "Building a Coffee Table Ep 10",
     "published": "2 years ago",
     "views": 275,
-    "playlist": "Uploads",
+    "playlist": "Coffee Table",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Coffee Table"
+    ]
   },
   {
     "id": "kfjUIZdnctg",
     "title": "Building a Coffee Table Ep 9",
     "published": "2 years ago",
     "views": 245,
-    "playlist": "Uploads",
+    "playlist": "Coffee Table",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Coffee Table"
+    ]
   },
   {
     "id": "bNtvzprBLes",
     "title": "Building a Coffee Table Ep8",
     "published": "2 years ago",
     "views": 232,
-    "playlist": "Uploads",
+    "playlist": "Coffee Table",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Coffee Table"
+    ]
   },
   {
     "id": "o5acGd4nPtc",
     "title": "Building a Coffee Table Ep7",
     "published": "2 years ago",
     "views": 348,
-    "playlist": "Uploads",
+    "playlist": "Coffee Table",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Coffee Table"
+    ]
   },
   {
     "id": "54_zb8b9px0",
     "title": "Building a Coffee Table Ep6",
     "published": "2 years ago",
     "views": 294,
-    "playlist": "Uploads",
+    "playlist": "Coffee Table",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Coffee Table"
+    ]
   },
   {
     "id": "HOIEWUNnqTk",
     "title": "Building a Coffee Table ep5",
     "published": "2 years ago",
     "views": 658,
-    "playlist": "Uploads",
+    "playlist": "Coffee Table",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Coffee Table"
+    ]
   },
   {
     "id": "U6t9oLWm1w8",
     "title": "Building a Coffee Table Ep 4",
     "published": "2 years ago",
     "views": 7600,
-    "playlist": "Uploads",
+    "playlist": "Coffee Table",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Coffee Table"
+    ]
   },
   {
     "id": "1zIOAEmJFtw",
     "title": "Building a Coffee Table Ep 3",
     "published": "2 years ago",
     "views": 192,
-    "playlist": "Uploads",
+    "playlist": "Coffee Table",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Coffee Table"
+    ]
   },
   {
     "id": "QExmnaQ-lSs",
     "title": "Building a Coffee Table Ep 2",
     "published": "2 years ago",
     "views": 191,
-    "playlist": "Uploads",
+    "playlist": "Coffee Table",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Coffee Table"
+    ]
   },
   {
     "id": "kCGfg85Ni40",
     "title": "Building a Coffee Table Ep 1",
     "published": "2 years ago",
     "views": 423,
-    "playlist": "Uploads",
+    "playlist": "Coffee Table",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Coffee Table"
+    ]
   },
   {
     "id": "nwSg7DvHG6Y",
@@ -837,390 +1020,468 @@ window.VIDEOS = [
     "title": "Building a Sofa Table Pt 10",
     "published": "3 years ago",
     "views": 124,
-    "playlist": "Uploads",
+    "playlist": "Sofa Table",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Sofa Table"
+    ]
   },
   {
     "id": "ubblUUlgVJk",
     "title": "Building a Sofa Table Pt 9",
     "published": "3 years ago",
     "views": 143,
-    "playlist": "Uploads",
+    "playlist": "Sofa Table",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Sofa Table"
+    ]
   },
   {
     "id": "E5uHsWJeipM",
     "title": "Building a Sofa Table Pt 8",
     "published": "3 years ago",
     "views": 237,
-    "playlist": "Uploads",
+    "playlist": "Sofa Table",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Sofa Table"
+    ]
   },
   {
     "id": "Zo5E1cQoCOk",
     "title": "Jims Garage part 2",
     "published": "3 years ago",
     "views": 85,
-    "playlist": "Uploads",
+    "playlist": "Jim's Garage",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Jim's Garage"
+    ]
   },
   {
     "id": "Ls-oji4w2b8",
     "title": "Building a Sofa Table Pt 7",
     "published": "3 years ago",
     "views": 197,
-    "playlist": "Uploads",
+    "playlist": "Sofa Table",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Sofa Table"
+    ]
   },
   {
     "id": "M6UVpLLY6x4",
     "title": "Einhell TC-SP 204 Planer Thicknesser - blade adjustment. Remove the \"snipe\".",
     "published": "3 years ago",
     "views": 25000,
-    "playlist": "Uploads",
+    "playlist": "Tools",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Tools"
+    ]
   },
   {
     "id": "tNi4ETYLFqY",
     "title": "Building a Sofa Table Pt 6",
     "published": "3 years ago",
     "views": 251,
-    "playlist": "Uploads",
+    "playlist": "Sofa Table",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Sofa Table"
+    ]
   },
   {
     "id": "DV0EtNP-X9c",
     "title": "Building a Sofa table Pt 5",
     "published": "3 years ago",
     "views": 169,
-    "playlist": "Uploads",
+    "playlist": "Sofa Table",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Sofa Table"
+    ]
   },
   {
     "id": "2FD2IYuWLmI",
     "title": "Building a Sofa Table Pt 4",
     "published": "3 years ago",
     "views": 225,
-    "playlist": "Uploads",
+    "playlist": "Sofa Table",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Sofa Table"
+    ]
   },
   {
     "id": "N1_SX3WAE2Y",
     "title": "Building a Sofa Table Pt 3",
     "published": "3 years ago",
     "views": 164,
-    "playlist": "Uploads",
+    "playlist": "Sofa Table",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Sofa Table"
+    ]
   },
   {
     "id": "bpRWpjRvmvU",
     "title": "Building a Sofa Table Pt 2",
     "published": "3 years ago",
     "views": 231,
-    "playlist": "Uploads",
+    "playlist": "Sofa Table",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Sofa Table"
+    ]
   },
   {
     "id": "ywvlqZ30K9o",
     "title": "Building a Sofa Table Pt 1",
     "published": "3 years ago",
     "views": 245,
-    "playlist": "Uploads",
+    "playlist": "Sofa Table",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Sofa Table"
+    ]
   },
   {
     "id": "xBN3fodgU3c",
     "title": "Live Edge Walnut Patio Table - Epilogue",
     "published": "3 years ago",
     "views": 74,
-    "playlist": "Uploads",
+    "playlist": "Live Edge Walnut Patio Table",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Live Edge Walnut Patio Table"
+    ]
   },
   {
     "id": "RrxCypT6vxw",
     "title": "Patio Table 15  - The delivery",
     "published": "3 years ago",
     "views": 94,
-    "playlist": "Uploads",
+    "playlist": "Live Edge Walnut Patio Table",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Live Edge Walnut Patio Table"
+    ]
   },
   {
     "id": "B4uM3pqcTZo",
     "title": "Live Edge Walnut Patio Table 14 - the top coat",
     "published": "3 years ago",
     "views": 173,
-    "playlist": "Uploads",
+    "playlist": "Live Edge Walnut Patio Table",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Live Edge Walnut Patio Table"
+    ]
   },
   {
     "id": "PzNkZF7myJ8",
     "title": "Live Edge Walnut Patio Table 13",
     "published": "3 years ago",
     "views": 148,
-    "playlist": "Uploads",
+    "playlist": "Live Edge Walnut Patio Table",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Live Edge Walnut Patio Table"
+    ]
   },
   {
     "id": "zp3H5HQyvmw",
     "title": "Live Edge Walnut Patio Table 12",
     "published": "3 years ago",
     "views": 166,
-    "playlist": "Uploads",
+    "playlist": "Live Edge Walnut Patio Table",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Live Edge Walnut Patio Table"
+    ]
   },
   {
     "id": "UBg7U8hrEN8",
     "title": "Live Edge Walnut Patio Table 11",
     "published": "3 years ago",
     "views": 65,
-    "playlist": "Uploads",
+    "playlist": "Live Edge Walnut Patio Table",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Live Edge Walnut Patio Table"
+    ]
   },
   {
     "id": "iz3XxmYXKR0",
     "title": "Live Edge Walnut Patio Table 10 - what's CA glue?",
     "published": "3 years ago",
     "views": 74,
-    "playlist": "Uploads",
+    "playlist": "Live Edge Walnut Patio Table",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Live Edge Walnut Patio Table"
+    ]
   },
   {
     "id": "YewUELZgvb0",
     "title": "Live Edge Walnut Patio Table 9",
     "published": "3 years ago",
     "views": 102,
-    "playlist": "Uploads",
+    "playlist": "Live Edge Walnut Patio Table",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Live Edge Walnut Patio Table"
+    ]
   },
   {
     "id": "5T76nRJTthU",
     "title": "Live Edge Walnut Patio Table 8",
     "published": "3 years ago",
     "views": 66,
-    "playlist": "Uploads",
+    "playlist": "Live Edge Walnut Patio Table",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Live Edge Walnut Patio Table"
+    ]
   },
   {
     "id": "uECGsfEBHhM",
     "title": "Einhell TC-SB 200/1 Table Top Band Saw #einhell #review #diy",
     "published": "3 years ago",
     "views": 18000,
-    "playlist": "Uploads",
+    "playlist": "Tools",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Tools"
+    ]
   },
   {
     "id": "9_j5ukkwxAw",
     "title": "Live Edge Walnut Patio Table 7 - Epoxy!! (and some windypops)",
     "published": "3 years ago",
     "views": 115,
-    "playlist": "Uploads",
+    "playlist": "Live Edge Walnut Patio Table",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Live Edge Walnut Patio Table"
+    ]
   },
   {
     "id": "NWW8FOUplK4",
     "title": "Doing up Jim's garage pt 1",
     "published": "3 years ago",
     "views": 115,
-    "playlist": "Uploads",
+    "playlist": "Jim's Garage",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Jim's Garage"
+    ]
   },
   {
     "id": "fK5w4M71Qww",
     "title": "Einhell TC-SP 204 Planer Thicknesser #einhell",
     "published": "3 years ago",
     "views": 54000,
-    "playlist": "Uploads",
+    "playlist": "Tools",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Tools"
+    ]
   },
   {
     "id": "f_mBZuNHsIc",
     "title": "Live Edge Walnut Patio Table 6a - Leg Reveal",
     "published": "3 years ago",
     "views": 102,
-    "playlist": "Uploads",
+    "playlist": "Live Edge Walnut Patio Table",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Live Edge Walnut Patio Table"
+    ]
   },
   {
     "id": "aFS3l1WWp40",
     "title": "Live Edge Walnut Patio Table 6",
     "published": "3 years ago",
     "views": 159,
-    "playlist": "Uploads",
+    "playlist": "Live Edge Walnut Patio Table",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Live Edge Walnut Patio Table"
+    ]
   },
   {
     "id": "M3_8MoayJjU",
     "title": "Live Edge Walnut Patio Table 5",
     "published": "3 years ago",
     "views": 114,
-    "playlist": "Uploads",
+    "playlist": "Live Edge Walnut Patio Table",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Live Edge Walnut Patio Table"
+    ]
   },
   {
     "id": "tpmbZG5ukJ4",
     "title": "Live Edge Walnut Patio Table 4",
     "published": "3 years ago",
     "views": 142,
-    "playlist": "Uploads",
+    "playlist": "Live Edge Walnut Patio Table",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Live Edge Walnut Patio Table"
+    ]
   },
   {
     "id": "rlpa1AAyj90",
     "title": "Live Edge Walnut Patio Table 3a - A look at some Biscuits",
     "published": "3 years ago",
     "views": 75,
-    "playlist": "Uploads",
+    "playlist": "Live Edge Walnut Patio Table",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Live Edge Walnut Patio Table"
+    ]
   },
   {
     "id": "aIQ7u7SLXGw",
     "title": "Live Edge Walnut Patio Table 3",
     "published": "3 years ago",
     "views": 63,
-    "playlist": "Uploads",
+    "playlist": "Live Edge Walnut Patio Table",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Live Edge Walnut Patio Table"
+    ]
   },
   {
     "id": "UrruN3vKTcI",
     "title": "Live Edge Walnut Patio Table 2",
     "published": "3 years ago",
     "views": 89,
-    "playlist": "Uploads",
+    "playlist": "Live Edge Walnut Patio Table",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Live Edge Walnut Patio Table"
+    ]
   },
   {
     "id": "jLci19PILE4",
     "title": "Live Edge Walnut Patio Table 1",
     "published": "3 years ago",
     "views": 88,
-    "playlist": "Uploads",
+    "playlist": "Live Edge Walnut Patio Table",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Live Edge Walnut Patio Table"
+    ]
   },
   {
     "id": "aB1TIVevBRo",
     "title": "Milking Stool 5",
     "published": "3 years ago",
     "views": 76,
-    "playlist": "Uploads",
+    "playlist": "Milking Stool",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Milking Stool"
+    ]
   },
   {
     "id": "uf_dj8PyFgQ",
     "title": "Milking Stool 4",
     "published": "3 years ago",
     "views": 181,
-    "playlist": "Uploads",
+    "playlist": "Milking Stool",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Milking Stool"
+    ]
   },
   {
     "id": "aIdli7QoAUw",
     "title": "Pallets 2",
     "published": "3 years ago",
     "views": 159,
-    "playlist": "Uploads",
+    "playlist": "Pallets",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Pallets"
+    ]
   },
   {
     "id": "Ngij-Ht-oKQ",
     "title": "Milking Stool 3",
     "published": "3 years ago",
     "views": 84,
-    "playlist": "Uploads",
+    "playlist": "Milking Stool",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Milking Stool"
+    ]
   },
   {
     "id": "9W64Kexyd74",
     "title": "Milking Stool 2",
     "published": "3 years ago",
     "views": 78,
-    "playlist": "Uploads",
+    "playlist": "Milking Stool",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Milking Stool"
+    ]
   },
   {
     "id": "vi3NyDZGB7g",
     "title": "Milking Stool 1",
     "published": "3 years ago",
     "views": 168,
-    "playlist": "Uploads",
+    "playlist": "Milking Stool",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Milking Stool"
+    ]
   },
   {
     "id": "ZfGPTpMGzZY",
@@ -1237,50 +1498,60 @@ window.VIDEOS = [
     "title": "Folding Saw Horse 4",
     "published": "3 years ago",
     "views": 122,
-    "playlist": "Uploads",
+    "playlist": "Folding Saw Horse",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Folding Saw Horse"
+    ]
   },
   {
     "id": "BMJKKMwNH7c",
     "title": "Pallets 1",
     "published": "3 years ago",
     "views": 384,
-    "playlist": "Uploads",
+    "playlist": "Pallets",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Pallets"
+    ]
   },
   {
     "id": "-FO7YEYrQ_Y",
     "title": "Folding Saw Horse 3",
     "published": "3 years ago",
     "views": 102,
-    "playlist": "Uploads",
+    "playlist": "Folding Saw Horse",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Folding Saw Horse"
+    ]
   },
   {
     "id": "pX3Pdnch2u0",
     "title": "Folding Saw Horse 2",
     "published": "3 years ago",
     "views": 123,
-    "playlist": "Uploads",
+    "playlist": "Folding Saw Horse",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Folding Saw Horse"
+    ]
   },
   {
     "id": "xGXMR056HzI",
     "title": "Folding Saw Horse 1",
     "published": "3 years ago",
     "views": 424,
-    "playlist": "Uploads",
+    "playlist": "Folding Saw Horse",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Folding Saw Horse"
+    ]
   },
   {
     "id": "_Gbv9D4u4gI",
@@ -1297,50 +1568,60 @@ window.VIDEOS = [
     "title": "Rustic Desk Pt 19 - the end",
     "published": "4 years ago",
     "views": 51,
-    "playlist": "Uploads",
+    "playlist": "Desk",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Desk"
+    ]
   },
   {
     "id": "HqpkJNpB-tg",
     "title": "Rustic Desk Pt 18 - Woodsy gets oiled up!",
     "published": "5 years ago",
     "views": 25,
-    "playlist": "Uploads",
+    "playlist": "Desk",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Desk"
+    ]
   },
   {
     "id": "hSf1FoMMB7M",
     "title": "Rustic Desk Pt 17 - Burn Baby Burn!",
     "published": "5 years ago",
     "views": 12,
-    "playlist": "Uploads",
+    "playlist": "Desk",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Desk"
+    ]
   },
   {
     "id": "vyHHJ5XOkUc",
     "title": "Rustic Desk Pt 16 - I've got a present!",
     "published": "5 years ago",
     "views": 17,
-    "playlist": "Uploads",
+    "playlist": "Desk",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Desk"
+    ]
   },
   {
     "id": "E2obKuwNhpU",
     "title": "Desk Pt 15",
     "published": "5 years ago",
     "views": 25,
-    "playlist": "Uploads",
+    "playlist": "Desk",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Desk"
+    ]
   },
   {
     "id": "uqQu6cLk9sU",
@@ -1357,370 +1638,444 @@ window.VIDEOS = [
     "title": "Rustic Desk Pt 13",
     "published": "5 years ago",
     "views": 16,
-    "playlist": "Uploads",
+    "playlist": "Desk",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Desk"
+    ]
   },
   {
     "id": "lp7sY1FcAeY",
     "title": "Rustic Desk Pt 12",
     "published": "5 years ago",
     "views": 15,
-    "playlist": "Uploads",
+    "playlist": "Desk",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Desk"
+    ]
   },
   {
     "id": "OUxFrIDqNoA",
     "title": "Rustic Desk Pt 11",
     "published": "5 years ago",
     "views": 15,
-    "playlist": "Uploads",
+    "playlist": "Desk",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Desk"
+    ]
   },
   {
     "id": "baJygznI3Es",
     "title": "Rustic Wooden Desk Pt 10",
     "published": "5 years ago",
     "views": 30,
-    "playlist": "Uploads",
+    "playlist": "Desk",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Desk"
+    ]
   },
   {
     "id": "eZeciCyOmu4",
     "title": "Rustic Wooden Desk Pt 9",
     "published": "5 years ago",
     "views": 25,
-    "playlist": "Uploads",
+    "playlist": "Desk",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Desk"
+    ]
   },
   {
     "id": "ywGri1wUBCg",
     "title": "Rustic Wooden Desk Pt 8",
     "published": "5 years ago",
     "views": 21,
-    "playlist": "Uploads",
+    "playlist": "Desk",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Desk"
+    ]
   },
   {
     "id": "LaPWqNA7Mxc",
     "title": "Rustic Wooden Desk Pt 7",
     "published": "5 years ago",
     "views": 21,
-    "playlist": "Uploads",
+    "playlist": "Desk",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Desk"
+    ]
   },
   {
     "id": "GAGSArsfEQ0",
     "title": "Rustic Wooden Desk Pt 6",
     "published": "5 years ago",
     "views": 74,
-    "playlist": "Uploads",
+    "playlist": "Desk",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Desk"
+    ]
   },
   {
     "id": "OPuiSie7mC4",
     "title": "Rustic Wooden Desk Pt 5",
     "published": "5 years ago",
     "views": 23,
-    "playlist": "Uploads",
+    "playlist": "Desk",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Desk"
+    ]
   },
   {
     "id": "ZPe-lZVjTR4",
     "title": "Rustic Wooden Desk Pt 4",
     "published": "5 years ago",
     "views": 29,
-    "playlist": "Uploads",
+    "playlist": "Desk",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Desk"
+    ]
   },
   {
     "id": "Ab6gOewik-M",
     "title": "Rustic Wooden Desk Pt 3",
     "published": "5 years ago",
     "views": 17,
-    "playlist": "Uploads",
+    "playlist": "Desk",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Desk"
+    ]
   },
   {
     "id": "frvFM4TWFC4",
     "title": "Rustic Wooden Desk Pt 2",
     "published": "5 years ago",
     "views": 27,
-    "playlist": "Uploads",
+    "playlist": "Desk",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Desk"
+    ]
   },
   {
     "id": "hpZmnsYnXFA",
     "title": "Rustic Wooden Desk Pt 1 - the beginning",
     "published": "5 years ago",
     "views": 37,
-    "playlist": "Uploads",
+    "playlist": "Desk",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Desk"
+    ]
   },
   {
     "id": "ehrj-pft8eI",
     "title": "Shoe Rack Pt 3 - Sharpen that plane!!",
     "published": "5 years ago",
     "views": 16,
-    "playlist": "Uploads",
+    "playlist": "Shoe Rack",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Shoe Rack"
+    ]
   },
   {
     "id": "vdvXns0mNbY",
     "title": "Shoe Rack Pt 2",
     "published": "5 years ago",
     "views": 11,
-    "playlist": "Uploads",
+    "playlist": "Shoe Rack",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Shoe Rack"
+    ]
   },
   {
     "id": "pp6jmTpGJHU",
     "title": "Shoe Rack Pt 1",
     "published": "5 years ago",
     "views": 19,
-    "playlist": "Uploads",
+    "playlist": "Shoe Rack",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Shoe Rack"
+    ]
   },
   {
     "id": "vPgL6St9cig",
     "title": "Boot Rack Pt 4 - Assembly!",
     "published": "5 years ago",
     "views": 18,
-    "playlist": "Uploads",
+    "playlist": "Boot Rack",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Boot Rack"
+    ]
   },
   {
     "id": "2KktfZZ0MZw",
     "title": "Boot Rack Pt 3",
     "published": "5 years ago",
     "views": 11,
-    "playlist": "Uploads",
+    "playlist": "Boot Rack",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Boot Rack"
+    ]
   },
   {
     "id": "lHL1Isa--j4",
     "title": "Boot Rack Pt 2",
     "published": "5 years ago",
     "views": 12,
-    "playlist": "Uploads",
+    "playlist": "Boot Rack",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Boot Rack"
+    ]
   },
   {
     "id": "76CIQ1XIxPw",
     "title": "Boot Rack Pt 1",
     "published": "5 years ago",
     "views": 16,
-    "playlist": "Uploads",
+    "playlist": "Boot Rack",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Boot Rack"
+    ]
   },
   {
     "id": "WWVoLeJq5-I",
     "title": "Three Legged Stool Pt 6 - The Final",
     "published": "5 years ago",
     "views": 35,
-    "playlist": "Uploads",
+    "playlist": "Three Legged Stool",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Three Legged Stool"
+    ]
   },
   {
     "id": "mLim7y-cEzw",
     "title": "Three Legged Stool Pt 5",
     "published": "5 years ago",
     "views": 31,
-    "playlist": "Uploads",
+    "playlist": "Three Legged Stool",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Three Legged Stool"
+    ]
   },
   {
     "id": "C-zJnYrM28I",
     "title": "Three Leged Stool Pt 4",
     "published": "5 years ago",
     "views": 11,
-    "playlist": "Uploads",
+    "playlist": "Three Legged Stool",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Three Legged Stool"
+    ]
   },
   {
     "id": "7ap5zNqTEZo",
     "title": "Three Legged Stool Pt 3",
     "published": "5 years ago",
     "views": 35,
-    "playlist": "Uploads",
+    "playlist": "Three Legged Stool",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Three Legged Stool"
+    ]
   },
   {
     "id": "WLkm5g9f4W4",
     "title": "Three Legged Stool Pt 2",
     "published": "5 years ago",
     "views": 25,
-    "playlist": "Uploads",
+    "playlist": "Three Legged Stool",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Three Legged Stool"
+    ]
   },
   {
     "id": "0bvtiyiMhW8",
     "title": "Three Legged Stool Pt 1",
     "published": "5 years ago",
     "views": 75,
-    "playlist": "Uploads",
+    "playlist": "Three Legged Stool",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Three Legged Stool"
+    ]
   },
   {
     "id": "i7MAwoi-EAM",
     "title": "Rustic boards are finished! Who wants one?",
     "published": "5 years ago",
     "views": 9,
-    "playlist": "Uploads",
+    "playlist": "Rustic Boards",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Rustic Boards"
+    ]
   },
   {
     "id": "JNZ-EWOx83M",
     "title": "Rustic Boards - Oiling",
     "published": "5 years ago",
     "views": 7,
-    "playlist": "Uploads",
+    "playlist": "Rustic Boards",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Rustic Boards"
+    ]
   },
   {
     "id": "E0SpDrK83sY",
     "title": "Dovetail Box - The Finale",
     "published": "5 years ago",
     "views": 16,
-    "playlist": "Uploads",
+    "playlist": "Dovetail Box",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Dovetail Box"
+    ]
   },
   {
     "id": "FsO3UmACmag",
     "title": "Dovetail Box - attaching the base (not very exciting, unless you are into clamps)",
     "published": "5 years ago",
     "views": 19,
-    "playlist": "Uploads",
+    "playlist": "Dovetail Box",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Dovetail Box"
+    ]
   },
   {
     "id": "IrFzQirojqQ",
     "title": "Dovetail Box - Making the base (and a bench dog type thing)",
     "published": "5 years ago",
     "views": 19,
-    "playlist": "Uploads",
+    "playlist": "Dovetail Box",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Dovetail Box"
+    ]
   },
   {
     "id": "NGdgzXySXCU",
     "title": "Rustic Boards 2",
     "published": "5 years ago",
     "views": 12,
-    "playlist": "Uploads",
+    "playlist": "Rustic Boards",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Rustic Boards"
+    ]
   },
   {
     "id": "pTPbOdTC7sA",
     "title": "Rustic Board Disaster!",
     "published": "5 years ago",
     "views": 14,
-    "playlist": "Uploads",
+    "playlist": "Rustic Boards",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Rustic Boards"
+    ]
   },
   {
     "id": "csxP2JiXLDs",
     "title": "Rustic Boards",
     "published": "5 years ago",
     "views": 18,
-    "playlist": "Uploads",
+    "playlist": "Rustic Boards",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Rustic Boards"
+    ]
   },
   {
     "id": "GyVPrJBN7Lc",
     "title": "Dovetails Continued - becoming a box",
     "published": "5 years ago",
     "views": 21,
-    "playlist": "Uploads",
+    "playlist": "Dovetail Box",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Dovetail Box"
+    ]
   },
   {
     "id": "u8EcsC6ZXbA",
     "title": "Dovetails - Epilogue",
     "published": "5 years ago",
     "views": 18,
-    "playlist": "Uploads",
+    "playlist": "Dovetail Box",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Dovetail Box"
+    ]
   },
   {
     "id": "FsPrqAsSoQ0",
     "title": "Planing, Thicknessing and Dovetails",
     "published": "5 years ago",
     "views": 51,
-    "playlist": "Uploads",
+    "playlist": "Dovetail Box",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Dovetail Box"
+    ]
   },
   {
     "id": "1xhCWxoP20Q",
