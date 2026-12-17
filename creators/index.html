@@ -226,19 +226,13 @@ input,select,textarea{font-size:16px!important}
     <label for="chkMulti" class="chk"><input type="checkbox" name="optMulti" id="chkMulti"><span>I want multiple YouTube channels combined</span></label>
     <div class="subbox" id="boxMulti"><label for="inpMulti" class="lbl">Additional YouTube @handles or Channel URLs *<textarea name="extraChannels" id="inpMulti" rows="2" placeholder="List extra @handles or channel URLs"></textarea></label></div>
     <label for="inpNotes" class="lbl">Notes (optional)<textarea name="notes" id="inpNotes" rows="2" placeholder="Anything else about your channel or playlists…"></textarea></label>
-    <div class="gatebox" id="depositGate">
-      <div id="gateInfo" style="font-size:.82rem;color:#e2e8f0"></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-        <a class="btn btn-sec" id="payDepositBtn" href="https://ko-fi.com/beyondviews" target="_blank" rel="noopener noreferrer">Pay £5 Deposit on Ko-fi ↗</a>
-      </div>
-      <label for="inpDepositRef" class="lbl">Ko-fi Receipt ID (if you've already paid)
-        <input type="text" name="depositRef" id="inpDepositRef" placeholder="e.g. KFI-123456">
-      </label>
+    <div class="gatebox" id="depositGate" style="background:rgba(16,185,129,.08);border:1px solid rgba(52,211,153,.28);border-radius:12px;padding:12px 14px">
+      <div id="gateInfo" style="font-size:.83rem;color:#d1fae5;line-height:1.45"><strong>Free 1-Month Beta Trial:</strong> No deposit, payment, or card needed today. We will simply check in after your first month to see if you want to stay on as a paid member.</div>
     </div>
     <div id="fMsg" style="font-size:.84rem;display:none"></div>
     <div class="mfooter">
       <button type="button" class="btn btn-sec" id="mCloseBottom">Close Form</button>
-      <button type="submit" class="btn" id="subBtn">Submit Application →</button>
+      <button type="submit" class="btn" id="subBtn">Start Free 1-Month Trial →</button>
     </div>
   </form>
 </div></div>
@@ -418,10 +412,7 @@ input,select,textarea{font-size:16px!important}
     boxM.style.display=chkM.checked?"grid":"none";inpM.required=chkM.checked;
   }
   function syncGate(){
-    var cfg=DEPOSIT_TIERS[fTier.value]||DEPOSIT_TIERS["Creator Archive (£19/yr)"];
-    payBtn.href=cfg.url;
-    payBtn.textContent="Pay "+cfg.deposit+" Deposit on Ko-fi ↗";
-    gateInfo.innerHTML="<strong>Setup deposit: "+cfg.deposit+"</strong> (remaining <strong>"+cfg.balance+"</strong> balance due once live). Enter your Ko-fi receipt ID, or leave blank to submit as unpaid/pending — we'll send you the deposit details.";
+    if(gateInfo) gateInfo.innerHTML="<strong>Free 1-Month Beta Trial:</strong> No deposit, payment, or card needed today. We will simply check in after your first month to see if you want to stay on as a paid member.";
     subBtn.disabled=false;
   }
   function syncPlan(){
@@ -474,17 +465,17 @@ input,select,textarea{font-size:16px!important}
     .then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok)throw new Error(j.error||"Submission rejected");return j})})
     .then(function(res){
       msg.style.display="block";msg.style.color="#38bdf8";
-      msg.textContent=res.depositVerified ? "Application received with verified deposit! We will build your hub and email your remaining balance link." : "Application received (deposit not yet verified in Ko-fi records). You can pay the deposit on Ko-fi anytime and we will send a reminder if needed.";
+      msg.textContent="You are on the list for a free 1-month beta hub! We will set it up and email you once it is live — no payment needed today.";
       ev.target.reset();syncBoxes();syncGate();syncSlugPreview();syncYouTubePreview();mCloseBottom.textContent="Done & Close";
     })
     .catch(function(err){
       msg.style.display="block";msg.style.color="#f87171";
       msg.textContent=err.message||"Could not submit right now.";
     })
-    .finally(function(){subBtn.disabled=false;subBtn.textContent="Submit Application →";syncGate()});
+    .finally(function(){subBtn.disabled=false;subBtn.textContent="Start Free 1-Month Trial →";syncGate()});
   });
 })();
-</script><!-- BV-BUILD-STAMP: Updated: 2026-12-17 14:45:18 UTC (2026-12-17 14:45:18 GMT) --><!-- Updated: 2026-12-17 13:29:57 UTC (2026-12-17 13:29:57 GMT) --><!-- /BV-BUILD-STAMP -->
+</script><!-- BV-BUILD-STAMP: Updated: 2026-12-17 14:46:47 UTC (2026-12-17 14:46:47 GMT) --><!-- Updated: 2026-12-17 13:29:57 UTC (2026-12-17 13:29:57 GMT) --><!-- /BV-BUILD-STAMP -->
 <script>
 (function () {
   function enhanceCreatorCards() {
@@ -536,6 +527,6 @@ input,select,textarea{font-size:16px!important}
   </nav>
   <div>Beyond Views — Independent creator hubs &amp; archives.</div>
 
-  <div class="bv-build-stamp" style="margin-top:6px;font-size:.75rem;opacity:.72;">Updated: 2026-12-17 14:45:18 UTC (2026-12-17 14:45:18 GMT)</div>
+  <div class="bv-build-stamp" style="margin-top:6px;font-size:.75rem;opacity:.72;">Updated: 2026-12-17 14:46:47 UTC (2026-12-17 14:46:47 GMT)</div>
 </footer>
 </html>
