@@ -1,4 +1,6 @@
 (function(){
+  if(window.__BV_ANALYTICS_LOADED__) return;
+  window.__BV_ANALYTICS_LOADED__ = true;
   var API="https://beyondviews-api.ian-steel-jw.workers.dev/api/track";
   var KEY="bv_analytics_consent";   // "yes" | "no"
   var started=false;
@@ -18,7 +20,14 @@
       if(b&&navigator.sendBeacon){navigator.sendBeacon(API,new Blob([body],{type:"application/json"}));}
       else{fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body,keepalive:true}).catch(()=>{});}
     }
-    send({eventType:"pageview",targetId:location.hash||"home"},false);
+    var pvKey=location.pathname+location.hash,now=Date.now();
+    try{
+      var last=JSON.parse(sessionStorage.getItem("bv_last_pv")||"{}");
+      if(!(last.k===pvKey && (now-last.t)<5000)){
+        sessionStorage.setItem("bv_last_pv",JSON.stringify({k:pvKey,t:now}));
+        send({eventType:"pageview",targetId:location.hash||"home"},false);
+      }
+    }catch(e){ send({eventType:"pageview",targetId:location.hash||"home"},false); }
     document.addEventListener("click",function(e){
       if(getConsent()!=="yes") return;
       const img=e.target.closest("img"),card=e.target.closest("[data-id],.card,.gal-card,a");
