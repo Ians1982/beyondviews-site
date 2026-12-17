@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /admin.html
+Disallow: /creators/admin.html
+Disallow: /c/template/
 
 Sitemap: https://beyondviews.co.uk/sitemap.xml
