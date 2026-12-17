@@ -112,13 +112,27 @@
       function unlock(){gate.classList.add("hidden");dash.classList.remove("hidden");logoutBtn.classList.remove("hidden")}
       function lock(){dash.classList.add("hidden");logoutBtn.classList.add("hidden");gate.classList.remove("hidden");tokInput.value=""}
       sessionStorage.getItem(KEY)?unlock():lock();
-      form.addEventListener("submit",function(e){e.preventDefault();var v=tokInput.value.trim();if(v){sessionStorage.setItem(KEY,v);unlock()}});
+      form.addEventListener("submit",function(e){
+      e.preventDefault();
+      var v=tokInput.value.trim();
+      if(!v)return;
+      fetch("/api/ref?slug=adventures-of-ian",{headers:{"x-admin-token":v}})
+        .then(function(r){return r.ok?r.json():null;})
+        .then(function(d){
+          if(d && d.ok && Object.prototype.hasOwnProperty.call(d,"searches")){
+            sessionStorage.setItem(KEY,v);unlock();
+          }else{
+            loginHint.textContent="Invalid or unauthorised admin token.";
+          }
+        })
+        .catch(function(){loginHint.textContent="Could not verify token.";});
+    });
       logoutBtn.addEventListener("click",function(){sessionStorage.removeItem(KEY);lock()});
       document.querySelectorAll(".copy-btn").forEach(function(b){b.addEventListener("click",function(){
         var c=b.getAttribute("data-cmd");navigator.clipboard.writeText(c).then(function(){copyStatus.textContent="Copied: "+c});
       })});
     })();
   </script>
-<!-- BV-BUILD-STAMP --><div class="bv-build-stamp" style="text-align:center;font-size:11px;line-height:1.4;color:rgba(148,163,184,.55);padding:10px 12px;user-select:none;">Updated: 2026-12-17 09:31:05 UTC (2026-12-17 09:31:05 GMT)</div><!-- /BV-BUILD-STAMP -->
+<!-- BV-BUILD-STAMP --><div class="bv-build-stamp" style="text-align:center;font-size:11px;line-height:1.4;color:rgba(148,163,184,.55);padding:10px 12px;user-select:none;">Updated: 2026-12-17 12:46:13 UTC (2026-12-17 12:46:13 GMT)</div><!-- /BV-BUILD-STAMP -->
 </body>
 </html>

@@ -12,3 +12,5 @@ README.txt
 wrangler.jsonc
 .gitignore
 .assetsignore
+worker.js
+functions/
