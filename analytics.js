@@ -25,7 +25,8 @@
       const lbl=(img&&(img.alt||img.src.split("/").pop()))||(card&&(card.getAttribute("data-id")||card.textContent.trim().slice(0,60)))||"";
       if(lbl)send({eventType:"click",targetId:lbl.slice(0,120)},false);
     },true);
-    function flush(){ if(getConsent()!=="yes") return; const s=Math.round((Date.now()-start)/1000);if(s>1)send({eventType:"heartbeat",durationSec:s},true);}
+    function flush(){ if(getConsent()!=="yes") return; const s=Math.round((Date.now()-start)/1000);if(s>1)send({eventType:"heartbeat",durationSec:s},false);}
+    setInterval(function(){ if(document.visibilityState==="visible") flush(); }, 15000);
     document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")flush();});
     window.addEventListener("pagehide",flush);
   }
