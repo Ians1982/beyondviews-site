@@ -423,3 +423,8 @@ body.collection-mode #hubDrawer { display: block !important; margin-top: 0; anim
   input,select,textarea{font-size:16px!important}
 }
 /* BV-MOBILE-TAP-SWEEP-END */
+
+/* Desktop CLS guard: reserve space for dynamic creator cards and flagship media */
+#creatorsGrid{min-height:220px}
+.flagship-media{aspect-ratio:16/9;overflow:hidden}
+.flagship-media img{width:100%;height:100%;object-fit:cover;display:block}
