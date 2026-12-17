@@ -101,7 +101,7 @@
   }
 
   hideTokenBox();
-  fetch("./creator.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) {
+  (location.pathname.indexOf("/c/") === 0 ? fetch("./creator.json", { cache: "no-cache" }) : Promise.reject(new Error("skip"))).then(function (r) { return r.json(); }).then(function (d) {
     if (d && d.name) { creatorName = d.name; document.title = d.name + " — Channel Stats | Beyond Views"; }
   }).catch(function () {});
 

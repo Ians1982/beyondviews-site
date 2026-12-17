@@ -229,7 +229,7 @@
     if (!u) return location.href;
     try { return new URL(u, location.origin + location.pathname).href; } catch (e) { return location.href; }
   }
-  fetch("./creator.json", { cache: "no-cache" })
+  (location.pathname.indexOf("/c/") === 0 ? fetch("./creator.json", { cache: "no-cache" }) : Promise.reject(new Error("skip")))
     .then(function (r) { return r.ok ? r.json() : null; })
     .catch(function () { return null; })
     .then(function (c) {
