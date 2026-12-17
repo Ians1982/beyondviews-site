@@ -77,6 +77,7 @@
     '<div class="bv-rail-grp" id="bvRailCreators"><div class="bv-rail-lbl">Creator Hubs</div></div>',
     '<div class="bv-rail-foot"><a class="bv-rail-link" href="#" id="bvTopBtn">↑ Back to Top</a><a class="bv-rail-link active" href="/creators/#plans">+ Get Your Hub</a></div>'
   ].join("");
+  document.body.classList.add("bv-has-rail");
   document.body.insertBefore(rail, document.body.firstChild);
 
   var mob = document.createElement("div");
