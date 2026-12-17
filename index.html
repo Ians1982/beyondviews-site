@@ -46,6 +46,27 @@
   .bv-multipage-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:12px 16px;background:rgba(15,20,28,0.92);border-bottom:1px solid rgba(255,255,255,0.1);position:sticky;top:0;z-index:900;backdrop-filter:blur(8px)}
   .bv-multipage-nav a{color:#eef1f6;text-decoration:none;background:#161920;border:1px solid #2b3242;padding:7px 14px;border-radius:999px;font-size:0.86rem;font-weight:600;transition:border-color .15s,color .15s}
   .bv-multipage-nav a:hover,.bv-multipage-nav a.active{border-color:#38bdf8;color:#38bdf8}
+
+/* BV-OFFER-BANDS-START */
+.bv-offer-strip{
+  margin:22px 0;padding:18px;border:1px solid var(--border,#e2e8f0);
+  border-radius:16px;background:var(--surface,#ffffff)
+}
+.bv-offer-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.bv-offer-head h2{margin:0;font-size:1.2rem}
+.bv-offer-price{font-weight:800;color:var(--accent,#0369a1)}
+.bv-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.bv-step{padding:12px 14px;border-radius:12px;border:1px solid var(--border,#e2e8f0)}
+.bv-step-num{display:inline-block;font-size:.75rem;font-weight:800;color:var(--accent,#0369a1);margin-bottom:4px}
+.bv-step-title{font-weight:700;margin:0 0 4px}
+.bv-step-copy{margin:0;font-size:.86rem;color:var(--muted,#64748b)}
+.bv-pre-footer{
+  margin:24px 0 8px;padding:18px;border:1px solid var(--border,#e2e8f0);
+  border-radius:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px
+}
+.bv-pre-footer p{margin:4px 0 0;color:var(--muted,#64748b);font-size:.9rem}
+/* BV-OFFER-BANDS-END */
+
 </style>
 <nav class="bv-multipage-nav" aria-label="Site sections">
   <a href="./index.html" class="active">Home</a>
@@ -174,6 +195,34 @@
     <!-- Dynamic Grid of All Active Creator Hubs -->
     <div class="creators-grid" id="creatorsGrid"></div>
   </section>
+<!-- BV-HOW-IT-WORKS-START -->
+<section class="bv-offer-strip" aria-labelledby="bv-how-h">
+  <div class="bv-offer-head">
+    <div>
+      <h2 id="bv-how-h">How Creator Hubs Work</h2>
+      <div class="bv-offer-price">Creator hubs from £19/yr — one permanent home beyond the algorithm</div>
+    </div>
+    <a class="btn-primary" href="/creators/">Explore Creator Hubs</a>
+  </div>
+  <div class="bv-steps">
+    <div class="bv-step">
+      <div class="bv-step-num">STEP 01</div>
+      <div class="bv-step-title">Apply &amp; claim your handle</div>
+      <p class="bv-step-copy">Pick your plan and reserve your permanent Beyond Views hub URL.</p>
+    </div>
+    <div class="bv-step">
+      <div class="bv-step-num">STEP 02</div>
+      <div class="bv-step-title">We sync your catalogue</div>
+      <p class="bv-step-copy">Your videos, playlists, and photo galleries get organized into a searchable hub.</p>
+    </div>
+    <div class="bv-step">
+      <div class="bv-step-num">STEP 03</div>
+      <div class="bv-step-title">Share one clean link</div>
+      <p class="bv-step-copy">Give viewers a distraction-free archive they can browse and filter easily.</p>
+    </div>
+  </div>
+</section>
+<!-- BV-HOW-IT-WORKS-END -->
 
   <!-- Destination & Theme Hubs -->
   <section id="destinations" aria-labelledby="dest-h">
@@ -295,7 +344,16 @@
   </section>
 
     </main>
-  <footer>
+  <!-- BV-PRE-FOOTER-START -->
+<section class="bv-pre-footer" aria-label="Creator Hub Call to Action">
+  <div>
+    <strong>Want a permanent hub for your channel?</strong>
+    <p>Searchable video archives, themed collections, and photo galleries starting from £19/yr.</p>
+  </div>
+  <a class="btn-primary" href="/creators/">Get Your Creator Hub</a>
+</section>
+<!-- BV-PRE-FOOTER-END -->
+  >
     <span><strong>Beyond Views</strong> (beyondviews.co.uk) · Run by Ian Steel · <a href="mailto:hello@beyondviews.co.uk">hello@beyondviews.co.uk</a></span>
     <span><a href="./about/">About</a> · <a href="./creators/">Creators</a> · <a href="./terms/">Terms &amp; Refunds</a> · <a href="/sitemap.xml">Sitemap</a></span>
   </footer>
@@ -355,6 +413,6 @@
 <script defer src="hubs-config.js"></script>
 <script defer src="app.js"></script>
 <script defer src="analytics.js"></script>
-<!-- BV-BUILD-STAMP --><div class="bv-build-stamp" style="text-align:center;font-size:11px;line-height:1.4;color:rgba(148,163,184,.55);padding:10px 12px;user-select:none;">Updated: 2026-12-17 08:13:02 UTC (2026-12-17 08:13:02 GMT)</div><!-- /BV-BUILD-STAMP -->
+<!-- BV-BUILD-STAMP --><div class="bv-build-stamp" style="text-align:center;font-size:11px;line-height:1.4;color:rgba(148,163,184,.55);padding:10px 12px;user-select:none;">Updated: 2026-12-17 08:14:58 UTC (2026-12-17 08:14:58 GMT)</div><!-- /BV-BUILD-STAMP -->
 </body>
 </html>
