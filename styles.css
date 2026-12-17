@@ -1,7 +1,7 @@
 :root{
   --bg:#f8fafc; --surface:#ffffff; --surface2:#f1f5f9; --text:#0f172a; --muted:#64748b;
   --line:rgba(15,23,42,.09); --line-strong:rgba(15,23,42,.15);
-  --accent:#0284c7; --accent-hover:#0369a1; --accent-soft:rgba(2,132,199,.1); --accent-text:#ffffff;
+  --accent:#0369a1; --accent-hover:#0369a1; --accent-soft:rgba(2,132,199,.1); --accent-text:#ffffff;
   --chip:#f1f5f9; --chip-text:#1e293b;
   --hero-bg:#0b1120; --hero-text:#f8fafc; --hero-muted:#cbd5e1;
   --rail-bg:#0d1320; --rail-text:#e2e8f0; --rail-muted:#94a3b8; --rail-line:rgba(148,163,184,.14);
@@ -369,3 +369,26 @@ body.collection-mode #hubDrawer { display: block !important; margin-top: 0; anim
   .creator-bio,.hub-sub{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 }
 /* BV-MOBILE-P0-END */
+/* BV-A11Y-P1-START */
+.skip-link{
+  position:absolute;left:-9999px;top:0;z-index:200;
+  background:var(--accent-hover,#0369a1);color:#ffffff;
+  padding:10px 16px;border-radius:0 0 10px 0;font-weight:700;text-decoration:none;
+}
+.skip-link:focus{left:12px;top:12px}
+
+:focus-visible{
+  outline:3px solid var(--accent);
+  outline-offset:2px;
+  border-radius:6px;
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{
+    transition-duration:.001ms!important;
+    animation-duration:.001ms!important;
+    scroll-behavior:auto!important;
+  }
+}
+/* BV-A11Y-P1-END */
