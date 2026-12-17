@@ -87,12 +87,12 @@
       function cmpNew(a, b) { return isoDate(a.d) && isoDate(b.d) ? String(b.d).localeCompare(String(a.d)) : a._i - b._i; }
 
       document.title = "Videos — " + name + " | Beyond Views";
-      document.getElementById("cHandle").textContent = c.handle || "";
-      document.getElementById("cName").textContent = name;
-      document.getElementById("cTag").textContent = c.tagline || "";
-      document.getElementById("footName").textContent = name;
-      if (c.youtubeUrl) document.getElementById("navYt").href = c.youtubeUrl;
-      if (c.subscribeUrl || c.youtubeUrl) document.getElementById("subBtn").href = c.subscribeUrl || c.youtubeUrl;
+      var _ch = document.getElementById("cHandle"); if (_ch) _ch.textContent = c.handle || "";
+      var _cn = document.getElementById("cName"); if (_cn) _cn.textContent = name;
+      var _ct = document.getElementById("cTag"); if (_ct) _ct.textContent = c.tagline || "";
+      var _fn = document.getElementById("footName"); if (_fn) _fn.textContent = name;
+      var _ny = document.getElementById("navYt"); if (c.youtubeUrl && _ny) _ny.href = c.youtubeUrl;
+      var _sb = document.getElementById("subBtn"); if ((c.subscribeUrl || c.youtubeUrl) && _sb) _sb.href = c.subscribeUrl || c.youtubeUrl;
 
       var pe = document.getElementById("pl");
       p.forEach(function (x) {
@@ -126,7 +126,7 @@
       r();
     })();
   </script>
-<!-- BV-BUILD-STAMP: Updated: 2026-12-17 14:00:05 UTC (2026-12-17 14:00:05 GMT) --><!-- Updated: 2026-12-17 13:29:57 UTC (2026-12-17 13:29:57 GMT) --><!-- /BV-BUILD-STAMP -->
+<!-- BV-BUILD-STAMP: Updated: 2026-12-17 14:13:31 UTC (2026-12-17 14:13:31 GMT) --><!-- Updated: 2026-12-17 13:29:57 UTC (2026-12-17 13:29:57 GMT) --><!-- /BV-BUILD-STAMP -->
 <script src="../../assets/bv-network.js" defer></script>
 <!-- BV-BEACON-START -->
 <script>
@@ -306,7 +306,7 @@
 <footer class="footer">
       <span id="footName">__NAME__</span> · Hosted on <a href="../../">Beyond Views</a> · <a href="../../terms/">Privacy &amp; Terms</a>
     
-  <div class="bv-build-stamp" style="margin-top:6px;font-size:.75rem;opacity:.72;">Updated: 2026-12-17 14:00:05 UTC (2026-12-17 14:00:05 GMT)</div>
+  <div class="bv-build-stamp" style="margin-top:6px;font-size:.75rem;opacity:.72;">Updated: 2026-12-17 14:13:31 UTC (2026-12-17 14:13:31 GMT)</div>
 </footer>
 
 </html>
