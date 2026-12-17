@@ -73,7 +73,7 @@
   rail.innerHTML = [
     '<a class="bv-rail-brand" href="/">🧭 Beyond Views</a>',
     '<div class="bv-rail-grp"><div class="bv-rail-lbl">Platform</div><a class="bv-rail-link" href="/">Front Door</a><a class="bv-rail-link" href="/creators/">Creators Directory</a><a class="bv-rail-link" href="/videos/">All Videos</a><a class="bv-rail-link" href="/galleries/">Photo Galleries</a></div>',
-    '<div class="bv-rail-grp"><div class="bv-rail-lbl">This Hub</div><a class="bv-rail-link" href="/c/" + (currentSlug || "adventures-of-ian") + "/">Hub Home</a><a class="bv-rail-link" href="/c/" + (currentSlug || "adventures-of-ian") + "/videos">Videos</a><a class="bv-rail-link" href="/c/" + (currentSlug || "adventures-of-ian") + "/gallery">Gallery</a><a class="bv-rail-link" href="/c/" + (currentSlug || "adventures-of-ian") + "/stats">Channel Stats 📊</a></div>',
+    ((/^\/c\/[^/]+/.test(window.location.pathname) && currentSlug) ? ('<div class="bv-rail-grp"><div class="bv-rail-lbl">This Hub</div><a class="bv-rail-link" href="/c/' + currentSlug + '/">Hub Home</a><a class="bv-rail-link" href="/c/' + currentSlug + '/videos">Videos</a><a class="bv-rail-link" href="/c/' + currentSlug + '/gallery">Gallery</a><a class="bv-rail-link" href="/c/' + currentSlug + '/stats">Channel Stats 📊</a></div>') : ''),
     '<div class="bv-rail-grp" id="bvRailCreators"><div class="bv-rail-lbl">Creator Hubs</div></div>',
     '<div class="bv-rail-foot"><a class="bv-rail-link" href="#" id="bvTopBtn">↑ Back to Top</a><a class="bv-rail-link active" href="/creators/#plans">+ Get Your Hub</a></div>'
   ].join("");
@@ -104,11 +104,11 @@
     }
     var actionRow = heroBox.querySelector("div:last-of-type");
     if (actionRow) {
-      if (!document.getElementById("bvStatsBtn")) {
+      if (/^\/c\/[^/]+/.test(window.location.pathname) && currentSlug && !document.getElementById("bvStatsBtn")) {
         var st = document.createElement("a");
         st.id = "bvStatsBtn";
         st.className = "bv-net-pill bv-net-pill-accent";
-        st.href = "./stats.html";
+        st.href = "/c/" + currentSlug + "/stats.html";
         st.textContent = "Channel Stats 📊";
         actionRow.appendChild(st);
       }
