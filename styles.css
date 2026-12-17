@@ -392,3 +392,22 @@ body.collection-mode #hubDrawer { display: block !important; margin-top: 0; anim
   }
 }
 /* BV-A11Y-P1-END */
+/* BV-MOBILE-CTA-START */
+.mobile-cta{display:none}
+@media (max-width:759px){
+  .mobile-cta{
+    display:flex;position:fixed;left:12px;right:12px;
+    bottom:calc(12px + env(safe-area-inset-bottom, 0px));
+    z-index:50;gap:8px;
+  }
+  .mobile-cta a{
+    flex:1;text-align:center;padding:13px 16px;border-radius:14px;
+    font-weight:800;text-decoration:none;
+    background:var(--accent,#0369a1);color:var(--accent-text,#ffffff);
+    box-shadow:0 10px 30px rgba(0,0,0,.35);
+    min-height:48px;display:inline-flex;align-items:center;justify-content:center;
+  }
+  .top-fab{display:none!important}
+  body{padding-bottom:84px}
+}
+/* BV-MOBILE-CTA-END */
