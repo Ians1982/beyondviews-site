@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Visual Q&A guide for creators joining Beyond Views: what you get, how your creator hub works, how viewers find you, and how to get started.">
+  <meta name="theme-color" content="#0b1120">
+  <title>Creator Welcome &amp; Visual Q&amp;A — Beyond Views</title>
+  <link rel="stylesheet" href="/assets/css/creator-hub.css">
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #0f172a;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --line: rgba(148, 163, 184, .18);
+      --accent: #38bdf8;
+      --cta: #0369a1;
+      --cta-hover: #0284c7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -.02em;
+    }
+    .topnav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: .92rem;
+    }
+    .topnav a {
+      color: var(--muted);
+      text-decoration: none;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .topnav a:hover, .topnav a:focus-visible { color: var(--text); }
+    .hero {
+      margin-top: 28px;
+      background: linear-gradient(145deg, rgba(14, 165, 233, .14), rgba(15, 23, 42, .96));
+      border: 1px solid rgba(56, 189, 248, .28);
+      border-radius: 22px;
+      padding: 32px 26px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: .78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.85rem, 4vw, 2.75rem);
+      line-height: 1.15;
+      letter-spacing: -.03em;
+    }
+    .lead {
+      margin: 0 0 22px;
+      color: #cbd5e1;
+      font-size: 1.04rem;
+      max-width: 68ch;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: .94rem;
+      border: 1px solid var(--line);
+      color: var(--text);
+      background: rgba(255, 255, 255, .04);
+    }
+    .btn.primary {
+      background: var(--cta);
+      border-color: transparent;
+      color: #fff;
+    }
+    .btn.primary:hover { background: var(--cta-hover); }
+    .qa-grid {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+    .qa-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .q-tag {
+      font-size: .78rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+    .qa-card h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      line-height: 1.3;
+    }
+    .qa-card p, .qa-card ul {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: .95rem;
+    }
+    .qa-card ul {
+      padding-left: 18px;
+      display: grid;
+      gap: 6px;
+    }
+    .visual-flow {
+      margin-top: 28px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 24px;
+    }
+    .visual-flow h2 {
+      margin: 0 0 14px;
+      font-size: 1.3rem;
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+    .step {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .step-num {
+      display: inline-flex;
+      width: 28px;
+      height: 28px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, .15);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: .88rem;
+      margin-bottom: 8px;
+    }
+    .step h3 {
+      margin: 0 0 6px;
+      font-size: 1.02rem;
+    }
+    .step p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+    .examples {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 24px;
+    }
+    .examples h2 {
+      margin: 0 0 8px;
+      font-size: 1.3rem;
+    }
+    .examples p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+    .hub-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .hub-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: .92rem;
+    }
+    .hub-pill:hover { border-color: var(--accent); }
+    .cta-banner {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1px solid rgba(56, 189, 248, .3);
+      border-radius: 20px;
+      padding: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .cta-banner h2 { margin: 0 0 6px; font-size: 1.35rem; }
+    .cta-banner p { margin: 0; color: var(--muted); font-size: .95rem; }
+    .bv-footer {
+      margin-top: 48px;
+      padding: 24px 16px;
+      border-top: 1px solid rgba(148, 163, 184, .18);
+      text-align: center;
+      font-size: .88rem;
+      color: #94a3b8;
+    }
+    .bv-footer nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+    .bv-footer a { color: inherit; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="/">Beyond Views</a>
+      <nav class="topnav" aria-label="Primary navigation">
+        <a href="/">Home</a>
+        <a href="/creators/">Creator Hubs</a>
+        <a href="/videos/">Videos</a>
+        <a href="/shorts/">Shorts</a>
+        <a href="/galleries/">Galleries</a>
+        <a href="/about/">About</a>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section class="hero" aria-labelledby="hero-title">
+        <span class="eyebrow">Creator Visual Q&amp;A</span>
+        <h1 id="hero-title">Your own home on Beyond Views — built to showcase your channel and connect viewers</h1>
+        <p class="lead">
+          Beyond Views brings together curated creator hubs, videos, shorts, and photo galleries in one clean place.
+          Instead of sending viewers into a noisy feed, your hub gives them a focused space to explore your work,
+          watch your videos, view galleries, and click through to subscribe or watch on YouTube.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="mailto:hello@beyondviews.co.uk?subject=Creator%20Hub%20Interest%20%E2%80%94%20Beyond%20Views">Get in Touch (hello@beyondviews.co.uk)</a>
+          <a class="btn" href="/creators/">Browse Creator Hubs</a>
+        </div>
+      </section>
+
+      <section class="qa-grid" aria-label="Key questions and answers for creators">
+        <article class="qa-card">
+          <span class="q-tag">Q1 • What is Beyond Views?</span>
+          <h2>A clean discovery &amp; hub platform for independent creators</h2>
+          <p>
+            Beyond Views organises content across dedicated <strong>Creator Hubs</strong>, <strong>Videos</strong>,
+            <strong>Shorts</strong>, and <strong>Galleries</strong> so viewers can browse topics, discover channels,
+            and dive straight into your content without algorithm clutter.
+          </p>
+        </article>
+
+        <article class="qa-card">
+          <span class="q-tag">Q2 • What do I get as a creator?</span>
+          <h2>Your own dedicated creator hub &amp; pages</h2>
+          <ul>
+            <li>A branded hub under <code>beyondviews.co.uk/c/your-name/</code></li>
+            <li>Dedicated sections for videos, shorts, galleries, about, and contact</li>
+            <li>Clear YouTube watch &amp; subscribe call-to-action links</li>
+            <li>Visibility across site-wide discovery pages and hub stats</li>
+          </ul>
+        </article>
+
+        <article class="qa-card">
+          <span class="q-tag">Q3 • How do I use the site?</span>
+          <h2>Simple onboarding, zero heavy maintenance</h2>
+          <p>
+            You share your channel details, branding/tagline, and key videos or galleries. Your hub is generated
+            and kept in sync cleanly so you can focus on making content while your hub acts as a permanent home base.
+          </p>
+        </article>
+
+        <article class="qa-card">
+          <span class="q-tag">Q4 • How do the public find my page?</span>
+          <h2>Multiple discovery paths into your hub</h2>
+          <ul>
+            <li><strong>Creator Directory:</strong> Visitors browse <a href="/creators/" style="color:#38bdf8">/creators/</a> to explore active hubs</li>
+            <li><strong>Site Content Sections:</strong> Viewers exploring <a href="/videos/" style="color:#38bdf8">/videos/</a>, <a href="/shorts/" style="color:#38bdf8">/shorts/</a>, or <a href="/galleries/" style="color:#38bdf8">/galleries/</a></li>
+            <li><strong>Direct Hub Links:</strong> Easy-to-share URLs you can drop in bios, descriptions, or community posts</li>
+          </ul>
+        </article>
+
+        <article class="qa-card">
+          <span class="q-tag">Q5 • How do viewers use my hub once there?</span>
+          <h2>Built to turn browsers into regular viewers &amp; subscribers</h2>
+          <p>
+            Visitors can browse your featured videos and playlists, flip through photos or updates, read your story,
+            and click directly through to watch on YouTube or subscribe.
+          </p>
+        </article>
+
+        <article class="qa-card">
+          <span class="q-tag">Q6 • What about privacy &amp; performance?</span>
+          <h2>Fast pages with consent-aware tracking</h2>
+          <p>
+            Pages load quickly with mobile-friendly layouts, clear navigation, and analytics that respect viewer
+            consent preferences—giving you a clean, trustworthy presence.
+          </p>
+        </article>
+      </section>
+
+      <section class="visual-flow" aria-labelledby="flow-title">
+        <h2 id="flow-title">How a Creator Hub Works End-to-End</h2>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <h3>Set Up Your Hub</h3>
+            <p>We configure your hub slug, name, tagline, videos, shorts, and galleries.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <h3>Public Discovers You</h3>
+            <p>Viewers find you via <code>/creators/</code>, video/gallery sections, or direct links.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <h3>Explore Your Work</h3>
+            <p>Visitors browse your hub pages, watch highlights, and learn about your channel.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <h3>Click Through &amp; Grow</h3>
+            <p>Viewers head to YouTube to watch full videos and hit subscribe.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="examples" aria-labelledby="examples-title">
+        <h2 id="examples-title">See Live Hubs in Action</h2>
+        <p>Take a look at how creator hubs are structured across different niches:</p>
+        <div class="hub-links">
+          <a class="hub-pill" href="/c/norfolkgarden/">Norfolk Garden Hub</a>
+          <a class="hub-pill" href="/c/woodsyswoodshop/">Woodsy's Woodshop Hub</a>
+          <a class="hub-pill" href="/c/adventures-of-ian/">Adventures of Ian Hub</a>
+          <a class="hub-pill" href="/creators/">All Creator Hubs →</a>
+        </div>
+      </section>
+
+      <section class="cta-banner" aria-labelledby="cta-title">
+        <div>
+          <h2 id="cta-title">Interested in setting up a hub for your channel?</h2>
+          <p>Send a quick note to <strong>hello@beyondviews.co.uk</strong> with a link to your channel and what you'd like featured.</p>
+        </div>
+        <a class="btn primary" href="mailto:hello@beyondviews.co.uk?subject=New%20Creator%20Hub%20Request">Email hello@beyondviews.co.uk</a>
+      </section>
+    </main>
+
+    <footer class="bv-footer">
+      <nav aria-label="Footer navigation">
+        <a href="/">Home</a>
+        <a href="/creators/">Creator Hubs</a>
+        <a href="/videos/">Videos</a>
+        <a href="/shorts/">Shorts</a>
+        <a href="/galleries/">Galleries</a>
+        <a href="/about/">About</a>
+        <a href="/terms/">Terms</a>
+        <a href="mailto:hello@beyondviews.co.uk">hello@beyondviews.co.uk</a>
+      </nav>
+      <div>Beyond Views — Independent creator hubs &amp; archives.</div>
+    </footer>
+  </div>
+  <script src="/assets/bv-network.js" defer></script>
+</body>
+</html>
