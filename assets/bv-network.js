@@ -71,17 +71,17 @@
   var rail = document.createElement("aside");
   rail.className = "bv-rail";
   rail.innerHTML = [
-    '<a class="bv-rail-brand" href="../../">🧭 Beyond Views</a>',
-    '<div class="bv-rail-grp"><div class="bv-rail-lbl">Platform</div><a class="bv-rail-link" href="../../">Front Door</a><a class="bv-rail-link" href="../../creators/">Creators Directory</a><a class="bv-rail-link" href="../../videos/">All Videos</a><a class="bv-rail-link" href="../../galleries/">Photo Galleries</a></div>',
-    '<div class="bv-rail-grp"><div class="bv-rail-lbl">This Hub</div><a class="bv-rail-link" href="./">Hub Home</a><a class="bv-rail-link" href="./videos.html">Videos</a><a class="bv-rail-link" href="./gallery.html">Gallery</a><a class="bv-rail-link" href="./stats.html">Channel Stats 📊</a></div>',
+    '<a class="bv-rail-brand" href="/">🧭 Beyond Views</a>',
+    '<div class="bv-rail-grp"><div class="bv-rail-lbl">Platform</div><a class="bv-rail-link" href="/">Front Door</a><a class="bv-rail-link" href="/creators/">Creators Directory</a><a class="bv-rail-link" href="/videos/">All Videos</a><a class="bv-rail-link" href="/galleries/">Photo Galleries</a></div>',
+    '<div class="bv-rail-grp"><div class="bv-rail-lbl">This Hub</div><a class="bv-rail-link" href="/c/" + (currentSlug || "adventures-of-ian") + "/">Hub Home</a><a class="bv-rail-link" href="/c/" + (currentSlug || "adventures-of-ian") + "/videos">Videos</a><a class="bv-rail-link" href="/c/" + (currentSlug || "adventures-of-ian") + "/gallery">Gallery</a><a class="bv-rail-link" href="/c/" + (currentSlug || "adventures-of-ian") + "/stats">Channel Stats 📊</a></div>',
     '<div class="bv-rail-grp" id="bvRailCreators"><div class="bv-rail-lbl">Creator Hubs</div></div>',
-    '<div class="bv-rail-foot"><a class="bv-rail-link" href="#" id="bvTopBtn">↑ Back to Top</a><a class="bv-rail-link active" href="../../creators/#plans">+ Get Your Hub</a></div>'
+    '<div class="bv-rail-foot"><a class="bv-rail-link" href="#" id="bvTopBtn">↑ Back to Top</a><a class="bv-rail-link active" href="/creators/#plans">+ Get Your Hub</a></div>'
   ].join("");
   document.body.insertBefore(rail, document.body.firstChild);
 
   var mob = document.createElement("div");
   mob.className = "bv-mob-bar";
-  mob.innerHTML = '<a class="bv-net-pill bv-net-pill-accent" href="../../">🧭 Beyond Views</a><a class="bv-net-pill" href="../../creators/">Creators</a><a class="bv-net-pill" href="./stats.html">Stats 📊</a><a class="bv-net-pill" href="#bv-explore-creators">Switch ↓</a>';
+  mob.innerHTML = '<a class="bv-net-pill bv-net-pill-accent" href="/">🧭 Beyond Views</a><a class="bv-net-pill" href="/creators/">Creators</a><a class="bv-net-pill" href="/c/" + (currentSlug || "adventures-of-ian") + "/stats">Stats 📊</a><a class="bv-net-pill" href="#bv-explore-creators">Switch ↓</a>';
   document.body.insertBefore(mob, rail.nextSibling);
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (m) {
@@ -129,7 +129,7 @@
   var section = document.createElement("section");
   section.id = "bv-explore-creators";
   section.className = "bv-net-sec";
-  section.innerHTML = '<div class="bv-net-head"><div><h3 class="bv-net-title">Explore More Creators on Beyond Views</h3><p class="bv-net-sub">Search channels, filter by topic, or jump to the next creator hub.</p></div><a class="bv-net-pill" href="../../creators/">Full Directory →</a></div><div class="bv-net-controls"><input type="search" class="bv-net-search" id="bvNetSearch" placeholder="Search creators, @handles, or topics…"><div class="bv-net-tags" id="bvNetTags"></div></div><div class="bv-net-grid" id="bvNetGrid"></div><div class="bv-prevnext" id="bvPrevNext"></div>';
+  section.innerHTML = '<div class="bv-net-head"><div><h3 class="bv-net-title">Explore More Creators on Beyond Views</h3><p class="bv-net-sub">Search channels, filter by topic, or jump to the next creator hub.</p></div><a class="bv-net-pill" href="/creators/">Full Directory →</a></div><div class="bv-net-controls"><input type="search" class="bv-net-search" id="bvNetSearch" placeholder="Search creators, @handles, or topics…"><div class="bv-net-tags" id="bvNetTags"></div></div><div class="bv-net-grid" id="bvNetGrid"></div><div class="bv-prevnext" id="bvPrevNext"></div>';
 
   var stamp = document.querySelector(".bv-build-stamp"), footer = document.querySelector("footer");
   if (footer && footer.parentNode) footer.parentNode.insertBefore(section, footer);
