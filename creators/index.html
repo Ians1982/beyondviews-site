@@ -90,6 +90,23 @@ input,select,textarea{font-size:16px!important}
 #appForm .slug-preview{font-size:.76rem;color:#7dd3fc;font-weight:500}
 #appForm button[type="submit"]{margin-top:6px;padding:13px 18px;border-radius:12px;border:none;font-weight:700;font-size:.95rem;cursor:pointer;background:linear-gradient(135deg,#38bdf8 0%,#34d399 100%);color:#04101c;box-shadow:0 10px 24px rgba(16,185,129,.25);transition:transform .15s ease,filter .15s ease}
 #appForm button[type="submit"]:hover{filter:brightness(1.06);transform:translateY(-1px)}
+
+/* Thumbnails & color accents on Explore More Creators cards */
+.bv-exp-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+  margin-bottom: 10px;
+  background: #0f172a;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+}
+.bv-exp-accent-0 { border-top: 3px solid #f59e0b !important; }
+.bv-exp-accent-1 { border-top: 3px solid #34d399 !important; }
+.bv-exp-accent-2 { border-top: 3px solid #38bdf8 !important; }
+.bv-exp-accent-3 { border-top: 3px solid #a78bfa !important; }
+
 </style>
 <!-- BV-SEO-START -->
 <link rel="canonical" href="https://beyondviews.co.uk/creators/">
@@ -467,7 +484,7 @@ input,select,textarea{font-size:16px!important}
     .finally(function(){subBtn.disabled=false;subBtn.textContent="Submit Application →";syncGate()});
   });
 })();
-</script><!-- BV-BUILD-STAMP: Updated: 2026-12-17 14:35:29 UTC (2026-12-17 14:35:29 GMT) --><!-- Updated: 2026-12-17 13:29:57 UTC (2026-12-17 13:29:57 GMT) --><!-- /BV-BUILD-STAMP -->
+</script><!-- BV-BUILD-STAMP: Updated: 2026-12-17 14:37:49 UTC (2026-12-17 14:37:49 GMT) --><!-- Updated: 2026-12-17 13:29:57 UTC (2026-12-17 13:29:57 GMT) --><!-- /BV-BUILD-STAMP -->
 <script>
 (function () {
   function enhanceCreatorCards() {
@@ -519,6 +536,6 @@ input,select,textarea{font-size:16px!important}
   </nav>
   <div>Beyond Views — Independent creator hubs &amp; archives.</div>
 
-  <div class="bv-build-stamp" style="margin-top:6px;font-size:.75rem;opacity:.72;">Updated: 2026-12-17 14:35:29 UTC (2026-12-17 14:35:29 GMT)</div>
+  <div class="bv-build-stamp" style="margin-top:6px;font-size:.75rem;opacity:.72;">Updated: 2026-12-17 14:37:49 UTC (2026-12-17 14:37:49 GMT)</div>
 </footer>
 </html>
