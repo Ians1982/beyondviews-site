@@ -82,112 +82,64 @@
       }
     })();
   </script>
-<!-- BV-BUILD-STAMP --><!-- Updated: 2026-12-17 12:50:39 UTC (2026-12-17 12:50:39 GMT) --><!-- /BV-BUILD-STAMP -->
+<!-- BV-BUILD-STAMP --><!-- Updated: 2026-12-17 12:52:42 UTC (2026-12-17 12:52:42 GMT) --><!-- /BV-BUILD-STAMP -->
 <script src="../../assets/bv-network.js" defer></script>
-
-<script>
-(function () {
-  var slug = (location.pathname.split("/c/")[1] || "").split("/")[0] || "creator";
-  var key = "bv_ref_" + slug;
-  function readStats() {
-    try { return JSON.parse(localStorage.getItem(key) || '{"hubViews":0,"ytClicks":0,"subClicks":0,"lastClick":""}'); }
-    catch (e) { return { hubViews: 0, ytClicks: 0, subClicks: 0, lastClick: "" }; }
-  }
-  function saveStats(s) {
-    try { localStorage.setItem(key, JSON.stringify(s)); } catch (e) {}
-  }
-  var st = readStats();
-  if (/\/stats(\/|\.html|$)/.test(location.pathname)) {
-    st.hubViews += 1;
-    saveStats(st);
-  }
-  document.addEventListener("click", function (ev) {
-    var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
-    if (!a) return;
-    var href = a.getAttribute("href") || "";
-    if (/youtube\.com|youtu\.be/i.test(href)) {
-      if (!/utm_source=beyondviews\.co\.uk/i.test(href)) {
-        var sep = href.indexOf("?") === -1 ? "?" : "&";
-        a.setAttribute("href", href + sep + "utm_source=beyondviews.co.uk&utm_medium=creator_hub&utm_campaign=" + encodeURIComponent(slug));
-      }
-      var cur = readStats();
-      if (/sub_confirmation=1/i.test(href) || /subscribe/i.test(a.textContent || "")) {
-        cur.subClicks += 1;
-      } else {
-        cur.ytClicks += 1;
-      }
-      cur.lastClick = new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC";
-      saveStats(cur);
-    }
-  }, true);
-  window.BV_REF_STATS = readStats;
-})();
-</script>
-
-
 <!-- BV-BEACON-START -->
 <script>
 (function () {
   var slug = (location.pathname.split("/c/")[1] || "").split("/")[0] || "";
-  if (!slug) return;
+  if (!slug || slug === "template") return;
   var key = "bv_ref_" + slug;
-  function readL() {
-    try { return JSON.parse(localStorage.getItem(key) || '{"hubViews":0,"ytClicks":0,"subClicks":0,"videos":{},"searches":{},"daily":{}}'); }
-    catch (e) { return { hubViews: 0, ytClicks: 0, subClicks: 0, videos: {}, searches: {}, daily: {} }; }
+  function hasConsent() {
+    try { return localStorage.getItem("bv_analytics_consent") === "granted"; }
+    catch (e) { return false; }
   }
-  function saveL(s) { try { localStorage.setItem(key, JSON.stringify(s)); } catch (e) {} }
-  function send(p) {
-    var b = JSON.stringify(Object.assign({ slug: slug }, p));
+  function empty() {
+    return { hubViews: 0, ytClicks: 0, subClicks: 0, videos: {}, searches: {}, daily: {} };
+  }
+  function readL() {
+    if (!hasConsent()) return empty();
+    try { return Object.assign(empty(), JSON.parse(localStorage.getItem(key) || "{}")); }
+    catch (e) { return empty(); }
+  }
+  function saveL(s) {
+    if (!hasConsent()) return;
+    try { localStorage.setItem(key, JSON.stringify(s)); } catch (e) {}
+  }
+  function send(payload) {
+    if (!hasConsent()) return;
     try {
-      if (navigator.sendBeacon) navigator.sendBeacon("/api/ref", new Blob([b], { type: "application/json" }));
-      else fetch("/api/ref", { method: "POST", headers: { "content-type": "application/json" }, body: b, keepalive: true }).catch(function () {});
+      fetch("/api/ref", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(Object.assign({ slug: slug }, payload)),
+        keepalive: true
+      }).catch(function () {});
     } catch (e) {}
   }
-  var st = readL();
-  var day = new Date().toISOString().slice(0, 10);
-  st.hubViews = (st.hubViews || 0) + 1;
-  st.daily[day] = (st.daily[day] || 0) + 1;
-  saveL(st);
-  send({ event: "hub_view" });
-
-  document.addEventListener("click", function (ev) {
-    var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+  if (hasConsent()) {
+    var st = readL();
+    st.hubViews += 1;
+    var day = new Date().toISOString().slice(0, 10);
+    st.daily[day] = (st.daily[day] || 0) + 1;
+    saveL(st);
+    send({ event: "hub_view" });
+  }
+  document.addEventListener("click", function (e) {
+    if (!hasConsent()) return;
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
     if (!a) return;
     var href = a.getAttribute("href") || "";
-    if (!/youtube\.com|youtu\.be/i.test(href)) return;
-    if (!/utm_source=beyondviews\.co\.uk/i.test(href)) {
-      a.setAttribute("href", href + (href.indexOf("?") === -1 ? "?" : "&") + "utm_source=beyondviews.co.uk&utm_medium=creator_hub&utm_campaign=" + encodeURIComponent(slug));
-    }
-    var card = a.closest("article, .video-card, .card, li, tr");
-    var tEl = card ? card.querySelector("h2, h3, h4, .title, [data-title]") : null;
-    var title = (tEl ? tEl.textContent : (a.getAttribute("title") || a.textContent || "")).replace(/\s+/g, " ").trim().slice(0, 90);
-    if (/^(watch|open|youtube|subscribe|visit channel)$/i.test(title)) title = "";
-    var cur = readL();
-    cur.daily[new Date().toISOString().slice(0, 10)] = (cur.daily[new Date().toISOString().slice(0, 10)] || 0) + 1;
-    if (/sub_confirmation=1/i.test(href) || /subscribe/i.test(a.textContent || "")) {
-      cur.subClicks = (cur.subClicks || 0) + 1; saveL(cur); send({ event: "sub_click" });
-    } else {
-      cur.ytClicks = (cur.ytClicks || 0) + 1;
-      if (title) cur.videos[title] = (cur.videos[title] || 0) + 1;
-      saveL(cur); send({ event: "yt_click", title: title });
+    if (/sub_confirmation=1/i.test(href)) {
+      var s1 = readL(); s1.subClicks += 1; saveL(s1);
+      send({ event: "sub_click" });
+    } else if (/youtube\.com\/watch|youtu\.be\//i.test(href)) {
+      var t = (a.getAttribute("data-title") || a.textContent || "").trim().slice(0, 90);
+      var s2 = readL(); s2.ytClicks += 1; saveL(s2);
+      send({ event: "yt_click", title: t });
     }
   }, true);
-
-  var timer = null;
-  document.addEventListener("input", function (ev) {
-    var inp = ev.target;
-    if (!inp || inp.tagName !== "INPUT") return;
-    var q = (inp.value || "").trim().toLowerCase();
-    if (q.length < 3) return;
-    clearTimeout(timer);
-    timer = setTimeout(function () {
-      var cur = readL();
-      cur.searches[q] = (cur.searches[q] || 0) + 1;
-      saveL(cur);
-      send({ event: "search", query: q });
-    }, 900);
-  }, true);
-
+  window.BV_REF_STATS = readL;
   window.BV_LOCAL_STATS = readL;
 })();
 </script>
