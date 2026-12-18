@@ -25,7 +25,7 @@
   style.textContent = [
     ":root{--bv-acc:" + theme.main + ";--bv-acc-soft:" + theme.soft + ";--bv-acc-border:" + theme.border + ";--bv-acc-text:" + theme.text + "}",
     "body > header:first-of-type, body > .topbar:first-of-type, body > nav:first-of-type{display:none!important}",
-    "@media(min-width:960px){body{padding-left:208px!important}}",
+    "",
     "aside.bv-rail{position:fixed!important;top:0!important;left:0!important;bottom:0!important;width:208px!important;z-index:90!important;background:rgba(9,13,22,.97)!important;backdrop-filter:blur(12px);border-right:1px solid rgba(148,163,184,.18);padding:14px 12px;display:flex!important;flex-direction:column;gap:12px;overflow-y:auto;font-family:Inter,system-ui,sans-serif;color:#f1f5f9}",
     ".bv-rail-brand{font-weight:800;font-size:.88rem;color:#f8fafc;text-decoration:none;display:flex;align-items:center;gap:7px;padding:7px 10px;border-radius:11px;background:linear-gradient(135deg,var(--bv-acc-soft),rgba(168,85,247,.14));border:1px solid var(--bv-acc-border)}",
     ".bv-rail-grp{display:flex;flex-direction:column;gap:4px}",
