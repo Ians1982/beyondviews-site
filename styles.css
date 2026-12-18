@@ -444,3 +444,14 @@ body.collection-mode #hubDrawer { display: block !important; margin-top: 0; anim
     width: calc(100% - var(--rail-mini-w));
   }
 }
+
+/* BV-FOOTER-CLEARANCE */
+footer {
+  padding-right: 92px;
+  box-sizing: border-box;
+}
+footer .bv-build-stamp {
+  flex: 1 0 100%;
+  width: 100%;
+  text-align: left;
+}
