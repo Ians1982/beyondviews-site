@@ -692,8 +692,6 @@
       <div class="bv-build-stamp" style="margin-top:6px;font-size:.75rem;opacity:.72;text-align:left;">Updated: 2026-12-18 09:29:30 UTC (2026-12-18 09:29:30 GMT)</div>
     </footer>
 
-</html>
-
 
 <script id="bv-explore-creators-thumbs">
 (function () {
@@ -742,7 +740,8 @@
       var img = document.createElement("img");
       img.className = "bv-creator-thumb";
       img.loading = "lazy";
-      img.alt = ((card.textContent || "Creator").trim().split("\n")[0] || "Creator") + " preview";
+      img.alt = ((card.textContent || "Creator").trim().split("
+")[0] || "Creator") + " preview";
       img.src = src;
 
       card.classList.add(ACCENTS[idx % ACCENTS.length]);
@@ -759,3 +758,5 @@
   setTimeout(decorate, 400);
 })();
 </script>
+</body>
+</html>
