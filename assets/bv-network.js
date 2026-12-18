@@ -69,7 +69,10 @@
   document.head.appendChild(style2);
 
   var rail = document.createElement("aside");
-  if (document.getElementById("sideNav") || window.location.pathname === "/") return;
+  if (document.getElementById("sideNav") || window.location.pathname === "/") {
+    document.body.classList.remove("bv-has-rail");
+    return;
+  }
   rail.className = "bv-rail";
   rail.innerHTML = [
     '<a class="bv-rail-brand" href="/">🧭 Beyond Views</a>',
