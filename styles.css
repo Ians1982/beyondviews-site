@@ -431,14 +431,12 @@ body.collection-mode #hubDrawer { display: block !important; margin-top: 0; anim
 
 /* BV-RAIL-FOOTER-OFFSET */
 @media (min-width: 960px) {
-  body.rail-docked .bv-pre-footer,
   body.rail-docked footer {
     margin-left: var(--rail-w);
     width: calc(100% - var(--rail-w));
     box-sizing: border-box;
     transition: margin-left .2s ease, width .2s ease;
   }
-  body.rail-docked.rail-mini .bv-pre-footer,
   body.rail-docked.rail-mini footer {
     margin-left: var(--rail-mini-w);
     width: calc(100% - var(--rail-mini-w));
