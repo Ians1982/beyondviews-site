@@ -453,3 +453,17 @@ footer .bv-build-stamp {
   width: 100%;
   text-align: left;
 }
+
+/* BV-TAIL-POLISH */
+.bv-footer-wrap {
+  margin-top: 28px;
+}
+.bv-pre-footer {
+  max-width: 960px;
+  margin: 0 auto 18px;
+  padding: 20px 22px;
+}
+footer {
+  margin-top: 28px;
+  padding: 18px 96px 28px 0;
+}
