@@ -12,6 +12,7 @@ window.PLAYLISTS = [
   "Turkey May 2025",
   "LIVE STREAMED Rancho Texas Night, Lanzarote 29th November 2024. Poor signal at times but watchable",
   "Double R UK Ska & Reggae at Dersingham Social Club  -  Nov 2024",
+  "Blackforest Trip - October 2024",
   "Wells next the Sea, Day Trip and Boat Ride on RNLI Lucy Laver - 6th June 2024",
   "Italy - Dolomites November 2014",
   "Wild Animals",
@@ -29,7 +30,6 @@ window.PLAYLISTS = [
   "Food & Drink; Reviews and Suggestions",
   "Animals - Our Cats, plus Hedgehogs and anything else that is not too camera shy.",
   "Sand and Surf, Boats and Ships - anything to do with the Seaside",
-  "Lanzarote - May 2024",
   "Sun, Moon and Stars Timelapse Photography, Star Trails, Sunrises and Sunsets.",
   "Tulips for Tapping 2024 Videos - Edited and unedited Content"
 ];
@@ -37,8 +37,8 @@ window.VIDEOS = [
   {
     "id": "-O_skLtphQA",
     "title": "Driving to Vallée d'Osterlog Endemic Garden in Mauritius 🇲🇺 | Hidden Gem (Part 1)",
-    "published": "4 days ago",
-    "views": 609,
+    "published": "6 days ago",
+    "views": 628,
     "playlist": "Mauritius 🇲🇺 2026",
     "type": "video",
     "short": false,
@@ -50,7 +50,7 @@ window.VIDEOS = [
     "id": "OyPZyYy5a1c",
     "title": "Mauritius Grand Tour by Road: 127 km from Grand Baie to Bras d'Eau & Back | 5.3K Driving Timelapse",
     "published": "2 wk ago",
-    "views": 135,
+    "views": 143,
     "playlist": "Mauritius 🇲🇺 2026",
     "type": "video",
     "short": false,
@@ -74,7 +74,7 @@ window.VIDEOS = [
     "id": "bkvv7Gu7G9Y",
     "title": "Real-Time 4K Drive: Grand Baie to Mont Choisy After Rainstorm | Flame Trees & Lunch Stop (Mauritius)",
     "published": "2 wk ago",
-    "views": 244,
+    "views": 251,
     "playlist": "Uploads",
     "type": "video",
     "short": false,
@@ -84,7 +84,7 @@ window.VIDEOS = [
     "id": "SfMxtpAe1Ko",
     "title": "​8-Hour Road Trip in 2 Hours: Northern France to Norfolk via LeShuttle (4K Driving Timelapse)",
     "published": "3 wk ago",
-    "views": 144,
+    "views": 147,
     "playlist": "Uploads",
     "type": "video",
     "short": false,
@@ -94,7 +94,7 @@ window.VIDEOS = [
     "id": "3XPHjM-iFZM",
     "title": "Incredible Green Sea Turtle Encounter | Snorkelling off Pereybere Beach, Mauritius 🇲🇺",
     "published": "3 wk ago",
-    "views": 112,
+    "views": 113,
     "playlist": "Mauritius 🇲🇺 2026",
     "type": "video",
     "short": false,
@@ -126,7 +126,7 @@ window.VIDEOS = [
     "id": "ndhkE3I2CIU",
     "title": "Driving from Rinxent to Monchy-Saint-Éloi - France 🇫🇷  May 2026",
     "published": "6 mo ago",
-    "views": 89,
+    "views": 90,
     "playlist": "Uploads",
     "type": "video",
     "short": false,
@@ -136,7 +136,7 @@ window.VIDEOS = [
     "id": "14dd6PfjiA0",
     "title": "Driving from Staveley to Dukinfield, via Snake Pass (mostly real time)",
     "published": "6 mo ago",
-    "views": 98,
+    "views": 99,
     "playlist": "Uploads",
     "type": "video",
     "short": false,
@@ -156,7 +156,7 @@ window.VIDEOS = [
     "id": "c9NWffk_BNM",
     "title": "4K Scenic Drive: The Beautiful B1225 \"High Street\" | Scarborough to the Lincolnshire Wolds #driving",
     "published": "8 mo ago",
-    "views": 73,
+    "views": 74,
     "playlist": "Scarborough 2025",
     "type": "video",
     "short": false,
@@ -203,7 +203,7 @@ window.VIDEOS = [
     "id": "LUJ-C8uyMBg",
     "title": "SNOWY SLEIGH RIDE: Zakopane Horse & Sleigh Journey (4K Ultra HD)",
     "published": "9 mo ago",
-    "views": 938,
+    "views": 950,
     "playlist": "Poland 2026",
     "type": "video",
     "short": false,
@@ -216,7 +216,7 @@ window.VIDEOS = [
     "id": "Vplb4cuvTp8",
     "title": "Driving Poland: Zakopane to Krakow | 100km Time-Lapse & Music",
     "published": "9 mo ago",
-    "views": 262,
+    "views": 263,
     "playlist": "Poland 2026",
     "type": "video",
     "short": false,
@@ -432,7 +432,7 @@ window.VIDEOS = [
     "id": "3Mn7ArLb7sw",
     "title": "Driving to the Geothermally heated river in Dalaman to swim; with a bad road choice #dalaman #turkey",
     "published": "1 year ago",
-    "views": 77,
+    "views": 78,
     "playlist": "2025",
     "type": "video",
     "short": false,
@@ -599,10 +599,12 @@ window.VIDEOS = [
     "title": "Day 5 - Sunset from our Airbnb just outside Weilburg - night of 29th October 2024",
     "published": "2 years ago",
     "views": 20,
-    "playlist": "Uploads",
+    "playlist": "Blackforest Trip - October 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Blackforest Trip - October 2024"
+    ]
   },
   {
     "id": "2IGE8ttM3ZQ",
@@ -614,8 +616,7 @@ window.VIDEOS = [
     "short": false,
     "playlists": [
       "Lanzarote",
-      "2024",
-      "Lanzarote - May 2024"
+      "2024"
     ]
   },
   {
@@ -714,7 +715,7 @@ window.VIDEOS = [
     "id": "QaCsFV1Hztc",
     "title": "Driving from Tenesar to Puerto del Carmen, Lanzarote. Narrow back roads. #Lanzarote #Driving #travel",
     "published": "2 years ago",
-    "views": 52,
+    "views": 53,
     "playlist": "Lanzarote",
     "type": "video",
     "short": false,
@@ -726,7 +727,7 @@ window.VIDEOS = [
     "id": "neq4rBRKS8A",
     "title": "Massive waves at La Santa and Tenesar, Lanzarote- November 2024 #Lanzarote #Sea #waves #travel",
     "published": "2 years ago",
-    "views": 36,
+    "views": 37,
     "playlist": "Lanzarote",
     "type": "video",
     "short": false,
@@ -772,11 +773,13 @@ window.VIDEOS = [
     "id": "uRpKUkoqVq0",
     "title": "Day 12 - Back in England. Driving off the Channel Tunnel train and 40 minutes real time Driving home",
     "published": "2 years ago",
-    "views": 66,
-    "playlist": "Uploads",
+    "views": 67,
+    "playlist": "Blackforest Trip - October 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Blackforest Trip - October 2024"
+    ]
   },
   {
     "id": "CD3tmfhYzYs",
@@ -869,90 +872,108 @@ window.VIDEOS = [
     "title": "Full 4K Journey down the Schauinsland, Germany's longest Single Loop Cable Car. Full 20minute ride.",
     "published": "2 years ago",
     "views": 75,
-    "playlist": "Uploads",
+    "playlist": "Blackforest Trip - October 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Blackforest Trip - October 2024"
+    ]
   },
   {
     "id": "wjp44euiqqQ",
     "title": "Night time train to Titisee, Germany - really weird reflections you will love or hate #train #travel",
     "published": "2 years ago",
     "views": 23,
-    "playlist": "Uploads",
+    "playlist": "Blackforest Trip - October 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Blackforest Trip - October 2024"
+    ]
   },
   {
     "id": "HDy3DKFrEbQ",
     "title": "Day 2 PM. Driving from Geleen, Netherlands to Weilburg, Germany - 242km (150 miles) in 7 minutes.",
     "published": "2 years ago",
     "views": 272,
-    "playlist": "Uploads",
+    "playlist": "Blackforest Trip - October 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Blackforest Trip - October 2024"
+    ]
   },
   {
     "id": "75-BRU3FcT0",
     "title": "Day 3 - Drive from our Weilburg Airbnb to Selters Bethel",
     "published": "2 years ago",
     "views": 137,
-    "playlist": "Uploads",
+    "playlist": "Blackforest Trip - October 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Blackforest Trip - October 2024"
+    ]
   },
   {
     "id": "ZqoydUEh1Ws",
     "title": "Day 1 AM - King's Lynn to Folkestone Service Station",
     "published": "2 years ago",
     "views": 92,
-    "playlist": "Uploads",
+    "playlist": "Blackforest Trip - October 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Blackforest Trip - October 2024"
+    ]
   },
   {
     "id": "6-6Iwdxq9jQ",
     "title": "Day 4 - Journey into Weilburg, surrounding area and back to our Airbnb.",
     "published": "2 years ago",
     "views": 89,
-    "playlist": "Uploads",
+    "playlist": "Blackforest Trip - October 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Blackforest Trip - October 2024"
+    ]
   },
   {
     "id": "_ye3dI14Oa8",
     "title": "Day 4 - GoPro Highlights of Weilburg and surrounding area.",
     "published": "2 years ago",
     "views": 25,
-    "playlist": "Uploads",
+    "playlist": "Blackforest Trip - October 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Blackforest Trip - October 2024"
+    ]
   },
   {
     "id": "YlTAe7QOskU",
     "title": "Day 5 AM - Driving from Weilburg, Germany to Bruchsal Service Station, Germany",
     "published": "2 years ago",
     "views": 338,
-    "playlist": "Uploads",
+    "playlist": "Blackforest Trip - October 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Blackforest Trip - October 2024"
+    ]
   },
   {
     "id": "1VNxfIM7u8s",
     "title": "Day 5 PM - Driving from Bruchsal Service Station, Germany to Titisee, Germany",
     "published": "2 years ago",
     "views": 108,
-    "playlist": "Uploads",
+    "playlist": "Blackforest Trip - October 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Blackforest Trip - October 2024"
+    ]
   },
   {
     "id": "sowayiuulVw",
@@ -969,60 +990,72 @@ window.VIDEOS = [
     "title": "Day 8 AM - 700miles from home & the car BREAKS DOWN while driving from Titisee to the Swiss border",
     "published": "2 years ago",
     "views": 30,
-    "playlist": "Uploads",
+    "playlist": "Blackforest Trip - October 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Blackforest Trip - October 2024"
+    ]
   },
   {
     "id": "YflMm6Z8xMI",
     "title": "Day 9 AM - Driving from Titisee to Schauinslandbahn for the longest and highest cable car in Germany",
     "published": "2 years ago",
     "views": 93,
-    "playlist": "Uploads",
+    "playlist": "Blackforest Trip - October 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Blackforest Trip - October 2024"
+    ]
   },
   {
     "id": "hlCjp7ZgRsA",
     "title": "Day 9 PM - Driving from the Schauinslandbahn cable car back to Titisee, Germany",
     "published": "2 years ago",
     "views": 71,
-    "playlist": "Uploads",
+    "playlist": "Blackforest Trip - October 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Blackforest Trip - October 2024"
+    ]
   },
   {
     "id": "BE0aRY5vQW0",
     "title": "Full Journey up the Schauinsland, Germany's longest Single Loop Cable Car. Full 20minute ride in 4K.",
     "published": "2 years ago",
     "views": 58,
-    "playlist": "Uploads",
+    "playlist": "Blackforest Trip - October 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Blackforest Trip - October 2024"
+    ]
   },
   {
     "id": "VKDEjRHB4Lw",
     "title": "Day 4 - Sunset from our Airbnb just outside Weilburg - night of 25th October 2024",
     "published": "2 years ago",
     "views": 19,
-    "playlist": "Uploads",
+    "playlist": "Blackforest Trip - October 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Blackforest Trip - October 2024"
+    ]
   },
   {
     "id": "MWA6SH8IZAI",
     "title": "Night 4 - Star Trail Time-lapse from our Airbnb near Weilburg, into the morning of 26th October 2024",
     "published": "2 years ago",
     "views": 84,
-    "playlist": "Uploads",
+    "playlist": "Blackforest Trip - October 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Blackforest Trip - October 2024"
+    ]
   },
   {
     "id": "qZcjrvBUObs",
@@ -1042,30 +1075,36 @@ window.VIDEOS = [
     "title": "Day 1 AM - Boarding the 11:16am Channel Tunnel train",
     "published": "2 years ago",
     "views": 69,
-    "playlist": "Uploads",
+    "playlist": "Blackforest Trip - October 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Blackforest Trip - October 2024"
+    ]
   },
   {
     "id": "585XZCxHTt0",
     "title": "GoPro highlights of Days 2&3 - Lokeren, BE going to Weilburg, DE via Geleen, ND, & then Selters, DE.",
     "published": "2 years ago",
     "views": 46,
-    "playlist": "Uploads",
+    "playlist": "Blackforest Trip - October 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Blackforest Trip - October 2024"
+    ]
   },
   {
     "id": "V8dGCEdgie8",
     "title": "Day 1 PM - Calais Channel Tunnel to near Lokeren, Belgium",
     "published": "2 years ago",
     "views": 701,
-    "playlist": "Uploads",
+    "playlist": "Blackforest Trip - October 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Blackforest Trip - October 2024"
+    ]
   },
   {
     "id": "NY9fWa9slVY",
@@ -1084,11 +1123,13 @@ window.VIDEOS = [
     "id": "5RoGRi_NJ04",
     "title": "Day 2 AM. Driving from Lokeren, Belguim to Geleen, Netherlands - 150km (93 miles) in 6 ⅔ minutes.",
     "published": "2 years ago",
-    "views": 275,
-    "playlist": "Uploads",
+    "views": 276,
+    "playlist": "Blackforest Trip - October 2024",
     "type": "video",
     "short": false,
-    "playlists": []
+    "playlists": [
+      "Blackforest Trip - October 2024"
+    ]
   },
   {
     "id": "Hy6Ge3YvFSo",
@@ -1099,8 +1140,7 @@ window.VIDEOS = [
     "type": "video",
     "short": false,
     "playlists": [
-      "Lanzarote",
-      "Lanzarote - May 2024"
+      "Lanzarote"
     ]
   },
   {
@@ -1132,8 +1172,7 @@ window.VIDEOS = [
     "type": "video",
     "short": false,
     "playlists": [
-      "Lanzarote",
-      "Lanzarote - May 2024"
+      "Lanzarote"
     ]
   },
   {
@@ -1145,8 +1184,7 @@ window.VIDEOS = [
     "type": "video",
     "short": false,
     "playlists": [
-      "Lanzarote",
-      "Lanzarote - May 2024"
+      "Lanzarote"
     ]
   },
   {
@@ -1158,8 +1196,7 @@ window.VIDEOS = [
     "type": "video",
     "short": false,
     "playlists": [
-      "Lanzarote",
-      "Lanzarote - May 2024"
+      "Lanzarote"
     ]
   },
   {
@@ -1181,8 +1218,7 @@ window.VIDEOS = [
     "type": "video",
     "short": false,
     "playlists": [
-      "Lanzarote",
-      "Lanzarote - May 2024"
+      "Lanzarote"
     ]
   },
   {
@@ -1194,8 +1230,7 @@ window.VIDEOS = [
     "type": "video",
     "short": false,
     "playlists": [
-      "Lanzarote",
-      "Lanzarote - May 2024"
+      "Lanzarote"
     ]
   },
   {
@@ -1207,8 +1242,7 @@ window.VIDEOS = [
     "type": "video",
     "short": false,
     "playlists": [
-      "Lanzarote",
-      "Lanzarote - May 2024"
+      "Lanzarote"
     ]
   },
   {
@@ -1230,8 +1264,7 @@ window.VIDEOS = [
     "type": "video",
     "short": false,
     "playlists": [
-      "Lanzarote",
-      "Lanzarote - May 2024"
+      "Lanzarote"
     ]
   },
   {
@@ -1363,8 +1396,7 @@ window.VIDEOS = [
     "type": "video",
     "short": false,
     "playlists": [
-      "Lanzarote",
-      "Lanzarote - May 2024"
+      "Lanzarote"
     ]
   },
   {
@@ -1376,8 +1408,7 @@ window.VIDEOS = [
     "type": "video",
     "short": false,
     "playlists": [
-      "Lanzarote",
-      "Lanzarote - May 2024"
+      "Lanzarote"
     ]
   },
   {
@@ -1389,8 +1420,7 @@ window.VIDEOS = [
     "type": "video",
     "short": false,
     "playlists": [
-      "Lanzarote",
-      "Lanzarote - May 2024"
+      "Lanzarote"
     ]
   },
   {
@@ -1402,8 +1432,7 @@ window.VIDEOS = [
     "type": "video",
     "short": false,
     "playlists": [
-      "Lanzarote",
-      "Lanzarote - May 2024"
+      "Lanzarote"
     ]
   },
   {
@@ -1415,8 +1444,7 @@ window.VIDEOS = [
     "type": "video",
     "short": false,
     "playlists": [
-      "Lanzarote",
-      "Lanzarote - May 2024"
+      "Lanzarote"
     ]
   },
   {
@@ -1665,8 +1693,7 @@ window.VIDEOS = [
     "type": "video",
     "short": false,
     "playlists": [
-      "Lanzarote",
-      "Lanzarote - May 2024"
+      "Lanzarote"
     ]
   },
   {
@@ -1934,8 +1961,7 @@ window.VIDEOS = [
     "short": false,
     "playlists": [
       "Lanzarote",
-      "Travelling in Lanzarote",
-      "Lanzarote - May 2024"
+      "Travelling in Lanzarote"
     ]
   },
   {
@@ -1948,8 +1974,7 @@ window.VIDEOS = [
     "short": false,
     "playlists": [
       "Lanzarote",
-      "Travelling in Lanzarote",
-      "Lanzarote - May 2024"
+      "Travelling in Lanzarote"
     ]
   },
   {
@@ -1962,8 +1987,7 @@ window.VIDEOS = [
     "short": false,
     "playlists": [
       "Lanzarote",
-      "Travelling in Lanzarote",
-      "Lanzarote - May 2024"
+      "Travelling in Lanzarote"
     ]
   },
   {
@@ -1977,7 +2001,6 @@ window.VIDEOS = [
     "playlists": [
       "Lanzarote",
       "Travelling in Lanzarote",
-      "Lanzarote - May 2024",
       "Sun, Moon and Stars Timelapse Photography, Star Trails, Sunrises and Sunsets."
     ]
   },
@@ -2227,7 +2250,7 @@ window.VIDEOS = [
   },
   {
     "id": "u0d6ad4hcCo",
-    "title": "The Great Chicken Heist (Gone Wrong) 🍗🚫 Ragdoll cats stunned., 249 views – play Short",
+    "title": "The Great Chicken Heist (Gone Wrong) 🍗🚫 Ragdoll cats stunned., 250 views – play Short",
     "published": "",
     "views": 0,
     "playlist": "Ragdoll Cats - Smartie and Mittens",
@@ -2249,7 +2272,7 @@ window.VIDEOS = [
   },
   {
     "id": "ztxKT8TKxjE",
-    "title": "My New Secret Project: @Norfolk_garden 🌿✨, 184 views – play Short",
+    "title": "My New Secret Project: @Norfolk_garden 🌿✨, 185 views – play Short",
     "published": "",
     "views": 0,
     "playlist": "Uploads",
@@ -2802,7 +2825,7 @@ window.VIDEOS = [
   },
   {
     "id": "qLjvlCv4vUw",
-    "title": "DOUBLE R UK SKA & REGGAE perform My Girl by The Temptations at Dersingham Social Club Nov 2024 (3/3), 520 views - play Short",
+    "title": "DOUBLE R UK SKA & REGGAE perform My Girl by The Temptations at Dersingham Social Club Nov 2024 (3/3), 521 views - play Short",
     "published": "",
     "views": 0,
     "playlist": "Uploads",
@@ -2969,44 +2992,52 @@ window.VIDEOS = [
     "title": "Going UNDER the beautiful Menzenschwander Waterfall, Germany 🇩🇪, 430 views - play Short",
     "published": "",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "Blackforest Trip - October 2024",
     "type": "short",
     "short": true,
-    "playlists": []
+    "playlists": [
+      "Blackforest Trip - October 2024"
+    ]
   },
   {
     "id": "cmp7ElYWIKc",
-    "title": "Menzenschwander Waterfall, Germany. This is the top part, look out for the amazing bottom part., 671 views - play Short",
+    "title": "Menzenschwander Waterfall, Germany. This is the top part, look out for the amazing bottom part., 672 views - play Short",
     "published": "",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "Blackforest Trip - October 2024",
     "type": "short",
     "short": true,
-    "playlists": []
+    "playlists": [
+      "Blackforest Trip - October 2024"
+    ]
   },
   {
     "id": "RYWpKIgB_NY",
     "title": "1 minute above the trees; the Schauinsland cable car (more to come). #cablecar #mountains #beautiful, 138 views - play Short",
     "published": "",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "Blackforest Trip - October 2024",
     "type": "short",
     "short": true,
-    "playlists": []
+    "playlists": [
+      "Blackforest Trip - October 2024"
+    ]
   },
   {
     "id": "U3tfCM2jULg",
     "title": "Schauinslandbahn - Bergstation Germanys highest & longest cable car 473m to 1219m, 223 views - play Short",
     "published": "",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "Blackforest Trip - October 2024",
     "type": "short",
     "short": true,
-    "playlists": []
+    "playlists": [
+      "Blackforest Trip - October 2024"
+    ]
   },
   {
     "id": "7OhgCHY18hs",
-    "title": "Star Trails in the night sky above Titisee Germany (into 28.10.24) #night #stars #timelapse #titisee, 29 views - play Short",
+    "title": "Star Trails in the night sky above Titisee Germany (into 28.10.24) #night #stars #timelapse #titisee, 32 views - play Short",
     "published": "",
     "views": 0,
     "playlist": "Uploads",
@@ -3026,23 +3057,27 @@ window.VIDEOS = [
   },
   {
     "id": "qSshACXg-p4",
-    "title": "The large Drubba Cuckoo Clock in Titisee, Germany signals 6pm.#Cuckoo #clock #titisee, 321 views - play Short",
+    "title": "The large Drubba Cuckoo Clock in Titisee, Germany signals 6pm.#Cuckoo #clock #titisee, 332 views - play Short",
     "published": "",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "Blackforest Trip - October 2024",
     "type": "short",
     "short": true,
-    "playlists": []
+    "playlists": [
+      "Blackforest Trip - October 2024"
+    ]
   },
   {
     "id": "CeulvYlwjUY",
-    "title": "Boarding the Channel Tunnel train from Folkestone to Calais #automobile #eurotunnel #travel #train, 532 views - play Short",
+    "title": "Boarding the Channel Tunnel train from Folkestone to Calais #automobile #eurotunnel #travel #train, 534 views - play Short",
     "published": "",
     "views": 0,
-    "playlist": "Uploads",
+    "playlist": "Blackforest Trip - October 2024",
     "type": "short",
     "short": true,
-    "playlists": []
+    "playlists": [
+      "Blackforest Trip - October 2024"
+    ]
   },
   {
     "id": "idd8XhlFtaY",
@@ -3088,7 +3123,7 @@ window.VIDEOS = [
   },
   {
     "id": "dQhQHtdbqZ8",
-    "title": "Driving along Lanzarote's famous LZ-67 Timanfaya Road (Taro de Entrada) #lanzarote #timanfaya #car, 445 views - play Short",
+    "title": "Driving along Lanzarote's famous LZ-67 Timanfaya Road (Taro de Entrada) #lanzarote #timanfaya #car, 447 views - play Short",
     "published": "",
     "views": 0,
     "playlist": "Uploads",
