@@ -28,7 +28,7 @@ window.VIDEOS = [
   {
     "id": "BoWHJfEbV_g",
     "title": "English Oak Coffee Table - Complete Build",
-    "published": "4 wk ago",
+    "published": "1 mo ago",
     "views": 504,
     "playlist": "Supercuts",
     "type": "video",
@@ -412,7 +412,7 @@ window.VIDEOS = [
   {
     "id": "h2jnxUq4l7M",
     "title": "Oak Bedside Table Ep. 9 - project end",
-    "published": "1 year ago",
+    "published": "2 years ago",
     "views": 198,
     "playlist": "Oak Bedside Table",
     "type": "video",
@@ -521,7 +521,7 @@ window.VIDEOS = [
     "id": "EtU_60zngUU",
     "title": "Upcycling an antique oak dining table - full project (kinda)",
     "published": "2 years ago",
-    "views": 744,
+    "views": 745,
     "playlist": "Uploads",
     "type": "video",
     "short": false,
@@ -1925,7 +1925,7 @@ window.VIDEOS = [
     "id": "WLkm5g9f4W4",
     "title": "Three Legged Stool Pt 2",
     "published": "5 years ago",
-    "views": 25,
+    "views": 26,
     "playlist": "Three Legged Stool",
     "type": "video",
     "short": false,
@@ -2099,7 +2099,7 @@ window.VIDEOS = [
   },
   {
     "id": "m0G_EAk0icQ",
-    "title": "Woodwork Journey! A bench jig.  #woodworking #diy #bench #jigs, 975 views – play Short",
+    "title": "Woodwork Journey! A bench jig.  #woodworking #diy #bench #jigs, 976 views – play Short",
     "published": "",
     "views": 0,
     "playlist": "Uploads",
@@ -2159,7 +2159,7 @@ window.VIDEOS = [
   },
   {
     "id": "Ke67S-Kak0w",
-    "title": "Woodwork Tips. Accurate saw cuts. #woodworking #diy #toptipsandtricks, 3.1 thousand views – play Short",
+    "title": "Woodwork Tips. Accurate saw cuts. #woodworking #diy #toptipsandtricks, 3.3 thousand views – play Short",
     "published": "",
     "views": 0,
     "playlist": "Uploads",
@@ -2269,7 +2269,7 @@ window.VIDEOS = [
   },
   {
     "id": "_u6HbndUo1M",
-    "title": "Einhell bandsaw won't cut wood. #einhell  #woodworking #diy, 785 views – play Short",
+    "title": "Einhell bandsaw won't cut wood. #einhell  #woodworking #diy, 788 views – play Short",
     "published": "",
     "views": 0,
     "playlist": "Uploads",
@@ -2329,7 +2329,7 @@ window.VIDEOS = [
   },
   {
     "id": "8vIC0A8-_bE",
-    "title": "Fixing the worst glue up I've ever done #woodworking #diy #oakfurniture #diydisaster, 498 views – play Short",
+    "title": "Fixing the worst glue up I've ever done #woodworking #diy #oakfurniture #diydisaster, 499 views – play Short",
     "published": "",
     "views": 0,
     "playlist": "Uploads",
@@ -2349,7 +2349,7 @@ window.VIDEOS = [
   },
   {
     "id": "EhJFMdJ7xgE",
-    "title": "How workshop power takeoff auto vacuuming works #vacmaster #diy #dustextraction  #woodworking, 563 views – play Short",
+    "title": "How workshop power takeoff auto vacuuming works #vacmaster #diy #dustextraction  #woodworking, 564 views – play Short",
     "published": "",
     "views": 0,
     "playlist": "Uploads",
@@ -3169,7 +3169,7 @@ window.VIDEOS = [
   },
   {
     "id": "xUO--UD3A9k",
-    "title": "#Draper Oscillating Belt Sander. Sneak preview., 547 views - play Short",
+    "title": "#Draper Oscillating Belt Sander. Sneak preview., 549 views - play Short",
     "published": "",
     "views": 0,
     "playlist": "Uploads",

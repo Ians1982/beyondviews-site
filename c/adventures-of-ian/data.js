@@ -30,6 +30,7 @@ window.PLAYLISTS = [
   "Food & Drink; Reviews and Suggestions",
   "Animals - Our Cats, plus Hedgehogs and anything else that is not too camera shy.",
   "Sand and Surf, Boats and Ships - anything to do with the Seaside",
+  "Lanzarote - May 2024",
   "Sun, Moon and Stars Timelapse Photography, Star Trails, Sunrises and Sunsets.",
   "Tulips for Tapping 2024 Videos - Edited and unedited Content"
 ];
@@ -37,8 +38,8 @@ window.VIDEOS = [
   {
     "id": "-O_skLtphQA",
     "title": "Driving to Vallée d'Osterlog Endemic Garden in Mauritius 🇲🇺 | Hidden Gem (Part 1)",
-    "published": "6 days ago",
-    "views": 628,
+    "published": "7 days ago",
+    "views": 667,
     "playlist": "Mauritius 🇲🇺 2026",
     "type": "video",
     "short": false,
@@ -50,7 +51,7 @@ window.VIDEOS = [
     "id": "OyPZyYy5a1c",
     "title": "Mauritius Grand Tour by Road: 127 km from Grand Baie to Bras d'Eau & Back | 5.3K Driving Timelapse",
     "published": "2 wk ago",
-    "views": 143,
+    "views": 144,
     "playlist": "Mauritius 🇲🇺 2026",
     "type": "video",
     "short": false,
@@ -73,8 +74,8 @@ window.VIDEOS = [
   {
     "id": "bkvv7Gu7G9Y",
     "title": "Real-Time 4K Drive: Grand Baie to Mont Choisy After Rainstorm | Flame Trees & Lunch Stop (Mauritius)",
-    "published": "2 wk ago",
-    "views": 251,
+    "published": "3 wk ago",
+    "views": 252,
     "playlist": "Uploads",
     "type": "video",
     "short": false,
@@ -84,7 +85,7 @@ window.VIDEOS = [
     "id": "SfMxtpAe1Ko",
     "title": "​8-Hour Road Trip in 2 Hours: Northern France to Norfolk via LeShuttle (4K Driving Timelapse)",
     "published": "3 wk ago",
-    "views": 147,
+    "views": 148,
     "playlist": "Uploads",
     "type": "video",
     "short": false,
@@ -94,7 +95,7 @@ window.VIDEOS = [
     "id": "3XPHjM-iFZM",
     "title": "Incredible Green Sea Turtle Encounter | Snorkelling off Pereybere Beach, Mauritius 🇲🇺",
     "published": "3 wk ago",
-    "views": 113,
+    "views": 114,
     "playlist": "Mauritius 🇲🇺 2026",
     "type": "video",
     "short": false,
@@ -203,7 +204,7 @@ window.VIDEOS = [
     "id": "LUJ-C8uyMBg",
     "title": "SNOWY SLEIGH RIDE: Zakopane Horse & Sleigh Journey (4K Ultra HD)",
     "published": "9 mo ago",
-    "views": 950,
+    "views": 964,
     "playlist": "Poland 2026",
     "type": "video",
     "short": false,
@@ -216,7 +217,7 @@ window.VIDEOS = [
     "id": "Vplb4cuvTp8",
     "title": "Driving Poland: Zakopane to Krakow | 100km Time-Lapse & Music",
     "published": "9 mo ago",
-    "views": 263,
+    "views": 265,
     "playlist": "Poland 2026",
     "type": "video",
     "short": false,
@@ -229,7 +230,7 @@ window.VIDEOS = [
     "id": "Xamy9848AVA",
     "title": "Full Flight: Katowice (KTW) to London Stansted (STN) | Takeoff, Cruise & Landing",
     "published": "10 mo ago",
-    "views": 65,
+    "views": 67,
     "playlist": "Poland 2026",
     "type": "video",
     "short": false,
@@ -616,7 +617,8 @@ window.VIDEOS = [
     "short": false,
     "playlists": [
       "Lanzarote",
-      "2024"
+      "2024",
+      "Lanzarote - May 2024"
     ]
   },
   {
@@ -1140,7 +1142,8 @@ window.VIDEOS = [
     "type": "video",
     "short": false,
     "playlists": [
-      "Lanzarote"
+      "Lanzarote",
+      "Lanzarote - May 2024"
     ]
   },
   {
@@ -1172,7 +1175,8 @@ window.VIDEOS = [
     "type": "video",
     "short": false,
     "playlists": [
-      "Lanzarote"
+      "Lanzarote",
+      "Lanzarote - May 2024"
     ]
   },
   {
@@ -1184,7 +1188,8 @@ window.VIDEOS = [
     "type": "video",
     "short": false,
     "playlists": [
-      "Lanzarote"
+      "Lanzarote",
+      "Lanzarote - May 2024"
     ]
   },
   {
@@ -1196,7 +1201,8 @@ window.VIDEOS = [
     "type": "video",
     "short": false,
     "playlists": [
-      "Lanzarote"
+      "Lanzarote",
+      "Lanzarote - May 2024"
     ]
   },
   {
@@ -1218,7 +1224,8 @@ window.VIDEOS = [
     "type": "video",
     "short": false,
     "playlists": [
-      "Lanzarote"
+      "Lanzarote",
+      "Lanzarote - May 2024"
     ]
   },
   {
@@ -1230,7 +1237,8 @@ window.VIDEOS = [
     "type": "video",
     "short": false,
     "playlists": [
-      "Lanzarote"
+      "Lanzarote",
+      "Lanzarote - May 2024"
     ]
   },
   {
@@ -1242,7 +1250,8 @@ window.VIDEOS = [
     "type": "video",
     "short": false,
     "playlists": [
-      "Lanzarote"
+      "Lanzarote",
+      "Lanzarote - May 2024"
     ]
   },
   {
@@ -1264,7 +1273,8 @@ window.VIDEOS = [
     "type": "video",
     "short": false,
     "playlists": [
-      "Lanzarote"
+      "Lanzarote",
+      "Lanzarote - May 2024"
     ]
   },
   {
@@ -1396,7 +1406,8 @@ window.VIDEOS = [
     "type": "video",
     "short": false,
     "playlists": [
-      "Lanzarote"
+      "Lanzarote",
+      "Lanzarote - May 2024"
     ]
   },
   {
@@ -1408,7 +1419,8 @@ window.VIDEOS = [
     "type": "video",
     "short": false,
     "playlists": [
-      "Lanzarote"
+      "Lanzarote",
+      "Lanzarote - May 2024"
     ]
   },
   {
@@ -1420,7 +1432,8 @@ window.VIDEOS = [
     "type": "video",
     "short": false,
     "playlists": [
-      "Lanzarote"
+      "Lanzarote",
+      "Lanzarote - May 2024"
     ]
   },
   {
@@ -1432,7 +1445,8 @@ window.VIDEOS = [
     "type": "video",
     "short": false,
     "playlists": [
-      "Lanzarote"
+      "Lanzarote",
+      "Lanzarote - May 2024"
     ]
   },
   {
@@ -1444,7 +1458,8 @@ window.VIDEOS = [
     "type": "video",
     "short": false,
     "playlists": [
-      "Lanzarote"
+      "Lanzarote",
+      "Lanzarote - May 2024"
     ]
   },
   {
@@ -1688,12 +1703,13 @@ window.VIDEOS = [
     "id": "s_huQfdM_uM",
     "title": "Elvis & Rock\"n\"Roll night at the California Bar, Puerto del Carmen, Lanzarote. Lanzarote May 2024",
     "published": "2 years ago",
-    "views": 744,
+    "views": 745,
     "playlist": "Lanzarote",
     "type": "video",
     "short": false,
     "playlists": [
-      "Lanzarote"
+      "Lanzarote",
+      "Lanzarote - May 2024"
     ]
   },
   {
@@ -1961,7 +1977,8 @@ window.VIDEOS = [
     "short": false,
     "playlists": [
       "Lanzarote",
-      "Travelling in Lanzarote"
+      "Travelling in Lanzarote",
+      "Lanzarote - May 2024"
     ]
   },
   {
@@ -1974,7 +1991,8 @@ window.VIDEOS = [
     "short": false,
     "playlists": [
       "Lanzarote",
-      "Travelling in Lanzarote"
+      "Travelling in Lanzarote",
+      "Lanzarote - May 2024"
     ]
   },
   {
@@ -1987,7 +2005,8 @@ window.VIDEOS = [
     "short": false,
     "playlists": [
       "Lanzarote",
-      "Travelling in Lanzarote"
+      "Travelling in Lanzarote",
+      "Lanzarote - May 2024"
     ]
   },
   {
@@ -2001,6 +2020,7 @@ window.VIDEOS = [
     "playlists": [
       "Lanzarote",
       "Travelling in Lanzarote",
+      "Lanzarote - May 2024",
       "Sun, Moon and Stars Timelapse Photography, Star Trails, Sunrises and Sunsets."
     ]
   },
@@ -2218,7 +2238,7 @@ window.VIDEOS = [
   },
   {
     "id": "WkENJsPS6lw",
-    "title": "​🚿 The BEST Shower in the World? Waterfall at Vallée d'Osterlog, Mauritius! 🌿, 273 views – play Short",
+    "title": "​🚿 The BEST Shower in the World? Waterfall at Vallée d'Osterlog, Mauritius! 🌿, 277 views – play Short",
     "published": "",
     "views": 0,
     "playlist": "Uploads",
@@ -2228,7 +2248,7 @@ window.VIDEOS = [
   },
   {
     "id": "VJ-E4JAPnyM",
-    "title": "Rainy Morning Drive to Grand Baie, Mauritius 🌧️🌺 (Real-Time 4K), 193 views – play Short",
+    "title": "Rainy Morning Drive to Grand Baie, Mauritius 🌧️🌺 (Real-Time 4K), 194 views – play Short",
     "published": "",
     "views": 0,
     "playlist": "Mauritius 🇲🇺 2026",
@@ -2775,7 +2795,7 @@ window.VIDEOS = [
   },
   {
     "id": "TQUwlVpYuig",
-    "title": "HUGE waves breaking onto La Santa, Lanzarote  Very Wild #surf #sea #waves #wild #Adventure, 646 views - play Short",
+    "title": "HUGE waves breaking onto La Santa, Lanzarote  Very Wild #surf #sea #waves #wild #Adventure, 647 views - play Short",
     "published": "",
     "views": 0,
     "playlist": "Uploads",
@@ -3057,7 +3077,7 @@ window.VIDEOS = [
   },
   {
     "id": "qSshACXg-p4",
-    "title": "The large Drubba Cuckoo Clock in Titisee, Germany signals 6pm.#Cuckoo #clock #titisee, 332 views - play Short",
+    "title": "The large Drubba Cuckoo Clock in Titisee, Germany signals 6pm.#Cuckoo #clock #titisee, 333 views - play Short",
     "published": "",
     "views": 0,
     "playlist": "Blackforest Trip - October 2024",
@@ -3123,7 +3143,7 @@ window.VIDEOS = [
   },
   {
     "id": "dQhQHtdbqZ8",
-    "title": "Driving along Lanzarote's famous LZ-67 Timanfaya Road (Taro de Entrada) #lanzarote #timanfaya #car, 447 views - play Short",
+    "title": "Driving along Lanzarote's famous LZ-67 Timanfaya Road (Taro de Entrada) #lanzarote #timanfaya #car, 450 views - play Short",
     "published": "",
     "views": 0,
     "playlist": "Uploads",
