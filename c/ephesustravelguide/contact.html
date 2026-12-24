@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>template (Contact) — Beyond Views</title>
+  <link rel="stylesheet" href="/assets/css/creator-hub.css" />
+
+<!-- BV-SEO-START -->
+<link rel="canonical" href="https://beyondviews.co.uk/c/template/contact">
+<meta name="description" content="Watch the full searchable archive and galleries from template on Beyond Views.">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Beyond Views">
+<meta property="og:title" content="template (Contact) — Beyond Views">
+<meta property="og:description" content="Watch the full searchable archive and galleries from template on Beyond Views.">
+<meta property="og:url" content="https://beyondviews.co.uk/c/template/contact">
+<meta property="og:image" content="https://beyondviews.co.uk/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="template (Contact) — Beyond Views">
+<meta name="twitter:description" content="Watch the full searchable archive and galleries from template on Beyond Views.">
+<meta name="twitter:image" content="https://beyondviews.co.uk/assets/og-default.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "name": "template (Contact) — Beyond Views", "url": "https://beyondviews.co.uk/c/template/contact", "description": "Watch the full searchable archive and galleries from template on Beyond Views.", "mainEntity": {"@type": "Person", "name": "template", "url": "https://beyondviews.co.uk/c/template/"}}</script>
+<!-- BV-SEO-END -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b1120">
+</head>
+<body>
+  <nav class="topbar">
+    <a class="brand-link" href="../../">🧭 Beyond Views</a>
+    <div class="pills">
+      <a class="pill" href="../../creators/">All Creators</a>
+      <a class="pill" href="../../">Main Hub</a>
+      <a class="pill pill-yt" id="navYt" href="https://www.youtube.com/@ephesustravelguide" target="_blank" rel="noopener noreferrer">▶ YouTube</a>
+    </div>
+  </nav>
+
+  <div class="wrap">
+    <section class="hero">
+      <div id="cHandle" style="font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase">@ephesustravelguide</div>
+      <h1 id="cName">Contact — Ephesus Travel Guide</h1>
+      <p id="cTag" style="color:var(--muted);margin:0">YouTube creator archive hub for Ephesus Travel Guide (@ephesustravelguide).</p>
+    </section>
+
+    <nav class="subnav" aria-label="Creator Sections">
+      <a class="tab-link" href="/c/template/">Home</a>
+      <a class="tab-link" href="/c/template/videos">Videos</a>
+      <a class="tab-link" href="/c/template/gallery">Gallery</a>
+      <a class="tab-link" href="/c/template/about">About</a>
+      <a class="tab-link active" href="/c/template/contact">Contact</a>
+    </nav>
+
+    <div class="grid-cards">
+      <article class="panel">
+        <h2>YouTube Channel</h2>
+        <p>Watch uploads, browse playlists, and leave comments directly on YouTube.</p>
+        <a class="btn-link" id="ytCardLink" href="https://www.youtube.com/@ephesustravelguide" target="_blank" rel="noopener noreferrer">Open YouTube Channel →</a>
+      </article>
+      <article class="panel">
+        <h2>Beyond Views</h2>
+        <p>Visit the creator directory or return to the main Beyond Views hub.</p>
+        <a class="btn-link" href="../../creators/">All Creators →</a>
+      </article>
+    </div>
+
+    </div>
+
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      var c = window.CREATOR_CONFIG || {};
+      var name = c.name || "Ephesus Travel Guide";
+      document.title = "Contact — " + name + " | Beyond Views";
+      if (c.handle) document.getElementById("cHandle").textContent = c.handle;
+      document.getElementById("cName").textContent = "Contact — " + name;
+      if (c.tagline) document.getElementById("cTag").textContent = c.tagline;
+      var _fn = document.getElementById("footName"); if (_fn) _fn.textContent = name;
+      if (c.youtubeUrl) {
+        document.getElementById("navYt").href = c.youtubeUrl;
+        document.getElementById("ytCardLink").href = c.youtubeUrl;
+      }
+    })();
+  </script>
+<!-- BV-BUILD-STAMP: Updated: 2026-12-24 00:14:14 UTC (2026-12-24 00:14:14 GMT) --><!-- Updated: 2026-12-17 13:29:57 UTC (2026-12-17 13:29:57 GMT) --><!-- /BV-BUILD-STAMP -->
+<script src="../../assets/bv-network.js" defer></script>
+<!-- BV-BEACON-START -->
+<script>
+(function () {
+  var slug = (location.pathname.split("/c/")[1] || "").split("/")[0] || "";
+  if (!slug || slug === "template") return;
+  var key = "bv_ref_" + slug;
+  function hasConsent() {
+    try { return localStorage.getItem("bv_analytics_consent") === "granted"; }
+    catch (e) { return false; }
+  }
+  function empty() {
+    return { hubViews: 0, ytClicks: 0, subClicks: 0, videos: {}, searches: {}, daily: {} };
+  }
+  function readL() {
+    if (!hasConsent()) return empty();
+    try { return Object.assign(empty(), JSON.parse(localStorage.getItem(key) || "{}")); }
+    catch (e) { return empty(); }
+  }
+  function saveL(s) {
+    if (!hasConsent()) return;
+    try { localStorage.setItem(key, JSON.stringify(s)); } catch (e) {}
+  }
+  function send(payload) {
+    if (!hasConsent()) return;
+    try {
+      fetch("/api/ref", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(Object.assign({ slug: slug }, payload)),
+        keepalive: true
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  if (hasConsent()) {
+    var st = readL();
+    st.hubViews += 1;
+    var day = new Date().toISOString().slice(0, 10);
+    st.daily[day] = (st.daily[day] || 0) + 1;
+    saveL(st);
+    send({ event: "hub_view" });
+  }
+  document.addEventListener("click", function (e) {
+    if (!hasConsent()) return;
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a) return;
+    var href = a.getAttribute("href") || "";
+    if (/sub_confirmation=1/i.test(href)) {
+      var s1 = readL(); s1.subClicks += 1; saveL(s1);
+      send({ event: "sub_click" });
+    } else if (/youtube\.com\/watch|youtu\.be\//i.test(href)) {
+      var t = (a.getAttribute("data-title") || a.textContent || "").trim().slice(0, 90);
+      var s2 = readL(); s2.ytClicks += 1; saveL(s2);
+      send({ event: "yt_click", title: t });
+    }
+  }, true);
+  window.BV_REF_STATS = readL;
+  window.BV_LOCAL_STATS = readL;
+})();
+</script>
+<!-- BV-BEACON-END -->
+
+<footer class="footer">
+      <span id="footName">Ephesus Travel Guide</span> · Hosted on <a href="../../">Beyond Views</a> · <a href="../../terms/">Privacy &amp; Terms</a>
+    
+  <div class="bv-build-stamp" style="margin-top:6px;font-size:.75rem;opacity:.72;">Updated: 2026-12-24 00:14:14 UTC (2026-12-24 00:14:14 GMT)</div>
+</footer>
+
+
+</body>
+</html>

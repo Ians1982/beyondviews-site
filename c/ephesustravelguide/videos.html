@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>template (Videos) — Beyond Views</title>
+  <link rel="stylesheet" href="/assets/css/creator-hub.css" />
+
+<!-- BV-SEO-START -->
+<link rel="canonical" href="https://beyondviews.co.uk/c/template/videos">
+<meta name="description" content="Watch the full searchable archive and galleries from template on Beyond Views.">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Beyond Views">
+<meta property="og:title" content="template (Videos) — Beyond Views">
+<meta property="og:description" content="Watch the full searchable archive and galleries from template on Beyond Views.">
+<meta property="og:url" content="https://beyondviews.co.uk/c/template/videos">
+<meta property="og:image" content="https://beyondviews.co.uk/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="template (Videos) — Beyond Views">
+<meta name="twitter:description" content="Watch the full searchable archive and galleries from template on Beyond Views.">
+<meta name="twitter:image" content="https://beyondviews.co.uk/assets/og-default.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "name": "template (Videos) — Beyond Views", "url": "https://beyondviews.co.uk/c/template/videos", "description": "Watch the full searchable archive and galleries from template on Beyond Views.", "mainEntity": {"@type": "Person", "name": "template", "url": "https://beyondviews.co.uk/c/template/"}}</script>
+<!-- BV-SEO-END -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b1120">
+</head>
+<body>
+  <nav class="topbar">
+    <a class="brand-link" href="../../">🧭 Beyond Views</a>
+    <div class="pills">
+      <a class="pill" href="../../creators/">All Creators</a>
+      <a class="pill" href="../../">Main Hub</a>
+      <a class="pill pill-yt" id="navYt" href="https://www.youtube.com/@ephesustravelguide" target="_blank" rel="noopener noreferrer">▶ YouTube</a>
+    </div>
+  </nav>
+
+  <div class="wrap">
+    <section class="hero">
+      <div id="cHandle" style="font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase">@ephesustravelguide</div>
+      <h1 id="cName">Ephesus Travel Guide</h1>
+      <p id="cTag" style="color:var(--muted);margin:0 0 12px">YouTube creator archive hub for Ephesus Travel Guide (@ephesustravelguide).</p>
+      <a class="pill pill-yt" id="subBtn" href="https://www.youtube.com/@ephesustravelguide?sub_confirmation=1" target="_blank" rel="noopener noreferrer">+ Subscribe on YouTube</a>
+    </section>
+
+    <nav class="subnav" aria-label="Creator Sections">
+      <a class="tab-link" href="/c/template/">Home</a>
+      <a class="tab-link active" href="/c/template/videos">Videos</a>
+      <a class="tab-link" href="/c/template/gallery">Gallery</a>
+      <a class="tab-link" href="/c/template/about">About</a>
+      <a class="tab-link" href="/c/template/contact">Contact</a>
+    </nav>
+
+    <div class="controls">
+      <label>Search<input id="q" type="search" placeholder="Search titles…"></label>
+      <label>Playlist<select id="pl"><option value="">All playlists</option></select></label>
+      <label>Type<select id="tp"><option value="">All</option><option value="video">Videos</option><option value="short">Shorts</option></select></label>
+      <label>Sort<select id="so"><option value="new">Newest</option><option value="old">Oldest</option><option value="views">Most viewed</option></select></label>
+    </div>
+
+    <div id="cnt" style="font-size:.86rem;color:var(--muted);margin-bottom:12px"></div>
+    <div class="videos" id="vids"></div>
+
+    </div>
+
+  <script src="config.js"></script>
+  <script src="data.js"></script>
+  <script>
+    (function () {
+      var c = window.CREATOR_CONFIG || {};
+      var v0 = window.VIDEOS || [];
+      var p0 = window.PLAYLISTS || [];
+      var name = c.name || "Ephesus Travel Guide";
+      function isoDate(s) { return /^\d{4}-\d{2}-\d{2}/.test(String(s || "")); }
+      function parseDurationSeconds(len) {
+        var parts = String(len || "").trim().split(":").map(Number);
+        if (!parts.length || parts.some(isNaN)) return null;
+        return parts.reduce(function (acc, n) { return acc * 60 + n; }, 0);
+      }
+      var v = v0.map(function (x, i) {
+        var pl = x.pl || (x.playlist ? [x.playlist] : []);
+        var u = String(x.url || "");
+        var secs = parseDurationSeconds(x.len);
+        var isShort = x.short === true || x.type === "short" || /\/shorts\//i.test(u) || (secs !== null && secs > 0 && secs <= 60);
+        return { id: x.id, t: x.t || x.title || "", d: x.d || x.published || "", len: x.len || "", short: isShort, views: x.views || 0, pl: pl, url: x.url || "", _i: i };
+      });
+      var p = p0.map(function (x) { return typeof x === "string" ? { t: x } : x; });
+      function cmpNew(a, b) { return isoDate(a.d) && isoDate(b.d) ? String(b.d).localeCompare(String(a.d)) : a._i - b._i; }
+
+      document.title = "Videos — " + name + " | Beyond Views";
+      var _ch = document.getElementById("cHandle"); if (_ch) _ch.textContent = c.handle || "";
+      var _cn = document.getElementById("cName"); if (_cn) _cn.textContent = name;
+      var _ct = document.getElementById("cTag"); if (_ct) _ct.textContent = c.tagline || "";
+      var _fn = document.getElementById("footName"); if (_fn) _fn.textContent = name;
+      var _ny = document.getElementById("navYt"); if (c.youtubeUrl && _ny) _ny.href = c.youtubeUrl;
+      var _sb = document.getElementById("subBtn"); if ((c.subscribeUrl || c.youtubeUrl) && _sb) _sb.href = c.subscribeUrl || c.youtubeUrl;
+
+      var pe = document.getElementById("pl");
+      p.forEach(function (x) {
+        var o = document.createElement("option");
+        o.value = x.t;
+        o.textContent = x.t;
+        pe.appendChild(o);
+      });
+
+      var qe = document.getElementById("q"), te = document.getElementById("tp"), se = document.getElementById("so"), ve = document.getElementById("vids"), ce = document.getElementById("cnt");
+      function e(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+      function r() {
+        var q = qe.value.trim().toLowerCase(), pl = pe.value, tp = te.value, so = se.value;
+        var l = v.filter(function (x) {
+          if (q && (x.t || "").toLowerCase().indexOf(q) === -1) return false;
+          if (pl && (!x.pl || x.pl.indexOf(pl) === -1)) return false;
+          if (tp === "short" && !x.short) return false;
+          if (tp === "video" && x.short) return false;
+          return true;
+        }).slice();
+        if (so === "new") l.sort(cmpNew);
+        if (so === "old") l.sort(function (a, b) { return cmpNew(b, a); });
+        if (so === "views") l.sort(function (a, b) { return (b.views || 0) - (a.views || 0); });
+        ce.textContent = "Showing " + l.length + " of " + v.length + " videos";
+        ve.innerHTML = l.map(function (x) {
+          var u = e(x.url || ("https://www.youtube.com/watch?v=" + x.id));
+          return '<article class="vid"><a class="thumb" href="' + u + '" target="_blank" rel="noopener noreferrer"><img src="https://i.ytimg.com/vi/' + e(x.id) + '/hqdefault.jpg" alt="' + e(x.t) + '" loading="lazy">' + (x.len ? '<span class="dur">' + e(x.len) + '</span>' : '') + '</a><div class="vbody"><a class="vtitle" href="' + u + '" target="_blank" rel="noopener noreferrer">' + e(x.t) + '</a><div class="meta"><span>' + e(x.d || "") + '</span><span>' + Number(x.views || 0).toLocaleString("en-GB") + ' views</span></div></div></article>';
+        }).join("");
+      }
+      [qe, pe, te, se].forEach(function (x) { x.addEventListener("input", r); x.addEventListener("change", r); });
+      r();
+    })();
+  </script>
+<!-- BV-BUILD-STAMP: Updated: 2026-12-24 00:14:14 UTC (2026-12-24 00:14:14 GMT) --><!-- Updated: 2026-12-17 13:29:57 UTC (2026-12-17 13:29:57 GMT) --><!-- /BV-BUILD-STAMP -->
+<script src="../../assets/bv-network.js" defer></script>
+<!-- BV-BEACON-START -->
+<script>
+(function () {
+  var slug = (location.pathname.split("/c/")[1] || "").split("/")[0] || "";
+  if (!slug || slug === "template") return;
+  var key = "bv_ref_" + slug;
+  function hasConsent() {
+    try { return localStorage.getItem("bv_analytics_consent") === "granted"; }
+    catch (e) { return false; }
+  }
+  function empty() {
+    return { hubViews: 0, ytClicks: 0, subClicks: 0, videos: {}, searches: {}, daily: {} };
+  }
+  function readL() {
+    if (!hasConsent()) return empty();
+    try { return Object.assign(empty(), JSON.parse(localStorage.getItem(key) || "{}")); }
+    catch (e) { return empty(); }
+  }
+  function saveL(s) {
+    if (!hasConsent()) return;
+    try { localStorage.setItem(key, JSON.stringify(s)); } catch (e) {}
+  }
+  function send(payload) {
+    if (!hasConsent()) return;
+    try {
+      fetch("/api/ref", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(Object.assign({ slug: slug }, payload)),
+        keepalive: true
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  if (hasConsent()) {
+    var st = readL();
+    st.hubViews += 1;
+    var day = new Date().toISOString().slice(0, 10);
+    st.daily[day] = (st.daily[day] || 0) + 1;
+    saveL(st);
+    send({ event: "hub_view" });
+  }
+  document.addEventListener("click", function (e) {
+    if (!hasConsent()) return;
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a) return;
+    var href = a.getAttribute("href") || "";
+    if (/sub_confirmation=1/i.test(href)) {
+      var s1 = readL(); s1.subClicks += 1; saveL(s1);
+      send({ event: "sub_click" });
+    } else if (/youtube\.com\/watch|youtu\.be\//i.test(href)) {
+      var t = (a.getAttribute("data-title") || a.textContent || "").trim().slice(0, 90);
+      var s2 = readL(); s2.ytClicks += 1; saveL(s2);
+      send({ event: "yt_click", title: t });
+    }
+  }, true);
+  window.BV_REF_STATS = readL;
+  window.BV_LOCAL_STATS = readL;
+})();
+</script>
+<!-- BV-BEACON-END -->
+
+<!-- BV-PLAYLISTS-AUTOPLAY-START -->
+<section id="bv-playlists-section" style="margin:24px 0;padding:20px;border-radius:16px;background:rgba(15,23,42,.92);border:1px solid rgba(56,189,248,.28)">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px">
+    <div>
+      <h2 style="margin:0;font-size:1.15rem;color:#f8fafc">Playlists &amp; Autoplay Series</h2>
+      <p style="margin:4px 0 0;font-size:.86rem;color:#94a3b8">Click Play All to auto-play an entire series back-to-back.</p>
+    </div>
+    <span id="bvPlaylistCountBadge" style="font-size:.8rem;color:#38bdf8">Loading...</span>
+  </div>
+  <div id="bvAutoplayStage" style="display:none;margin-bottom:16px;border-radius:12px;overflow:hidden;background:#020617;border:1px solid rgba(148,163,184,.25)">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#0f172a;gap:8px">
+      <strong id="bvNowPlayingTitle" style="font-size:.9rem;color:#f8fafc">Playing series</strong>
+      <button id="bvClosePlayerBtn" type="button" style="cursor:pointer;padding:4px 10px;border-radius:8px;border:1px solid #475569;background:#1e293b;color:#e2e8f0;font-size:.78rem">Close Player</button>
+    </div>
+    <div style="position:relative;padding-bottom:56.25%;height:0">
+      <iframe id="bvAutoplayFrame" src="" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:0"></iframe>
+    </div>
+  </div>
+  <div id="bvPlaylistsGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px"></div>
+</section>
+<script>
+(function () {
+  var vids = Array.isArray(window.VIDEOS) ? window.VIDEOS : [];
+  if (!vids.length) return;
+  var slug = (location.pathname.split("/c/")[1] || "").split("/")[0] || "creator";
+  var rawPls = Array.isArray(window.PLAYLISTS) ? window.PLAYLISTS.filter(Boolean) : [];
+  var groups = {};
+
+  function addToGroup(name, v) {
+    if (!groups[name]) groups[name] = [];
+    if (!groups[name].some(function (x) { return x.id === v.id; })) groups[name].push(v);
+  }
+
+  vids.forEach(function (v) {
+    if (!v || !v.id) return;
+    if (v.playlist && v.playlist !== "Uploads") addToGroup(v.playlist, v);
+    if (/mauritius/i.test(v.title || "")) addToGroup("Mauritius", v);
+  });
+
+  rawPls.forEach(function (p) {
+    if (p !== "Uploads" && !groups[p]) groups[p] = [];
+  });
+  if (!Object.keys(groups).length) groups["All Uploads"] = vids.slice(0, 25);
+
+  var entries = Object.entries(groups).sort(function (a, b) {
+    if (a[0] === "Mauritius") return -1;
+    if (b[0] === "Mauritius") return 1;
+    return b[1].length - a[1].length;
+  });
+
+  var grid = document.getElementById("bvPlaylistsGrid");
+  var badge = document.getElementById("bvPlaylistCountBadge");
+  var stage = document.getElementById("bvAutoplayStage");
+  var frame = document.getElementById("bvAutoplayFrame");
+  var titleEl = document.getElementById("bvNowPlayingTitle");
+  var closeBtn = document.getElementById("bvClosePlayerBtn");
+  if (!grid) return;
+
+  if (badge) badge.textContent = entries.length + (entries.length === 1 ? " playlist" : " playlists");
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+    });
+  }
+
+  function playList(name, list) {
+    if (!list.length) return;
+    var first = encodeURIComponent(list[0].id);
+    var rest = list.slice(1, 49).map(function (x) { return encodeURIComponent(x.id); }).join(",");
+    var url = "https://www.youtube-nocookie.com/embed/" + first + "?autoplay=1&rel=0" + (rest ? "&playlist=" + rest : "");
+    if (titleEl) titleEl.textContent = name + " (" + list.length + " videos — Autoplay)";
+    if (frame) frame.src = url;
+    if (stage) {
+      stage.style.display = "block";
+      stage.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  }
+
+  if (closeBtn) {
+    closeBtn.onclick = function () {
+      if (frame) frame.src = "";
+      if (stage) stage.style.display = "none";
+    };
+  }
+
+  grid.innerHTML = entries.map(function (entry, idx) {
+    var name = entry[0], list = entry[1];
+    var thumbId = (list[0] && list[0].id) || "";
+    var thumb = thumbId ? "https://i.ytimg.com/vi/" + encodeURIComponent(thumbId) + "/hqdefault.jpg" : "";
+    var ytUrl = "https://www.youtube.com/watch?v=" + encodeURIComponent(thumbId) + "&utm_source=beyondviews.co.uk&utm_medium=creator_hub&utm_campaign=" + encodeURIComponent(slug);
+    return '<div style="border-radius:12px;overflow:hidden;background:#1e293b;border:1px solid rgba(148,163,184,.18);display:flex;flex-direction:column">' +
+      (thumb ? '<img src="' + thumb + '" alt="' + esc(name) + '" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block">' : '') +
+      '<div style="padding:12px;display:flex;flex-direction:column;gap:8px;flex:1">' +
+        '<div style="font-weight:700;color:#f8fafc;font-size:.98rem">' + esc(name) + '</div>' +
+        '<div style="font-size:.8rem;color:#94a3b8">' + list.length + ' ' + (list.length === 1 ? 'video' : 'videos') + '</div>' +
+        '<div style="margin-top:auto;display:flex;gap:8px;flex-wrap:wrap">' +
+          '<button type="button" data-pl-idx="' + idx + '" style="cursor:pointer;padding:7px 12px;border-radius:8px;border:0;background:#38bdf8;color:#0f172a;font-weight:700;font-size:.82rem">&#9654; Play All</button>' +
+          '<a href="' + ytUrl + '" target="_blank" rel="noopener" style="padding:7px 10px;border-radius:8px;border:1px solid rgba(148,163,184,.3);color:#e2e8f0;text-decoration:none;font-size:.8rem">YouTube</a>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }).join("");
+
+  grid.addEventListener("click", function (ev) {
+    var btn = ev.target && ev.target.closest ? ev.target.closest("button[data-pl-idx]") : null;
+    if (!btn) return;
+    var i = Number(btn.getAttribute("data-pl-idx"));
+    if (entries[i]) playList(entries[i][0], entries[i][1]);
+  });
+})();
+</script>
+<!-- BV-PLAYLISTS-AUTOPLAY-END -->
+
+<footer class="footer">
+      <span id="footName">Ephesus Travel Guide</span> · Hosted on <a href="../../">Beyond Views</a> · <a href="../../terms/">Privacy &amp; Terms</a>
+    
+  <div class="bv-build-stamp" style="margin-top:6px;font-size:.75rem;opacity:.72;">Updated: 2026-12-24 00:14:14 UTC (2026-12-24 00:14:14 GMT)</div>
+</footer>
+
+
+<!-- BV-INLINE-MODAL -->
+<script>
+(function(){
+  if(window.__bvInlineModalInit) return;
+  window.__bvInlineModalInit = true;
+
+  var style = document.createElement("style");
+  style.textContent = [
+    "#bvInlineModal{position:fixed;inset:0;z-index:99990;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(2,6,23,.82);backdrop-filter:blur(4px)}",
+    "#bvInlineModal.open{display:flex}",
+    "#bvInlineModal .bvim-box{width:100%;max-width:900px;background:#0f172a;color:#f8fafc;border:1px solid rgba(148,163,184,.28);border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.6)}",
+    "#bvInlineModal .bvim-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid rgba(148,163,184,.18)}",
+    "#bvInlineModal .bvim-title{font-weight:600;font-size:.98rem;line-height:1.35;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+    "#bvInlineModal .bvim-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}",
+    "#bvInlineModal .bvim-ext{color:#38bdf8;font-size:.85rem;text-decoration:none;white-space:nowrap}",
+    "#bvInlineModal .bvim-close{background:rgba(148,163,184,.15);color:#f8fafc;border:0;border-radius:8px;padding:6px 11px;font-size:1rem;line-height:1;cursor:pointer}",
+    "#bvInlineModal .bvim-frame{position:relative;width:100%;aspect-ratio:16/9;background:#000}",
+    "#bvInlineModal iframe{position:absolute;inset:0;width:100%;height:100%;border:0}"
+  ].join("");
+  document.head.appendChild(style);
+
+  var wrap = document.createElement("div");
+  wrap.id = "bvInlineModal";
+  wrap.setAttribute("role","dialog");
+  wrap.setAttribute("aria-modal","true");
+  wrap.innerHTML = '<div class="bvim-box"><div class="bvim-head"><h3 class="bvim-title" id="bvimTitle"></h3><div class="bvim-actions"><a class="bvim-ext" id="bvimExt" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a><button type="button" class="bvim-close" id="bvimClose" aria-label="Close video">✕</button></div></div><div class="bvim-frame" id="bvimFrame"></div></div>';
+  document.body.appendChild(wrap);
+
+  var titleEl = document.getElementById("bvimTitle");
+  var extEl = document.getElementById("bvimExt");
+  var frameEl = document.getElementById("bvimFrame");
+  var closeEl = document.getElementById("bvimClose");
+
+  function extractYtId(href){
+    if(!href) return "";
+    try{
+      var u = new URL(href, location.href);
+      if(u.hostname.indexOf("youtu.be") !== -1) return u.pathname.replace(/^\/+/, "").split("/")[0] || "";
+      if(u.searchParams && u.searchParams.get("v")) return u.searchParams.get("v");
+      var m = u.pathname.match(/\/(?:embed|shorts|live)\/([^/?#]+)/);
+      return m ? m[1] : "";
+    }catch(e){ return ""; }
+  }
+
+  function openModal(ytId, title, rawUrl){
+    if(!ytId) return false;
+    titleEl.textContent = title || "Video";
+    extEl.href = rawUrl || ("https://www.youtube.com/watch?v=" + encodeURIComponent(ytId));
+    frameEl.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(ytId) + '?autoplay=1&rel=0" title="' + (title || "YouTube video").replace(/"/g, "&quot;") + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
+    wrap.classList.add("open");
+    return true;
+  }
+
+  function closeModal(){
+    wrap.classList.remove("open");
+    frameEl.innerHTML = "";
+  }
+
+  closeEl.addEventListener("click", closeModal);
+  wrap.addEventListener("click", function(e){ if(e.target === wrap) closeModal(); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape" && wrap.classList.contains("open")) closeModal(); });
+
+  document.addEventListener("click", function(e){
+    if(e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest("a[href]");
+    if(!a) return;
+    if(a.closest("#bvInlineModal") || a.classList.contains("pl-ext")) return;
+    var ytId = extractYtId(a.getAttribute("href"));
+    if(!ytId) return;
+    var card = a.closest("article, .card, .vid");
+    var titleNode = card ? card.querySelector(".vtitle, .title, h2, h3") : null;
+    var t = (titleNode && titleNode.textContent.trim()) || a.getAttribute("aria-label") || a.textContent.trim() || "Watch Video";
+    e.preventDefault();
+    if(!openModal(ytId, t, a.href)){
+      window.open(a.href, "_blank", "noopener,noreferrer");
+    }
+  });
+})();
+</script>
+<!-- /BV-INLINE-MODAL -->
+</body>
+</html>

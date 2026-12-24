@@ -1,5 +1,14 @@
 var CREATORS = [
   {
+    "slug": "ephesustravelguide",
+    "name": "Ephesus Travel Guide",
+    "handle": "@ephesustravelguide",
+    "bio": "YouTube creator archive hub for Ephesus Travel Guide (@ephesustravelguide).",
+    "coverYtId": "F5KV3oNEDy0",
+    "url": "../c/ephesustravelguide/",
+    "active": true
+  },
+  {
     "slug": "woodsyswoodshop",
     "name": "Woodsy's Woodshop",
     "handle": "@woodsyswoodshop",

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>template (Stats) — Beyond Views</title>
+  <link rel="stylesheet" href="/assets/css/creator-hub.css">
+
+<!-- BV-SEO-START -->
+<link rel="canonical" href="https://beyondviews.co.uk/c/template/stats.html">
+<meta name="description" content="Watch the full searchable archive and galleries from template on Beyond Views.">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Beyond Views">
+<meta property="og:title" content="template (Stats) — Beyond Views">
+<meta property="og:description" content="Watch the full searchable archive and galleries from template on Beyond Views.">
+<meta property="og:url" content="https://beyondviews.co.uk/c/template/stats.html">
+<meta property="og:image" content="https://beyondviews.co.uk/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="template (Stats) — Beyond Views">
+<meta name="twitter:description" content="Watch the full searchable archive and galleries from template on Beyond Views.">
+<meta name="twitter:image" content="https://beyondviews.co.uk/assets/og-default.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "name": "template (Stats) — Beyond Views", "url": "https://beyondviews.co.uk/c/template/stats.html", "description": "Watch the full searchable archive and galleries from template on Beyond Views.", "mainEntity": {"@type": "Person", "name": "template", "url": "https://beyondviews.co.uk/c/template/"}}</script>
+<!-- BV-SEO-END -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b1120">
+</head>
+<body data-page="stats">
+  <div class="topbar">
+    <div class="container">
+      <a class="brand-link" href="/">Beyond Views</a>
+      <a href="/c/template/">Back to Creator Hub</a>
+    </div>
+  </div>
+
+  <main class="container">
+    <section class="section card">
+      <h1 id="stats-title" style="margin-top:0;">Private Creator Stats</h1>
+      <p style="color:var(--muted);">
+        Aggregated, privacy-safe interaction counts from visitors who opted in to analytics.
+      </p>
+      <div class="input-row">
+        <input id="creator-token-input" type="password" placeholder="Enter creator stats token">
+        <select id="stats-range" aria-label="Date range">
+          <option value="7d">Last 7 days</option>
+          <option value="30d" selected>Last 30 days</option>
+          <option value="all">All time</option>
+        </select>
+        <button id="unlock-stats-btn" class="btn btn-primary" type="button">Load Stats</button>
+        <button id="sample-stats-btn" class="btn" type="button">Load Sample Preview</button>
+      </div>
+      <p id="stats-status" style="color:var(--muted); margin-bottom:0;"></p>
+    </section>
+
+    <div id="stats-dashboard" style="display:none;">
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-label">Hub Page Views</div>
+          <div id="stat-views" class="stat-value">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Video Plays Started</div>
+          <div id="stat-plays" class="stat-value">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Gallery Opens</div>
+          <div id="stat-galleries" class="stat-value">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Outbound Channel Clicks</div>
+          <div id="stat-outbound" class="stat-value">0</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <section class="card">
+          <h2 style="margin-top:0;">Views by Hub Page</h2>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Page</th>
+                <th>Views</th>
+              </tr>
+            </thead>
+            <tbody id="stats-pages-body"></tbody>
+          </table>
+        </section>
+
+        <section class="card">
+          <h2 style="margin-top:0;">Top Videos Clicked</h2>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Video</th>
+                <th>Plays</th>
+              </tr>
+            </thead>
+            <tbody id="stats-videos-body"></tbody>
+          </table>
+        </section>
+      </div>
+    </div>
+  
+
+
+<!-- BV-REFERRAL-STATS-START -->
+<section id="bv-referral-interest" style="margin-top:24px;padding:20px;border-radius:16px;background:#0f172a;border:1px solid #38bdf8">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-bottom:14px">
+    <div>
+      <h2 style="margin:0;color:#f8fafc">Beyond Views Referral &amp; Interest</h2>
+      <p style="margin:4px 0 0;color:#94a3b8;font-size:.88rem">Hub traffic, YouTube referrals, top films, and archive searches from Beyond Views.</p>
+    </div>
+    <div>
+      <span id="bvStatsModeBadge" style="margin-right:8px;color:#cbd5e1;font-size:.8rem">Syncing...</span>
+      <button id="bvCopyProofBtn" type="button" style="cursor:pointer;padding:6px 10px;border-radius:8px;border:1px solid #38bdf8;background:#1e293b;color:#e0f2fe;font-size:.8rem">Copy Summary</button>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px">
+    <div style="padding:12px;border-radius:10px;background:#1e293b"><div style="font-size:.72rem;color:#94a3b8">HUB VISITS</div><div id="bvRefHubViews" style="font-size:1.4rem;font-weight:700;color:#f8fafc">0</div></div>
+    <div style="padding:12px;border-radius:10px;background:#1e293b"><div style="font-size:.72rem;color:#94a3b8">YT REFERRALS</div><div id="bvRefYtClicks" style="font-size:1.4rem;font-weight:700;color:#34d399">0</div></div>
+    <div style="padding:12px;border-radius:10px;background:#1e293b"><div style="font-size:.72rem;color:#94a3b8">SUB CLICKS</div><div id="bvRefSubClicks" style="font-size:1.4rem;font-weight:700;color:#fbbf24">0</div></div>
+    <div style="padding:12px;border-radius:10px;background:#1e293b"><div style="font-size:.72rem;color:#94a3b8">CLICK-THROUGH</div><div id="bvRefCtr" style="font-size:1.4rem;font-weight:700;color:#38bdf8">0%</div></div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+    <div style="padding:12px;border-radius:10px;background:#1e293b"><h3 style="margin:0 0 6px;font-size:.92rem;color:#f8fafc">Top Referred Videos</h3><div id="bvTopReferredVideos" style="font-size:.83rem;color:#cbd5e1"></div></div>
+    <div style="padding:12px;border-radius:10px;background:#1e293b"><h3 style="margin:0 0 6px;font-size:.92rem;color:#f8fafc">Top Search Terms</h3><div id="bvTopSearches" style="display:flex;flex-wrap:wrap;gap:6px;font-size:.82rem"></div></div>
+  </div>
+<!-- BV-BEACON-START -->
+<script>
+(function () {
+  var slug = (location.pathname.split("/c/")[1] || "").split("/")[0] || "";
+  if (!slug || slug === "template") return;
+  var key = "bv_ref_" + slug;
+  function hasConsent() {
+    try { return localStorage.getItem("bv_analytics_consent") === "granted"; }
+    catch (e) { return false; }
+  }
+  function empty() {
+    return { hubViews: 0, ytClicks: 0, subClicks: 0, videos: {}, searches: {}, daily: {} };
+  }
+  function readL() {
+    if (!hasConsent()) return empty();
+    try { return Object.assign(empty(), JSON.parse(localStorage.getItem(key) || "{}")); }
+    catch (e) { return empty(); }
+  }
+  function saveL(s) {
+    if (!hasConsent()) return;
+    try { localStorage.setItem(key, JSON.stringify(s)); } catch (e) {}
+  }
+  function send(payload) {
+    if (!hasConsent()) return;
+    try {
+      fetch("/api/ref", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(Object.assign({ slug: slug }, payload)),
+        keepalive: true
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  if (hasConsent()) {
+    var st = readL();
+    st.hubViews += 1;
+    var day = new Date().toISOString().slice(0, 10);
+    st.daily[day] = (st.daily[day] || 0) + 1;
+    saveL(st);
+    send({ event: "hub_view" });
+  }
+  document.addEventListener("click", function (e) {
+    if (!hasConsent()) return;
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a) return;
+    var href = a.getAttribute("href") || "";
+    if (/sub_confirmation=1/i.test(href)) {
+      var s1 = readL(); s1.subClicks += 1; saveL(s1);
+      send({ event: "sub_click" });
+    } else if (/youtube\.com\/watch|youtu\.be\//i.test(href)) {
+      var t = (a.getAttribute("data-title") || a.textContent || "").trim().slice(0, 90);
+      var s2 = readL(); s2.ytClicks += 1; saveL(s2);
+      send({ event: "yt_click", title: t });
+    }
+  }, true);
+  window.BV_REF_STATS = readL;
+  window.BV_LOCAL_STATS = readL;
+})();
+</script>
+<!-- BV-BEACON-END -->
+<!-- BV-BUILD-STAMP: Updated: 2026-12-24 00:14:14 UTC (2026-12-24 00:14:14 GMT) --><!-- Updated: 2026-12-17 13:29:57 UTC (2026-12-17 13:29:57 GMT) --><!-- /BV-BUILD-STAMP -->
+
+
+<footer class="bv-footer" style="margin-top:40px;padding:20px 16px;text-align:center;font-size:.85rem;color:#94a3b8;"><div class="bv-build-stamp" style="margin-top:6px;font-size:.75rem;opacity:.72;">Updated: 2026-12-24 00:14:14 UTC (2026-12-24 00:14:14 GMT)</div></footer>
+
+
+</body>
+</html>
