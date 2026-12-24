@@ -1,5 +1,5 @@
 const MEM = new Map();
-const ALLOWED_HUBS = new Set(["adventures-of-ian", "norfolkgarden", "woodsyswoodshop"]);
+const ALLOWED_HUBS = new Set(["adventures-of-ian", "norfolkgarden", "woodsyswoodshop", "ephesustravelguide"]);
 const ALLOWED_EVENTS = new Set(["hub_view", "sub_click", "yt_click", "search"]);
 
 function cleanSlug(s) {
