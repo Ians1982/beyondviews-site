@@ -29,7 +29,7 @@ window.VIDEOS = [
     "id": "BoWHJfEbV_g",
     "title": "English Oak Coffee Table - Complete Build",
     "published": "1 mo ago",
-    "views": 506,
+    "views": 507,
     "playlist": "Supercuts",
     "type": "video",
     "short": false,
@@ -89,7 +89,7 @@ window.VIDEOS = [
     "id": "jHLUP0OW_GQ",
     "title": "Vacmaster Workshop Dust Extraction - Review",
     "published": "3 mo ago",
-    "views": 601,
+    "views": 604,
     "playlist": "Tools",
     "type": "video",
     "short": false,
@@ -149,7 +149,7 @@ window.VIDEOS = [
     "id": "q-3rr9E2LHM",
     "title": "Oak Console Table - Making Table Legs from Scrap Oak | Ep 4",
     "published": "10 mo ago",
-    "views": 125,
+    "views": 126,
     "playlist": "Oak Console Table",
     "type": "video",
     "short": false,
@@ -2089,7 +2089,7 @@ window.VIDEOS = [
   },
   {
     "id": "D3GyUf_Jbkw",
-    "title": "Woodworking Tips! Another Top Tip. #woodworking #diy #Toptips, 1.5 thousand views – play Short",
+    "title": "Woodworking Tips! Another Top Tip. #woodworking #diy #Toptips, 1.9 thousand views – play Short",
     "published": "",
     "views": 0,
     "playlist": "Uploads",
@@ -2109,7 +2109,7 @@ window.VIDEOS = [
   },
   {
     "id": "m0G_EAk0icQ",
-    "title": "Woodwork Journey! A bench jig.  #woodworking #diy #bench #jigs, 983 views – play Short",
+    "title": "Woodwork Journey! A bench jig.  #woodworking #diy #bench #jigs, 989 views – play Short",
     "published": "",
     "views": 0,
     "playlist": "Uploads",
@@ -2119,7 +2119,7 @@ window.VIDEOS = [
   },
   {
     "id": "aH1678FCieY",
-    "title": "Woodwork Journey! Cheeseboard disaster.  #woodworking #diy #cheeseboard, 275 views – play Short",
+    "title": "Woodwork Journey! Cheeseboard disaster.  #woodworking #diy #cheeseboard, 287 views – play Short",
     "published": "",
     "views": 0,
     "playlist": "Uploads",
@@ -2129,7 +2129,7 @@ window.VIDEOS = [
   },
   {
     "id": "TMC8e0Q1Udw",
-    "title": "Woodwork Journey! Rustic cheese boards.  #woodworking #diy #cheeseboard, 101 views – play Short",
+    "title": "Woodwork Journey! Rustic cheese boards.  #woodworking #diy #cheeseboard, 107 views – play Short",
     "published": "",
     "views": 0,
     "playlist": "Uploads",
@@ -2139,7 +2139,7 @@ window.VIDEOS = [
   },
   {
     "id": "8k2f9BEecYM",
-    "title": "Woodwork Journey! Dovetails become a box.  #woodworking #diy #dovetail, 175 views – play Short",
+    "title": "Woodwork Journey! Dovetails become a box.  #woodworking #diy #dovetail, 178 views – play Short",
     "published": "",
     "views": 0,
     "playlist": "Uploads",
@@ -2149,7 +2149,7 @@ window.VIDEOS = [
   },
   {
     "id": "_37UP9-eJjE",
-    "title": "Woodwork Journey! First ever dovetails.  #woodworking #diy #dovetail, 212 views – play Short",
+    "title": "Woodwork Journey! First ever dovetails.  #woodworking #diy #dovetail, 216 views – play Short",
     "published": "",
     "views": 0,
     "playlist": "Uploads",
@@ -2159,7 +2159,7 @@ window.VIDEOS = [
   },
   {
     "id": "_4q10Vmud2o",
-    "title": "Woodwork Journey. First attempt at dovetails.  #woodworking #diy, 409 views – play Short",
+    "title": "Woodwork Journey. First attempt at dovetails.  #woodworking #diy, 413 views – play Short",
     "published": "",
     "views": 0,
     "playlist": "Uploads",
@@ -2169,7 +2169,7 @@ window.VIDEOS = [
   },
   {
     "id": "Ke67S-Kak0w",
-    "title": "Woodwork Tips. Accurate saw cuts. #woodworking #diy #toptipsandtricks, 3.6 thousand views – play Short",
+    "title": "Woodwork Tips. Accurate saw cuts. #woodworking #diy #toptipsandtricks, 3.7 thousand views – play Short",
     "published": "",
     "views": 0,
     "playlist": "Uploads",
@@ -2179,7 +2179,7 @@ window.VIDEOS = [
   },
   {
     "id": "8i6MoSQj04o",
-    "title": "Woodwork Journey - Welcome to the channel. #woodworking #diy, 172 views – play Short",
+    "title": "Woodwork Journey - Welcome to the channel. #woodworking #diy, 173 views – play Short",
     "published": "",
     "views": 0,
     "playlist": "Uploads",
@@ -2279,7 +2279,7 @@ window.VIDEOS = [
   },
   {
     "id": "_u6HbndUo1M",
-    "title": "Einhell bandsaw won't cut wood. #einhell  #woodworking #diy, 811 views – play Short",
+    "title": "Einhell bandsaw won't cut wood. #einhell  #woodworking #diy, 815 views – play Short",
     "published": "",
     "views": 0,
     "playlist": "Uploads",
@@ -2289,7 +2289,7 @@ window.VIDEOS = [
   },
   {
     "id": "rPtlwvosi-0",
-    "title": "Lola the lab. First appearance. #labrador  #woodworking #diy, 129 views – play Short",
+    "title": "Lola the lab. First appearance. #labrador  #woodworking #diy, 131 views – play Short",
     "published": "",
     "views": 0,
     "playlist": "Uploads",
@@ -2299,7 +2299,7 @@ window.VIDEOS = [
   },
   {
     "id": "nfNuSXYmPFg",
-    "title": "Building an oak baby cot from scratch  #woodworking #diy #oakfurniture, 174 views – play Short",
+    "title": "Building an oak baby cot from scratch  #woodworking #diy #oakfurniture, 175 views – play Short",
     "published": "",
     "views": 0,
     "playlist": "Uploads",
@@ -2339,7 +2339,7 @@ window.VIDEOS = [
   },
   {
     "id": "8vIC0A8-_bE",
-    "title": "Fixing the worst glue up I've ever done #woodworking #diy #oakfurniture #diydisaster, 500 views – play Short",
+    "title": "Fixing the worst glue up I've ever done #woodworking #diy #oakfurniture #diydisaster, 503 views – play Short",
     "published": "",
     "views": 0,
     "playlist": "Uploads",
@@ -2349,7 +2349,7 @@ window.VIDEOS = [
   },
   {
     "id": "rk-C7KMBIKY",
-    "title": "VacMaster VK1620 SWC workshop review and specs #vacmaster # #diy #woodworking, 966 views – play Short",
+    "title": "VacMaster VK1620 SWC workshop review and specs #vacmaster # #diy #woodworking, 970 views – play Short",
     "published": "",
     "views": 0,
     "playlist": "Uploads",
@@ -2359,7 +2359,7 @@ window.VIDEOS = [
   },
   {
     "id": "EhJFMdJ7xgE",
-    "title": "How workshop power takeoff auto vacuuming works #vacmaster #diy #dustextraction  #woodworking, 566 views – play Short",
+    "title": "How workshop power takeoff auto vacuuming works #vacmaster #diy #dustextraction  #woodworking, 567 views – play Short",
     "published": "",
     "views": 0,
     "playlist": "Uploads",
@@ -2369,7 +2369,7 @@ window.VIDEOS = [
   },
   {
     "id": "OoEJV-elaPs",
-    "title": "Woodshop Remodeling #woodworking #diy, 659 views – play Short",
+    "title": "Woodshop Remodeling #woodworking #diy, 660 views – play Short",
     "published": "",
     "views": 0,
     "playlist": "Uploads",
@@ -2389,7 +2389,7 @@ window.VIDEOS = [
   },
   {
     "id": "M4RWuYeV8vg",
-    "title": "Testing a new DeWalt DWS733 mitre saw out of the box #dewalt  #woodworking, 241 views – play Short",
+    "title": "Testing a new DeWalt DWS733 mitre saw out of the box #dewalt  #woodworking, 242 views – play Short",
     "published": "",
     "views": 0,
     "playlist": "Uploads",
@@ -2459,7 +2459,7 @@ window.VIDEOS = [
   },
   {
     "id": "eWfw5Jy8RpM",
-    "title": "Vacmaster WD L20 VK1620SWC unboxing trailer. #woodworking #dusty, 241 views – play Short",
+    "title": "Vacmaster WD L20 VK1620SWC unboxing trailer. #woodworking #dusty, 242 views – play Short",
     "published": "",
     "views": 0,
     "playlist": "Uploads",
@@ -3139,7 +3139,7 @@ window.VIDEOS = [
   },
   {
     "id": "3f4MpqIOxG8",
-    "title": "Handmade oak charcuterie boards. Latest batch #woodworking #charcuterieboard #charcuterie, 542 views - play Short",
+    "title": "Handmade oak charcuterie boards. Latest batch #woodworking #charcuterieboard #charcuterie, 543 views - play Short",
     "published": "",
     "views": 0,
     "playlist": "Uploads",
@@ -3179,7 +3179,7 @@ window.VIDEOS = [
   },
   {
     "id": "xUO--UD3A9k",
-    "title": "#Draper Oscillating Belt Sander. Sneak preview., 549 views - play Short",
+    "title": "#Draper Oscillating Belt Sander. Sneak preview., 551 views - play Short",
     "published": "",
     "views": 0,
     "playlist": "Uploads",
