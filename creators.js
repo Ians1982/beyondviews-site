@@ -4,7 +4,7 @@ var CREATORS = [
     "name": "Ephesus Travel Guide",
     "handle": "@ephesustravelguide",
     "bio": "YouTube creator archive hub for Ephesus Travel Guide (@ephesustravelguide).",
-    "coverYtId": "F5KV3oNEDy0",
+    "coverYtId": "gVjj9RjRgWU",
     "url": "../c/ephesustravelguide/",
     "active": true
   },

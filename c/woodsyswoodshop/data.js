@@ -29,7 +29,7 @@ window.VIDEOS = [
     "id": "BoWHJfEbV_g",
     "title": "English Oak Coffee Table - Complete Build",
     "published": "1 mo ago",
-    "views": 507,
+    "views": 510,
     "playlist": "Supercuts",
     "type": "video",
     "short": false,
@@ -100,8 +100,8 @@ window.VIDEOS = [
   {
     "id": "hf0Q6Z0tnbU",
     "title": "English Oak TV Stand Ep1 - Cutting the boards",
-    "published": "3 mo ago",
-    "views": 296,
+    "published": "4 mo ago",
+    "views": 297,
     "playlist": "TV Stand",
     "type": "video",
     "short": false,
@@ -1997,7 +1997,7 @@ window.VIDEOS = [
     "id": "IrFzQirojqQ",
     "title": "Dovetail Box - Making the base (and a bench dog type thing)",
     "published": "5 years ago",
-    "views": 19,
+    "views": 21,
     "playlist": "Dovetail Box",
     "type": "video",
     "short": false,
@@ -2089,7 +2089,7 @@ window.VIDEOS = [
   },
   {
     "id": "D3GyUf_Jbkw",
-    "title": "Woodworking Tips! Another Top Tip. #woodworking #diy #Toptips, 1.9 thousand views – play Short",
+    "title": "Woodworking Tips! Another Top Tip. #woodworking #diy #Toptips, 2 thousand views – play Short",
     "published": "",
     "views": 0,
     "playlist": "Uploads",
@@ -2279,7 +2279,7 @@ window.VIDEOS = [
   },
   {
     "id": "_u6HbndUo1M",
-    "title": "Einhell bandsaw won't cut wood. #einhell  #woodworking #diy, 815 views – play Short",
+    "title": "Einhell bandsaw won't cut wood. #einhell  #woodworking #diy, 824 views – play Short",
     "published": "",
     "views": 0,
     "playlist": "Uploads",
@@ -2289,7 +2289,7 @@ window.VIDEOS = [
   },
   {
     "id": "rPtlwvosi-0",
-    "title": "Lola the lab. First appearance. #labrador  #woodworking #diy, 131 views – play Short",
+    "title": "Lola the lab. First appearance. #labrador  #woodworking #diy, 132 views – play Short",
     "published": "",
     "views": 0,
     "playlist": "Uploads",
@@ -2339,7 +2339,7 @@ window.VIDEOS = [
   },
   {
     "id": "8vIC0A8-_bE",
-    "title": "Fixing the worst glue up I've ever done #woodworking #diy #oakfurniture #diydisaster, 503 views – play Short",
+    "title": "Fixing the worst glue up I've ever done #woodworking #diy #oakfurniture #diydisaster, 507 views – play Short",
     "published": "",
     "views": 0,
     "playlist": "Uploads",
@@ -3339,7 +3339,7 @@ window.VIDEOS = [
   },
   {
     "id": "Wh8EQ-1rzCs",
-    "title": "Einhell bench top band saw. Installing a new blade. #einhell #woodworking, 851 views - play Short",
+    "title": "Einhell bench top band saw. Installing a new blade. #einhell #woodworking, 853 views - play Short",
     "published": "",
     "views": 0,
     "playlist": "Uploads",

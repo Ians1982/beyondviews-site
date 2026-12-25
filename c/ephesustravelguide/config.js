@@ -5,6 +5,6 @@ window.CREATOR_CONFIG = {
   "tagline": "YouTube creator archive hub for Ephesus Travel Guide (@ephesustravelguide).",
   "youtubeUrl": "https://www.youtube.com/@ephesustravelguide",
   "subscribeUrl": "https://www.youtube.com/@ephesustravelguide?sub_confirmation=1",
-  "bannerYtId": "F5KV3oNEDy0",
+  "bannerYtId": "gVjj9RjRgWU",
   "active": true
 };
